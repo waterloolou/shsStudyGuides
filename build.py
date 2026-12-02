@@ -10,6 +10,8 @@ SUBJECTS = OrderedDict([
     ("physics", ("Physics", "Measurement, kinematics, vectors and projectiles.")),
     ("chemistry", ("Chemistry", "Measurement, uncertainty, atomic structure.")),
     ("french", ("French", "EntreCultures 1 vocab and grammar.")),
+    ("history", ("History", "Guides students made with the generator.")),
+    ("other", ("Other", "Guides students made with the generator.")),
 ])
 KIND_ORDER = {"notes": 0, "answer key": 1, "practice": 2, "lab": 3, "quiz": 4}
 
@@ -17,8 +19,9 @@ entries = []
 for f in sorted(glob.glob(os.path.join(ROOT, "data", "*.json"))):
     with open(f) as fh:
         entries += json.load(fh)
-for e in entries:
-    assert os.path.exists(os.path.join(ROOT, e["file"])), e["file"]
+entries = [e for e in entries if os.path.exists(os.path.join(ROOT, e["file"]))]
+with open(os.path.join(ROOT, "guides.json"), "w") as fh:
+    json.dump([{k: e.get(k) for k in ("title", "subject", "unit", "kind", "blurb", "file", "unit_order", "generated")} for e in entries], fh, ensure_ascii=False)
 
 def by_subject(s):
     items = [e for e in entries if e["subject"] == s]
@@ -60,7 +63,9 @@ def guide_list(items, prefix, show_blurb):
             blurb = f'<span class="blurb">{esc(e["blurb"])}</span>' if show_blurb else ""
             out.append(
                 f'<li><a href="{prefix}{esc(e["file"])}">{esc(e["title"])}</a>'
-                f' <span class="kind">{esc(e["kind"])}</span>{blurb}</li>')
+                f' <span class="kind">{esc(e["kind"])}</span>'
+                + (' <span class="kind made">student-made</span>' if e.get("generated") else "")
+                + f'{blurb}</li>')
         out.append("</ul>")
     return "\n".join(out)
 
@@ -71,7 +76,7 @@ parts.append(f"""<header class="masthead">
   <div class="inner">
     <h1>SHS Study Guides</h1>
     <p class="intro">Study guides, practice tests and drills I made for my classes at Skyline this year. They're free. Use them, print them, send them to whoever's in your class.</p>
-    <p class="small">{total} guides so far, grouped by unit</p>
+    <p class="small">{total} guides so far, grouped by unit &middot; <a href="create.html">make one from your own notes</a></p>
   </div>
 </header>
 <main class="index">
@@ -80,6 +85,7 @@ for s, (name, _) in SUBJECTS.items():
     n = len(by_subject(s))
     if n:
         parts.append(f'<a href="#{s}">{name} <span>{n}</span></a>')
+parts.append('<a class="make" href="create.html">+ Make a guide</a>')
 parts.append("</nav>")
 for s, (name, desc) in SUBJECTS.items():
     items = by_subject(s)
@@ -105,6 +111,7 @@ with open(os.path.join(ROOT, "index.html"), "w") as fh:
 # ---------- subject pages ----------
 for s, (name, desc) in SUBJECTS.items():
     items = by_subject(s)
+    os.makedirs(os.path.join(ROOT, s), exist_ok=True)
     if not items:
         continue
     p = [HEAD.format(title=f"{name} · SHS Study Guides", prefix="../")]

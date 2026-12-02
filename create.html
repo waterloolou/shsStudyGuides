@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Make a guide · SHS Study Guides</title>
+<link rel="stylesheet" href="assets/notebook.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/guide.css">
+<style>
+  main.index { max-width: 760px; }
+  .subject-page h1 { margin-bottom: 6px; }
+  form { display: flex; flex-direction: column; gap: 22px; margin-top: 22px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  legend, label.lbl { font: 600 17px/1.3 var(--f-body); padding: 0; margin-bottom: 2px; }
+  .hint { color: var(--muted); font-size: 15px; margin: 0; }
+  select, input[type=text], textarea {
+    font: 400 16px/1.4 var(--f-body); color: var(--ink); background: var(--card);
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 11px 12px; width: 100%; box-sizing: border-box;
+  }
+  textarea { resize: vertical; }
+  select:focus, input:focus, textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 8px; }
+  .kinds label { display: flex; gap: 10px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; cursor: pointer; }
+  .kinds label:has(input:checked) { border-color: var(--blue); background: var(--blue-soft); }
+  .kinds input { margin-top: 4px; accent-color: var(--blue); }
+  .kinds b { display: block; }
+  .kinds span { color: var(--muted); font-size: 15px; }
+  .drop { border: 1.5px dashed var(--line); background: var(--card); border-radius: var(--radius); padding: 18px; text-align: center; }
+  .drop.over { border-color: var(--blue); background: var(--blue-soft); }
+  .drop input { width: 100%; font: inherit; }
+  .filelist { list-style: none; padding: 0; margin: 6px 0 0; font-size: 15px; color: var(--muted); text-align: left; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+  .check input { margin-top: 3px; accent-color: var(--blue); width: 18px; height: 18px; flex: none; }
+  .go { align-self: flex-start; background: var(--ink); color: var(--paper); border-color: var(--ink); padding: 13px 20px; font-size: 16px; }
+  .go:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .go:disabled { opacity: .55; cursor: wait; }
+  .hp { position: absolute; left: -9999px; }
+  #status { min-height: 1.4em; font-weight: 600; }
+  #status.err { color: var(--red); }
+  #result { margin-top: 30px; padding-top: 16px; border-top: 2px solid var(--ink); }
+  #result[hidden] { display: none; }
+  #result .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  #preview { width: 100%; height: 80vh; border: 1px solid var(--line); background: var(--paper); }
+  .how-it-works { color: var(--muted); font-size: 15px; }
+  .how-it-works li { margin: 3px 0; }
+</style>
+</head>
+<body class="paper">
+<nav class="site-bar"><a class="home" href="index.html">SHS Study Guides</a><span class="sep">/</span><span>Make a guide</span></nav>
+<main class="index subject-page">
+  <h1>Make a guide</h1>
+  <p class="desc">Upload your class notes, slides or a handout and get notes, a lab, or a quiz made from them. Good ones get added to the site for everyone.</p>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <label class="lbl" for="subject">Class</label>
+      <select id="subject" name="subject" required>
+        <option value="">Pick one…</option>
+        <option value="math">Math</option>
+        <option value="physics">Physics</option>
+        <option value="chemistry">Chemistry</option>
+        <option value="french">French</option>
+        <option value="history">History</option>
+        <option value="other">Other</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>What do you want?</legend>
+      <div class="kinds">
+        <label><input type="radio" name="kind" value="notes" checked><div><b>Notes</b><span>Explanations, worked examples, quick self-checks.</span></div></label>
+        <label><input type="radio" name="kind" value="lab"><div><b>Lab</b><span>Step-by-step practice that checks your answers.</span></div></label>
+        <label><input type="radio" name="kind" value="quiz"><div><b>Quiz</b><span>A practice test with scoring and explanations.</span></div></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <label class="lbl" for="files">Your material</label>
+      <div class="drop" id="drop">
+        <input id="files" name="files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,application/pdf,image/*,text/plain">
+        <ul class="filelist" id="filelist"></ul>
+      </div>
+      <p class="hint">PDF, photos of notes, or text files. Up to 5 files, 20 MB total.</p>
+      <label class="lbl" for="pasted" style="margin-top:8px">…or paste notes</label>
+      <textarea id="pasted" name="pasted" rows="5" maxlength="60000" placeholder="Paste notes or a study sheet here"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <label class="lbl" for="topic">Topic <span class="hint" style="font-weight:400">(optional)</span></label>
+      <input id="topic" name="topic" type="text" maxlength="90" placeholder="e.g. Topic 5 · Logarithms">
+      <label class="lbl" for="focus" style="margin-top:8px">Anything to focus on? <span class="hint" style="font-weight:400">(optional)</span></label>
+      <input id="focus" name="focus" type="text" maxlength="600" placeholder="e.g. the test is mostly word problems, no calculator">
+    </fieldset>
+
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <label class="check"><input type="checkbox" id="ack" name="ack" value="yes">
+      <span>This is class notes, slides or handouts, not a whole textbook chapter. I'm OK with the guide being shared on this site.</span></label>
+
+    <button class="btn go" type="submit" id="go">Make my guide</button>
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <ol class="how-it-works">
+      <li>It usually takes 1–3 minutes. Keep this page open.</li>
+      <li>You get your guide right away, and you can download it.</li>
+      <li>If the site already has a student-made guide on the same topic, yours gets merged into it.</li>
+      <li>Every guide is checked by hand before it shows up on the site.</li>
+    </ol>
+  </form>
+
+  <section id="result" hidden>
+    <h2 id="r-title" style="font:600 28px/1.2 var(--f-head);margin:0"></h2>
+    <p id="r-msg" class="desc"></p>
+    <div class="actions">
+      <button class="btn" type="button" id="dl">Download</button>
+      <button class="btn ghost" type="button" id="again">Make another</button>
+    </div>
+    <iframe id="preview" title="Your guide" sandbox="allow-scripts allow-popups"></iframe>
+  </section>
+</main>
+<footer class="foot"><p>Free to use, share and print. Found a mistake? <a href="https://github.com/waterloolou/shsStudyGuides/issues">Open an issue</a> and I'll fix it.</p></footer>
+
+<script>
+(() => {
+  // Set this to your Cloudflare Worker's address after deploying it.
+  const GENERATOR_URL = "https://shs-guide-generator.YOUR-SUBDOMAIN.workers.dev";
+  const SITE = "https://waterloolou.github.io/shsStudyGuides/";
+
+  const $ = id => document.getElementById(id);
+  const form = $("f"), status = $("status"), go = $("go"), files = $("files"), drop = $("drop");
+  let lastHtml = "", lastName = "guide.html", lastFolder = "math";
+
+  const say = (msg, err) => { status.textContent = msg; status.className = err ? "err" : ""; };
+  const listFiles = () => {
+    $("filelist").innerHTML = [...files.files].map(f => `<li>${f.name.replace(/[<>&]/g, "")} · ${(f.size / 1048576).toFixed(1)} MB</li>`).join("");
+  };
+  files.addEventListener("change", listFiles);
+  ["dragenter", "dragover"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", ev => { if (ev.dataTransfer.files.length) { files.files = ev.dataTransfer.files; listFiles(); } });
+
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    if (GENERATOR_URL.includes("YOUR-SUBDOMAIN")) return say("The generator isn't switched on yet. Check back soon.", true);
+    const fd = new FormData(form);
+    if (!fd.get("subject")) return say("Pick a class first.", true);
+    const fl = [...files.files];
+    if (!fl.length && String(fd.get("pasted")).trim().length < 80) return say("Upload a file or paste some notes first.", true);
+    if (fl.length > 5) return say("Up to 5 files at a time.", true);
+    if (fl.reduce((a, f) => a + f.size, 0) > 20 * 1048576) return say("Files are too big together (20 MB max).", true);
+    if (!$("ack").checked) return say("Tick the box to confirm what you're uploading.", true);
+
+    go.disabled = true;
+    const t0 = Date.now();
+    const tick = setInterval(() => say(`Reading your material and writing the guide… ${Math.round((Date.now() - t0) / 1000)}s`), 1000);
+    say("Uploading…");
+    try {
+      const r = await fetch(GENERATOR_URL.replace(/\/$/, "") + "/generate", { method: "POST", body: fd });
+      const data = await r.json().catch(() => ({ ok: false, error: "The generator didn't answer properly. Try again." }));
+      if (!data.ok) throw new Error(data.error || "Something went wrong.");
+      showResult(data);
+      say("");
+    } catch (e) {
+      say(e.message === "Failed to fetch" ? "Couldn't reach the generator. Check your connection and try again." : e.message, true);
+    } finally {
+      clearInterval(tick);
+      go.disabled = false;
+    }
+  });
+
+  function showResult(d) {
+    const folder = (d.file || "").split("/")[0] || "math";
+    lastHtml = d.html;
+    lastName = (d.file || "guide.html").split("/").pop();
+    lastFolder = folder;
+    $("r-title").textContent = d.title;
+    $("r-msg").textContent = d.merged
+      ? `This topic already had a guide ("${d.merged_into}"), so your material was merged into it. The updated version goes live once it's reviewed.`
+      : "Here's your guide. It'll be added to the site once it's been checked.";
+    // Preview: resolve the guide's relative CSS/JS links against the live site
+    $("preview").srcdoc = d.html.replace("<head>", `<head><base href="${SITE}${folder}/" target="_blank">`);
+    $("result").hidden = false;
+    $("result").scrollIntoView({ behavior: "smooth" });
+  }
+
+  $("dl").addEventListener("click", () => {
+    // Standalone copy: point relative links at the live site so it works offline-ish
+    const html = lastHtml.replace("<head>", `<head><base href="${SITE}${lastFolder}/">`);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+    a.download = lastName; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  $("again").addEventListener("click", () => { form.reset(); listFiles(); $("result").hidden = true; window.scrollTo({ top: 0, behavior: "smooth" }); });
+})();
+</script>
+</body>
+</html>

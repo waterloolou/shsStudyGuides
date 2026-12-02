@@ -53,3 +53,5 @@ ul.guides a:hover { text-decoration: underline; }
 .foot { padding-top: 40px; padding-bottom: max(40px, env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 14px; }
 .foot p { margin: 0; border-top: 1px solid var(--line); padding-top: 12px; }
 main.index { padding-top: 26px; } .subject-page { padding-top: 24px; }
+.toc a.make { margin-left: auto; color: var(--red); }
+.kind.made { color: var(--blue); border-color: var(--blue-soft); }

@@ -1,0 +1,60 @@
+/* Components for generated guides (used with notebook.css + guide.js) */
+.doc .lede { color: var(--muted); font-size: 18px; margin-bottom: 18px; }
+.doc .callout { font-size: 16px; }
+.doc .worked { border-left: 3px solid var(--blue); padding: 2px 0 2px 14px; margin: 14px 0; }
+.doc .worked > :first-child { margin-top: 0; }
+
+.btn {
+  font: 600 15px/1 var(--f-body); color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 11px 14px; min-height: 44px; cursor: pointer;
+}
+.btn:hover { border-color: var(--blue); color: var(--blue); }
+.btn:focus-visible, .opt:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.btn.ghost { background: transparent; }
+.btn[aria-pressed="true"].got { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.btn[aria-pressed="true"].miss { background: var(--red-soft); border-color: var(--red); color: var(--red); }
+
+.mcq, .fill, .frq {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; margin: 14px 0; display: flex; flex-direction: column; gap: 10px;
+}
+.mcq .q, .fill .q, .frq .q { margin: 0; font-weight: 600; }
+.mcq .opts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.opt {
+  width: 100%; text-align: left; display: flex; gap: 10px; align-items: baseline;
+  font: 400 16px/1.45 var(--f-body); color: var(--ink);
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 10px 12px; min-height: 44px; cursor: pointer;
+}
+.opt:hover { border-color: var(--blue); }
+.mcq.answered .opt { cursor: default; }
+.opt .letter { font: 500 13px/1 var(--f-mono); color: var(--muted); flex: none; }
+.opt.right { border-color: var(--green); background: var(--green-soft); }
+.opt.wrong { border-color: var(--red); background: var(--red-soft); }
+
+.fill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fill-row input, .frq textarea {
+  font: 400 16px/1.4 var(--f-body); color: var(--ink); background: var(--paper);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px;
+}
+.fill-row input { flex: 1 1 180px; min-height: 44px; }
+.frq textarea { width: 100%; resize: vertical; box-sizing: border-box; }
+.frq > .btn { align-self: flex-start; }
+.verdict { font-weight: 600; font-size: 15px; flex-basis: 100%; }
+.verdict.right { color: var(--green); }
+.verdict.wrong { color: var(--red); }
+.mark { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.why { border-top: 1px dashed var(--line); padding-top: 10px; font-size: 16px; }
+.why > :last-child { margin-bottom: 0; }
+.doc details.hint { border-style: dashed; }
+
+.scorebar {
+  position: sticky; top: 0; z-index: 3; margin: 8px 0 18px;
+  background: var(--paper); border-bottom: 2px solid var(--ink);
+  padding: 10px 0; font-size: 16px;
+}
+.scorebar span { color: var(--muted); }
+
+.gen-note { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
