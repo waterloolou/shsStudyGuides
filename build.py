@@ -7,7 +7,7 @@ REPO = "https://github.com/waterloolou/shsStudyGuides"
 
 SUBJECTS = OrderedDict([
     ("math", ("Math", "Pre-IB HL Math. No calculator unless it says so.")),
-    ("physics", ("Physics", "Kinematics, vectors, projectiles, forces.")),
+    ("physics", ("Physics", "Measurement, kinematics, vectors and projectiles.")),
     ("chemistry", ("Chemistry", "Measurement, uncertainty, atomic structure.")),
     ("french", ("French", "EntreCultures 1 vocab and grammar.")),
 ])

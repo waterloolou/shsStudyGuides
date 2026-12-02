@@ -1,14 +1,5 @@
 [
  {
-  "title": "Fun with FBDs — Answer Key",
-  "subject": "physics",
-  "unit": "Forces · Free-body diagrams",
-  "kind": "answer key",
-  "blurb": "Worked answers for the cartoon-character FBD worksheet: which forces cancel and what the net force is.",
-  "file": "physics/fbd-answer-key.html",
-  "unit_order": 40
- },
- {
   "title": "Kinematics Study Guide",
   "subject": "physics",
   "unit": "Unit 2B · Kinematics",
