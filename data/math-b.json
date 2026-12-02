@@ -1,0 +1,47 @@
+[
+ {
+  "title": "IB Math PreHL Prerequisites Study Guide",
+  "subject": "math",
+  "unit": "Prerequisites review",
+  "kind": "notes",
+  "blurb": "Every skill you're supposed to walk in with: number types, radicals, factoring, trig ratios, circles, inequalities.",
+  "file": "math/prehl-prerequisites-guide.html",
+  "unit_order": 1
+ },
+ {
+  "title": "Trouble-Spot Review Guide",
+  "subject": "math",
+  "unit": "Prerequisites review",
+  "kind": "practice",
+  "blurb": "The ten prerequisite problem types people miss most, each with a worked example, plus 50 extra problems and a full answer key.",
+  "file": "math/prerequisite-trouble-spots.html",
+  "unit_order": 1
+ },
+ {
+  "title": "50 Practice Problems",
+  "subject": "math",
+  "unit": "Prerequisites review",
+  "kind": "practice",
+  "blurb": "A printable sheet: five problems for each prerequisite skill, answers in the Trouble-Spot guide.",
+  "file": "math/50-practice-problems.html",
+  "unit_order": 1
+ },
+ {
+  "title": "Graph Transformations Lab",
+  "subject": "math",
+  "unit": "Topic 3 · Transformations",
+  "kind": "lab",
+  "blurb": "Endless random problems: plot where a graph moves, write the equation of a moved graph, and find the features of 1/f(x).",
+  "file": "math/graph-transformations-lab.html",
+  "unit_order": 30
+ },
+ {
+  "title": "Transformations Practice Quiz",
+  "subject": "math",
+  "unit": "Topic 3 · Transformations",
+  "kind": "quiz",
+  "blurb": "Ten free-response questions with instant checking and worked solutions, including one where you plot points on a grid.",
+  "file": "math/transformations-practice-quiz.html",
+  "unit_order": 30
+ }
+]

@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atomic Structure Quiz</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<style>
+:root {
+  --bg: var(--paper);
+  --surface: var(--card);
+  --electron: var(--blue);
+  --electron-soft: var(--blue-soft);
+  --nucleus: var(--red);
+  --nucleus-soft: var(--red-soft);
+  --good: var(--green);
+  --good-soft: var(--green-soft);
+  --bad: var(--red);
+  --bad-soft: var(--red-soft);
+  --f-display: var(--f-head);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.5; }
+.page {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+}
+.wrap { max-width: 680px; margin: 0 auto; display: grid; gap: 18px; }
+header { display: flex; align-items: center; gap: 16px; }
+.tile {
+  flex: none; width: 74px; height: 82px; border: 2px solid var(--ink); border-radius: 3px;
+  display: grid; grid-template-rows: auto 1fr auto; padding: 5px 7px; background: var(--surface);
+}
+.tile .z { font-family: var(--f-mono); font-size: 12px; font-weight: 500; color: var(--muted); }
+.tile .sym { font-family: var(--f-display); font-weight: 600; font-size: 30px; line-height: 1; align-self: center; text-align: center; }
+.tile .mass { font-family: var(--f-mono); font-size: 10.5px; text-align: center; color: var(--muted); }
+h1 { font-family: var(--f-display); font-weight: 600; font-size: clamp(26px, 6vw, 34px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); margin: 4px 0 0; font-size: 15px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: 500 13px/1 var(--f-mono); padding: 9px 12px; border-radius: 3px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip:disabled { opacity: .45; cursor: default; }
+.chip:focus-visible, .opt:focus-visible, .btn:focus-visible, .bucket:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--electron); outline-offset: 2px; }
+
+.plan { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: 14px 16px; }
+.plan summary { cursor: pointer; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; list-style: none; }
+.plan summary::-webkit-details-marker { display: none; }
+.plan summary .hint { font: 400 12.5px var(--f-mono); color: var(--muted); }
+.plan-rows { display: grid; gap: 9px; margin-top: 12px; }
+.prow { display: grid; grid-template-columns: 44px minmax(0, 1fr) 72px 44px; gap: 10px; align-items: center; font-variant-numeric: tabular-nums; }
+.prow .lab { font: 500 13px var(--f-mono); }
+.prow .name { font-size: 14px; color: var(--muted); min-width: 0; }
+.prow .acc { font: 400 12.5px var(--f-mono); color: var(--muted); text-align: right; }
+.prow .cnt { font: 500 13px var(--f-mono); text-align: right; }
+.prow.weak .lab, .prow.weak .cnt { color: var(--nucleus); }
+.prow .meter { height: 6px; border-radius: 1px; background: var(--rule); overflow: hidden; }
+.prow .meter span { display: block; height: 100%; background: var(--good); }
+.prow.weak .meter span { background: var(--nucleus); }
+.prow-stack { display: grid; gap: 4px; grid-column: 2; min-width: 0; }
+.plan-foot { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+.linkbtn { background: none; border: none; color: var(--muted); text-decoration: underline; font: inherit; cursor: pointer; padding: 0; }
+
+.progress { display: grid; gap: 6px; }
+.progress-row { display: flex; justify-content: space-between; font: 400 13px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { height: 8px; border-radius: 1px; background: var(--rule); overflow: hidden; display: flex; }
+.bar span { height: 100%; transition: width .3s ease; }
+.bar .g { background: var(--good); } .bar .b { background: var(--bad); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 3px; padding: clamp(18px, 4vw, 28px); display: grid; gap: 18px; }
+.qmeta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font: 500 12px var(--f-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--electron); background: var(--electron-soft); padding: 5px 9px; border-radius: 3px; }
+.tag.lv { color: var(--muted); background: var(--paper-2); }
+.tag.focus { color: var(--nucleus); background: var(--nucleus-soft); }
+.qnum { font: 400 13px var(--f-mono); color: var(--muted); }
+.prompt { font-family: var(--f-display); font-weight: 600; font-size: clamp(19px, 4.4vw, 23px); line-height: 1.35; margin: 0; text-wrap: pretty; }
+.part { display: grid; gap: 10px; }
+.part-label { font: 500 12.5px var(--f-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.opts { display: grid; gap: 10px; }
+.opt {
+  text-align: left; font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 3px; padding: 12px 14px; cursor: pointer;
+  display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; transition: border-color .15s, background .15s;
+}
+.opt:hover:not(:disabled) { border-color: var(--electron); }
+.opt .key { font: 500 13px/28px var(--f-mono); text-align: center; border-radius: 3px; background: var(--paper-2); color: var(--muted); height: 28px; }
+.opt .txt { padding-top: 2px; min-width: 0; }
+.opt:disabled { cursor: default; }
+.opt.right { border-color: var(--good); background: var(--good-soft); }
+.opt.right .key { background: var(--good); color: var(--card); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.wrong .key { background: var(--bad); color: var(--card); }
+.opt.dim { opacity: .55; }
+.numrow { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.numrow input {
+  font: 500 18px var(--f-mono); padding: 11px 14px; border-radius: 3px; border: 1px solid var(--line);
+  background: var(--paper); color: var(--ink); width: 11ch; max-width: 100%;
+}
+.numrow input.right { border-color: var(--good); background: var(--good-soft); }
+.numrow input.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.numrow .unit { font: 400 15px var(--f-mono); color: var(--muted); }
+.numrow .res { font-size: 15px; }
+.numrow .res.ok { color: var(--good); font-weight: 700; }
+.numrow .res.no { color: var(--bad); font-weight: 700; }
+.err { color: var(--bad); font-size: 14px; margin: 0; }
+
+.iso { display: inline-flex; align-items: center; white-space: nowrap; }
+.iso .n { display: inline-flex; flex-direction: column; align-items: flex-end; font-size: .6em; line-height: 1.05; margin-right: 1px; font-family: var(--f-mono); }
+.iso .c { font-size: .6em; align-self: flex-start; margin-left: 1px; font-family: var(--f-mono); }
+
+.feedback { border-left: 3px solid var(--good); padding: 4px 0 4px 14px; display: grid; gap: 6px; }
+.feedback.no { border-color: var(--bad); }
+.feedback strong { font-family: var(--f-display); font-size: 18px; }
+.feedback p { margin: 0; color: var(--ink); }
+.audit { display: grid; gap: 8px; background: var(--paper-2); border-radius: 3px; padding: 12px 14px; }
+.audit p { margin: 0; font-weight: 700; font-size: 15px; }
+.buckets { display: flex; flex-wrap: wrap; gap: 8px; }
+.bucket { font: 700 14px var(--f-body); padding: 8px 12px; border-radius: 3px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; text-align: left; }
+.bucket small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.bucket[aria-pressed="true"] { border-color: var(--nucleus); background: var(--nucleus-soft); }
+
+.actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.btn {
+  font: 700 15px var(--f-body); padding: 12px 20px; border-radius: 3px; cursor: pointer;
+  border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+}
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.kbd { font: 400 12px var(--f-mono); color: var(--muted); }
+
+.result-top { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.score { font-family: var(--f-display); font-weight: 600; font-size: 56px; line-height: 1; font-variant-numeric: tabular-nums; }
+.score small { font-size: 24px; color: var(--muted); font-weight: 500; }
+.verdict { margin: 0; font-size: 17px; max-width: 38ch; }
+.breakdown { display: grid; gap: 10px; }
+.brow { display: grid; grid-template-columns: 56px 1fr 52px; gap: 12px; align-items: center; font-variant-numeric: tabular-nums; }
+.brow .lab { font: 500 13px var(--f-mono); }
+.brow .val { font: 400 13px var(--f-mono); text-align: right; color: var(--muted); }
+.brow .bar { height: 10px; }
+h2 { font-family: var(--f-display); font-weight: 600; font-size: 20px; margin: 0; }
+.bucket-sum { display: grid; gap: 8px; }
+.bsum { display: grid; grid-template-columns: 110px 32px 1fr; gap: 10px; align-items: baseline; font-size: 15px; }
+.bsum b { font-family: var(--f-mono); font-size: 13px; }
+.bsum .n { font: 500 15px var(--f-mono); }
+.bsum span:last-child { color: var(--muted); }
+.missed { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.missed li { border: 1px solid var(--line); border-radius: 3px; padding: 12px 14px; display: grid; gap: 4px; }
+.missed .q { font-weight: 700; }
+.missed .a { color: var(--good); }
+.missed .e { color: var(--muted); font-size: 15px; }
+.legend { font-size: 13px; color: var(--muted); margin: 0; }
+@media (max-width: 460px) {
+  .prow { grid-template-columns: 40px minmax(0, 1fr) 40px; }
+  .prow .acc { display: none; }
+  .bsum { grid-template-columns: 96px 28px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style></head><body>
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Chemistry</a></nav>
+
+<div class="page"><div class="wrap">
+  <header>
+    <div class="tile" aria-hidden="true">
+      <span class="z">3</span>
+      <span class="sym">At</span>
+      <span class="mass">CHAPTER</span>
+    </div>
+    <div>
+      <h1>Atomic Structure Quiz</h1>
+      <p class="sub">Closed book. Shuffled topics. Rounds lean toward what you've been missing.</p>
+    </div>
+  </header>
+
+  <div class="filters" role="group" aria-label="Choose what to practice" id="filters"></div>
+
+  <details class="plan" id="plan" open>
+    <summary><span id="plan-title">Focus plan</span><span class="hint" id="plan-hint"></span></summary>
+    <div class="plan-rows" id="plan-rows"></div>
+    <div class="plan-foot">
+      <span>Accuracy is from your last 10 answers in each section. Weaker sections get more questions.</span>
+      <button class="linkbtn" id="reset">Reset history</button>
+    </div>
+  </details>
+
+  <div class="progress" aria-live="polite">
+    <div class="progress-row"><span id="prog-label"></span><span id="prog-score"></span></div>
+    <div class="bar"><span class="g" id="bar-g"></span><span class="b" id="bar-b"></span></div>
+  </div>
+
+  <main id="stage" class="card"></main>
+  <p class="legend">Press 1–4 to pick an answer and Enter to check or move on. For typed answers, numbers only (units are shown).</p>
+</div></div>
+
+<script>
+const SECTIONS = {
+  "L1.1": "Models & experiments",
+  "L2.1": "Subatomic particles",
+  "L3.1": "Isotopes & notation",
+  "L3.2": "Average atomic mass",
+  "L4":   "Radioactive decay"
+};
+const ROUND = 18;
+const STORE = "shs-atom-quiz-v1";
+// Everyone starts with a blank history; rounds adapt as you answer.
+const SEED = { "L1.1": [], "L2.1": [], "L3.1": [], "L3.2": [], "L4": [] };
+
+const N = (A, Z, S, c = "") => `<span class="iso"><span class="n"><span>${A}</span><span>${Z}</span></span>${S}${c ? `<span class="c">${c}</span>` : ""}</span>`;
+
+const mc = (o, label, fixed) => ({ type: "mc", o, label, fixed });
+const num = (ans, tol, unit, label) => ({ type: "num", ans, tol, unit, label });
+const Q = (s, lv, q, parts, e) => ({ s, lv, q, parts: Array.isArray(parts) ? parts : [parts], e });
+
+const BANK = [
+  // L1.1 — models & experiments
+  Q("L1.1", "Analyze", "If Thomson's plum pudding model were correct, what should have happened to every alpha particle fired at the gold foil?",
+    mc(["Passed straight through with almost no deflection, since the positive charge was spread too thin to push them",
+        "Bounced straight back, since the atom is solid",
+        "Curved sharply toward the electrons, since opposite charges attract",
+        "Been absorbed by the gold atoms"]),
+    "Spread-out positive charge can't push hard on a fast alpha particle anywhere, so plum pudding predicts almost no deflection at all."),
+  Q("L1.1", "Understand", "Cathode rays bent toward a positive plate and away from a negative plate. What property of the rays does this show?",
+    mc(["They carry a negative charge", "They carry a positive charge", "They have no charge", "They have no mass"]),
+    "Opposite charges attract. Bending toward + means the particles are negative."),
+  Q("L1.1", "Understand", "Thomson got identical cathode rays no matter which metal he used for the electrodes. What did this prove?",
+    mc(["All atoms contain the same negative particle (the electron)", "Every metal has a different kind of electron", "Metals have no positive charge", "The rays came from the glass tube, not the metal"]),
+    "Same particle from every metal means the electron is part of every atom."),
+  Q("L1.1", "Analyze", "Only about 1 in 8,000 alpha particles bounced back off the gold foil. Why so few?",
+    mc(["The nucleus is so tiny that almost no alpha particles pass close enough to it", "Most alpha particles were too slow", "The electrons blocked most of them", "Gold nuclei are only slightly positive"]),
+    "The nucleus takes up a tiny fraction of the atom's volume, so a direct near-hit is rare. That rarity is evidence of how small it is."),
+  Q("L1.1", "Understand", "Which observation from Millikan's oil drop experiment let him find the charge of one electron?",
+    mc(["Every drop's charge was a whole-number multiple of one smallest value", "The drops all fell at the same speed", "The drops were attracted to the negative plate", "Heavier drops had no charge"]),
+    "If every charge is a multiple of one value, that value is the charge of a single electron."),
+  Q("L1.1", "Retrieve", "Which two of Dalton's postulates were later revised?",
+    mc(["Atoms can't be divided, and all atoms of an element are identical",
+        "Matter is made of atoms, and atoms combine in whole-number ratios",
+        "Atoms combine in whole-number ratios, and atoms can't be divided",
+        "Matter is made of atoms, and all atoms of an element are identical"]),
+    "Subatomic particles broke \"indivisible.\" Isotopes broke \"identical.\""),
+  Q("L1.1", "Apply", "Millikan found the electron's charge. Thomson already knew its charge-to-mass ratio. What could scientists then calculate?",
+    mc(["The mass of the electron", "The size of the nucleus", "The number of neutrons", "The speed of light"]),
+    "Know the charge and the charge ÷ mass ratio, and you can solve for the mass (about 1/1840 of a proton)."),
+  Q("L1.1", "Understand", "Which gold foil observation showed that the atom is mostly empty space?",
+    mc(["Most alpha particles passed straight through", "A few bounced straight back", "Some were deflected at angles", "The foil glowed when hit"]),
+    "Straight through = nothing in the way for nearly every particle."),
+
+  // L2.1 — subatomic particles
+  Q("L2.1", "Apply", "An atom has 35 protons, 45 neutrons, and 36 electrons. What is its overall charge? (Type it like −1 or 1−.)",
+    num(-1, 0, "", "Charge"),
+    "Charge = protons − electrons = 35 − 36 = −1. Neutrons don't affect charge."),
+  Q("L2.1", "Understand", "Which particle determines an atom's chemical identity (which element it is)?",
+    mc(["Proton", "Neutron", "Electron", "Whichever is most common"]),
+    "Atomic number = number of protons. Change the protons and you have a different element."),
+  Q("L2.1", "Understand", "When an atom becomes an ion, which particle's number changes?",
+    mc(["Electron", "Proton", "Neutron", "Proton and neutron together"]),
+    "Ions form by gaining or losing electrons. Protons stay the same, so it's still the same element."),
+  Q("L2.1", "Retrieve", "Which row of the particle spec sheet is correct?",
+    mc(["Neutron: charge 0, mass ≈ 1 amu, in the nucleus",
+        "Electron: charge −1, mass ≈ 1 amu, outside the nucleus",
+        "Proton: charge +1, mass ≈ 0 amu, in the nucleus",
+        "Neutron: charge +1, mass ≈ 1 amu, in the nucleus"]),
+    "Proton +1, 1 amu, nucleus. Neutron 0, 1 amu, nucleus. Electron −1, ≈ 0 amu (1/1840), outside the nucleus."),
+  Q("L2.1", "Apply", "A neutral atom loses 2 electrons. What happens?",
+    mc(["Its charge becomes 2+; the element and mass number stay the same",
+        "Its charge becomes 2−; the element stays the same",
+        "It becomes a different element",
+        "Its mass number drops by 2"]),
+    "Losing negatives leaves more positives: 2+. Electrons barely have mass and don't count in the mass number."),
+  Q("L2.1", "Apply", "One neutron is added to a nucleus. What does the atom become?",
+    mc(["A heavier isotope of the same element", "A different element", "A positive ion", "A negative ion"]),
+    "Same protons = same element. One more neutron = mass number +1 = a new isotope."),
+  Q("L2.1", "Apply", "One proton is added to a nucleus. What does the atom become?",
+    mc(["A different element", "An isotope of the same element", "A positive ion of the same element", "The same atom, only heavier"]),
+    "The atomic number went up by 1, so it's the next element on the periodic table."),
+  Q("L2.1", "Analyze", "Why don't electrons count toward the mass number?",
+    mc(["An electron's mass is about 1/1840 of a proton's, so it barely adds anything", "Electrons have no mass at all", "Electrons are outside the atom", "Electrons cancel out the protons' mass"]),
+    "Electrons do have mass, just very little. Mass number counts only the heavy particles: protons + neutrons."),
+  Q("L2.1", "Understand", "Which part of the atom holds nearly all of its mass but takes up a tiny fraction of its volume?",
+    mc(["The nucleus", "The electron cloud", "The energy levels", "The empty space"]),
+    "Protons and neutrons (≈ 1 amu each) are packed into the tiny nucleus."),
+  Q("L2.1", "Apply", "A neutral atom has a mass number of 39 and 20 neutrons. How many electrons does it have?",
+    num(19, 0, "electrons"),
+    "Protons = 39 − 20 = 19. Neutral, so electrons = protons = 19 (potassium)."),
+
+  // L3.1 — isotopes & notation
+  Q("L3.1", "Apply", "Which is the correct notation for an atom with 35 protons, 45 neutrons, and 36 electrons?",
+    mc([N(80, 35, "Br", "−"), N(80, 35, "Br", "+"), N(45, 35, "Br", "−"), N(80, 36, "Kr")]),
+    "35 protons = bromine (Z = 35). Mass number = 35 + 45 = 80. One extra electron = 1−."),
+  Q("L3.1", "Apply", `How many neutrons are in ${N(207, 82, "Pb")}?`,
+    num(125, 0, "neutrons"),
+    "Neutrons = 207 − 82 = 125."),
+  Q("L3.1", "Apply", `How many electrons are in ${N(52, 24, "Cr", "3+")}?`,
+    num(21, 0, "electrons"),
+    "Protons = 24. A 3+ charge means 3 electrons were lost: 24 − 3 = 21."),
+  Q("L3.1", "Apply", `How many electrons are in ${N(80, 34, "Se", "2−")}?`,
+    num(36, 0, "electrons"),
+    "Protons = 34. A 2− charge means 2 electrons were gained: 34 + 2 = 36."),
+  Q("L3.1", "Understand", "Which pair are isotopes of each other?",
+    mc([`${N(12, 6, "C")} and ${N(13, 6, "C")}`, `${N(14, 6, "C")} and ${N(14, 7, "N")}`, `${N(40, 18, "Ar")} and ${N(40, 20, "Ca")}`, `${N(16, 8, "O")} and ${N(16, 8, "O", "2−")}`]),
+    "Isotopes: same protons, different neutrons. Same mass number with different protons is two different elements. O and O²⁻ are the same isotope with a different charge."),
+  Q("L3.1", "Apply", "An atom has 17 protons and 20 neutrons. Which is its hyphen notation?",
+    mc(["Chlorine-37", "Chlorine-20", "Chlorine-17", "Calcium-37"]),
+    "17 protons = chlorine. Mass number = 17 + 20 = 37."),
+  Q("L3.1", "Analyze", "Uranium-235 and uranium-238 behave almost identically in chemical reactions. Why?",
+    mc(["They have the same protons and electrons; only the neutron count differs", "They have the same number of neutrons", "Their masses are identical", "Isotopes never react chemically"]),
+    "Chemistry is about electrons, and electrons follow protons. Neutrons change the mass, not the chemistry."),
+
+  // L3.2 — average atomic mass
+  Q("L3.2", "Understand", "Magnesium: Mg-24 (78.99%, 23.985 amu), Mg-25 (10.00%, 24.986 amu), Mg-26 (11.01%, 25.983 amu).",
+    [mc(["Closer to 24", "Closer to 25", "Closer to 26"], "Step 1 · Predict before you calculate", true),
+     num(24.31, 0.006, "amu", "Step 2 · Calculate (2 decimal places)")],
+    "Mg-24 is about 79% of atoms, so the average is pulled toward 24. (23.985 × 0.7899) + (24.986 × 0.1000) + (25.983 × 0.1101) = 18.946 + 2.499 + 2.861 = 24.31 amu."),
+  Q("L3.2", "Analyze", "Boron has two isotopes, B-10 and B-11. A student finds the average atomic mass as (10 + 11) ÷ 2 = 10.5 amu. What is the flaw?",
+    mc(["It treats both isotopes as equally common instead of weighting by abundance",
+        "It should add the masses instead of averaging them",
+        "It should use atomic numbers instead of mass numbers",
+        "It should divide by the number of neutrons"]),
+    "A plain average assumes 50/50. Boron is about 80% B-11, so the real average is pulled toward 11."),
+  Q("L3.2", "Apply", "Boron: B-10 is 10.013 amu (19.9%) and B-11 is 11.009 amu (80.1%).",
+    [mc(["Closer to 10", "Closer to 11", "Exactly 10.5"], "Step 1 · Predict", true),
+     num(10.81, 0.006, "amu", "Step 2 · Calculate (2 decimal places)")],
+    "(10.013 × 0.199) + (11.009 × 0.801) = 1.993 + 8.818 = 10.81 amu. Closer to 11 because B-11 is the more common isotope."),
+  Q("L3.2", "Analyze", "A student says: \"Every carbon atom has a mass of exactly 12.01 amu.\" Why is that impossible?",
+    mc(["12.01 is a weighted average of carbon's isotopes; no single atom has that mass",
+        "Carbon atoms have no mass, only charge",
+        "Every carbon atom actually has a mass of exactly 6 amu",
+        "The periodic table rounds every mass up"]),
+    "Individual carbon atoms are C-12 or C-13 (or rarely C-14). 12.01 is the abundance-weighted average of all of them."),
+  Q("L3.2", "Understand", "What's the difference between mass number and average atomic mass?",
+    mc(["Mass number is a whole-number count of protons + neutrons in one isotope; average atomic mass is the weighted average of all of an element's isotopes",
+        "They are the same number, just rounded differently",
+        "Mass number is on the periodic table; average atomic mass is not",
+        "Mass number counts electrons; average atomic mass does not"]),
+    "Mass number is always a whole number and belongs to one isotope. Average atomic mass has decimals and is what the periodic table shows."),
+  Q("L3.2", "Apply", "Gallium: Ga-69 is 68.926 amu (60.11%) and Ga-71 is 70.925 amu (39.89%). What is gallium's average atomic mass?",
+    num(69.72, 0.006, "amu"),
+    "(68.926 × 0.6011) + (70.925 × 0.3989) = 41.431 + 28.292 = 69.72 amu."),
+  Q("L3.2", "Apply", "Silicon: Si-28 is 27.977 amu (92.23%), Si-29 is 28.976 amu (4.68%), Si-30 is 29.974 amu (3.09%). What is the average atomic mass?",
+    num(28.09, 0.011, "amu"),
+    "25.803 + 1.356 + 0.926 = 28.09 amu (28.085 rounds to 28.09). Three isotopes, same steps."),
+  Q("L3.2", "Analyze", "A student calculates chlorine's average atomic mass and gets 3,545 amu. What most likely went wrong?",
+    mc(["They multiplied by the percentages (75.78) instead of the decimals (0.7578)",
+        "They used the wrong isotopes",
+        "They forgot to add the two products",
+        "They divided by 2 at the end"]),
+    "3,545 is 100× too big. Convert each percent to a decimal first. This is a clerical error: a quick sanity check (the answer must sit between the isotope masses) catches it."),
+  Q("L3.2", "Analyze", "An element has isotopes X-35 (34.969 amu) and X-37 (36.966 amu). Its average atomic mass is 35.45 amu. What percent is X-35?",
+    num(75.9, 0.5, "%"),
+    "Let x = fraction of X-35: 34.969x + 36.966(1 − x) = 35.45 → −1.997x = −1.516 → x = 0.759, about 75.9%."),
+  Q("L3.2", "Analyze", "Lithium: Li-6 is 6.015 amu and Li-7 is 7.016 amu. The average atomic mass is 6.94 amu. What percent is Li-6?",
+    num(7.6, 0.3, "%"),
+    "6.015x + 7.016(1 − x) = 6.94 → −1.001x = −0.076 → x = 0.076, about 7.6%."),
+  Q("L3.2", "Analyze", "Silver has two isotopes, Ag-107 and Ag-109. Its average atomic mass is 107.87 amu. What does that tell you about their abundances?",
+    mc(["They are close to equal, with slightly more Ag-107", "Almost all silver is Ag-109", "Almost all silver is Ag-107", "They are exactly 50/50"]),
+    "107.87 is a little below the midpoint (108), so Ag-107 is slightly more common. The real split is about 52% / 48%."),
+  Q("L3.2", "Understand", "Why do most masses on the periodic table have decimals?",
+    mc(["They are weighted averages of each element's naturally occurring isotopes", "Electrons add a fraction of a mass unit", "Scientists haven't measured them exactly", "Protons and neutrons each weigh slightly more than 1 amu"]),
+    "The decimal comes from averaging isotopes by abundance."),
+
+  // L4 — radioactive decay
+  Q("L4", "Retrieve", "What is the symbol for an alpha particle, and how does alpha emission change the nucleus?",
+    mc([`${N(4, 2, "He")}; mass number −4, atomic number −2`, `${N(0, "−1", "e")}; mass number unchanged, atomic number +1`, `${N(4, 2, "He")}; mass number −2, atomic number −4`, `${N(0, 0, "γ")}; no change`]),
+    "An alpha particle is a helium nucleus: 2 protons + 2 neutrons."),
+  Q("L4", "Retrieve", "What is the symbol for a beta particle, and how does beta emission change the nucleus?",
+    mc([`${N(0, "−1", "e")}; mass number unchanged, atomic number +1`, `${N(0, "−1", "e")}; mass number −1, atomic number −1`, `${N(4, 2, "He")}; mass number −4, atomic number −2`, `${N(1, 0, "n")}; mass number −1, atomic number unchanged`]),
+    "In beta decay a neutron turns into a proton (atomic number +1) and an electron is shot out. Total particles in the nucleus don't change."),
+  Q("L4", "Understand", "Which radiation has no mass and no charge?",
+    mc(["Gamma", "Alpha", "Beta", "None of them"]),
+    "Gamma is high-energy light: no mass, no charge. It doesn't change the mass number or atomic number."),
+  Q("L4", "Apply", `Complete the equation: ${N(238, 92, "U")} → ${N(4, 2, "He")} + ?`,
+    [num(234, 0, "", "Mass number of the product"), num(90, 0, "", "Atomic number of the product")],
+    "Mass: 238 − 4 = 234. Atomic number: 92 − 2 = 90, which is thorium. Product: thorium-234."),
+  Q("L4", "Apply", "Carbon-14 decays by beta emission. What does it become, and what happens inside the nucleus?",
+    mc([`${N(14, 7, "N")}; a neutron turns into a proton`, `${N(14, 5, "B")}; a proton turns into a neutron`, `${N(10, 4, "Be")}; it loses an alpha particle`, `${N(14, 6, "C")}; nothing changes`]),
+    `${N(14, 6, "C")} → ${N(14, 7, "N")} + ${N(0, "−1", "e")}. Atomic number goes up by 1, mass number stays 14.`),
+  Q("L4", "Understand", "What makes a nucleus unstable?",
+    mc(["Its ratio of neutrons to protons is outside the stable range, so it decays to become more stable", "It has too many electrons", "It has lost all its electrons", "It is at a high temperature"]),
+    "Unstable nuclei release particles or energy until they reach a stable neutron-to-proton ratio."),
+  Q("L4", "Understand", "What is the key difference between a chemical reaction and a nuclear reaction?",
+    mc(["Chemical reactions involve electrons and keep the elements the same; nuclear reactions change the nucleus and can turn one element into another",
+        "Chemical reactions change the nucleus; nuclear reactions involve electrons",
+        "Nuclear reactions only happen in stars",
+        "There is no real difference"]),
+    "Chemistry rearranges electrons. Nuclear reactions change protons and neutrons."),
+  Q("L4", "Apply", `What particle is emitted? ${N(210, 83, "Bi")} → ${N(210, 84, "Po")} + ?`,
+    mc([`A beta particle, ${N(0, "−1", "e")}`, `An alpha particle, ${N(4, 2, "He")}`, "A gamma ray", `A neutron, ${N(1, 0, "n")}`]),
+    "Mass stays 210 and atomic number goes up by 1. That's beta emission."),
+  Q("L4", "Apply", `${N(222, 86, "Rn")} undergoes alpha decay. What is the atomic number of the product?`,
+    num(84, 0, ""),
+    "86 − 2 = 84 (polonium-218)."),
+];
+BANK.forEach((q, i) => { q.id = i; });
+
+const BUCKETS = {
+  clerical:   { name: "Clerical",   desc: "Rushed, misread, math slip", action: "Do a 2-minute check of every answer before you hand in the test." },
+  retrieval:  { name: "Retrieval",  desc: "Forgot a fact or formula",   action: "Do two 10-minute rounds of writing it out from memory on a blank page." },
+  conceptual: { name: "Conceptual", desc: "Didn't know the method or why", action: "Star these and ask about them in class." }
+};
+
+const $ = id => document.getElementById(id);
+const KEYS = ["1", "2", "3", "4"];
+let state, hist;
+
+function freshHist() { return { recent: JSON.parse(JSON.stringify(SEED)), missed: [], seen: [] }; }
+function loadHist() {
+  try { const h = JSON.parse(localStorage.getItem(STORE)); if (h && h.recent) return h; } catch (e) {}
+  return freshHist();
+}
+function saveHist() { try { localStorage.setItem(STORE, JSON.stringify(hist)); } catch (e) {} }
+
+function accuracy(sec) {
+  const r = hist.recent[sec] || [];
+  return r.length ? r.reduce((a, b) => a + b, 0) / r.length : null;
+}
+function planCounts() {
+  const secs = Object.keys(SECTIONS);
+  const w = {};
+  secs.forEach(s => { const a = accuracy(s); w[s] = 0.15 + (1 - (a === null ? 0.85 : a)); });
+  const total = secs.reduce((t, s) => t + w[s], 0);
+  const raw = {}, out = {};
+  secs.forEach(s => { raw[s] = ROUND * w[s] / total; out[s] = Math.max(2, Math.floor(raw[s])); });
+  let sum = secs.reduce((t, s) => t + out[s], 0);
+  const byRem = secs.slice().sort((a, b) => (raw[b] - Math.floor(raw[b])) - (raw[a] - Math.floor(raw[a])) || w[b] - w[a]);
+  for (let k = 0; sum < ROUND && k < 50; k++) { const s = byRem[k % byRem.length]; out[s]++; sum++; }
+  const byLow = secs.slice().sort((a, b) => w[a] - w[b]);
+  for (let k = 0; sum > ROUND && k < 50; k++) { const s = byLow[k % byLow.length]; if (out[s] > 2) { out[s]--; sum--; } }
+  secs.forEach(s => { out[s] = Math.min(out[s], BANK.filter(q => q.s === s).length); });
+  return out;
+}
+function isWeak(sec) { const a = accuracy(sec); return a !== null && a < 0.8; }
+
+function shuffle(a) {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+  return r;
+}
+function pickFrom(sec, n) {
+  const pool = shuffle(BANK.filter(q => q.s === sec));
+  const rank = q => hist.missed.includes(q.id) ? 0 : (hist.seen.includes(q.id) ? 2 : 1);
+  return pool.sort((a, b) => rank(a) - rank(b)).slice(0, n);
+}
+function interleave(qs) {
+  const groups = {};
+  qs.forEach(q => (groups[q.s] = groups[q.s] || []).push(q));
+  const out = []; let last = null;
+  while (out.length < qs.length) {
+    const opts = Object.keys(groups).filter(s => groups[s].length);
+    let cands = opts.filter(s => s !== last);
+    if (!cands.length) cands = opts;
+    const most = Math.max(...cands.map(s => groups[s].length));
+    const top = shuffle(cands.filter(s => groups[s].length === most));
+    const s = top[0];
+    out.push(groups[s].shift()); last = s;
+  }
+  return out;
+}
+function makeCard(q) {
+  return { id: q.id, orders: q.parts.map(p => p.type === "mc" ? (p.fixed ? p.o.map((_, i) => i) : shuffle(p.o.map((_, i) => i))) : null) };
+}
+function build(mode, onlyIds) {
+  let qs;
+  if (onlyIds) qs = BANK.filter(q => onlyIds.includes(q.id));
+  else if (mode === "focus") { const c = planCounts(); qs = Object.keys(c).flatMap(s => pickFrom(s, c[s])); }
+  else if (mode === "missed") qs = BANK.filter(q => hist.missed.includes(q.id));
+  else qs = BANK.filter(q => q.s === mode);
+  const deck = (mode === "focus" || onlyIds || mode === "missed") ? interleave(qs) : shuffle(qs);
+  return { mode, deck: deck.map(makeCard), i: 0, part: 0, partRes: [], inputs: [], answers: [], numErr: "", bucket: null };
+}
+
+function parseNum(s) {
+  s = String(s).trim().replace(/[−–—]/g, "-").replace(/,/g, "").replace(/amu|%|electrons?|neutrons?|protons?/gi, "").trim();
+  const m = s.match(/^([+-]?)\s*(\d*\.?\d+)\s*([+-]?)$/);
+  if (!m) return NaN;
+  const sign = m[1] || m[3];
+  const v = parseFloat(m[2]);
+  return sign === "-" ? -v : v;
+}
+
+function renderFilters() {
+  const missedN = hist.missed.length;
+  const opts = [["focus", `Focus round · ${ROUND}`], ["missed", `Missed so far · ${missedN}`], ...Object.keys(SECTIONS).map(k => [k, `${k} · ${SECTIONS[k]}`])];
+  $("filters").innerHTML = opts.map(([k, label]) =>
+    `<button class="chip" id="chip-${k.replace(".", "-")}" aria-pressed="${state.mode === k}" data-k="${k}" ${k === "missed" && !missedN ? "disabled" : ""}>${label}</button>`
+  ).join("");
+  $("filters").querySelectorAll(".chip").forEach(b => b.onclick = () => { state = build(b.dataset.k); render(); });
+}
+
+function renderPlan() {
+  const inDeck = {};
+  state.deck.forEach(card => { const s = BANK[card.id].s; inDeck[s] = (inDeck[s] || 0) + 1; });
+  const isFocus = state.mode === "focus";
+  $("plan-title").textContent = isFocus ? "Focus plan for this round" : "Your accuracy by section";
+  const weak = Object.keys(SECTIONS).filter(isWeak);
+  $("plan-hint").textContent = weak.length ? `Leaning on ${weak.join(" & ")}` : "No weak spots right now";
+  $("plan-rows").innerHTML = Object.keys(SECTIONS).map(s => {
+    const a = accuracy(s);
+    const pct = a === null ? null : Math.round(a * 100);
+    const n = (hist.recent[s] || []).length;
+    return `<div class="prow ${isWeak(s) ? "weak" : ""}">
+      <span class="lab">${s}</span>
+      <div class="prow-stack"><span class="name">${SECTIONS[s]}</span><div class="meter"><span style="width:${pct ?? 0}%"></span></div></div>
+      <span class="acc">${pct === null ? "not tested" : `${pct}% of ${n}`}</span>
+      <span class="cnt" title="Questions from this section in the current set">×${inDeck[s] || 0}</span>
+    </div>`;
+  }).join("");
+}
+
+function renderProgress() {
+  const n = state.deck.length;
+  const right = state.answers.filter(a => a.ok).length;
+  const wrong = state.answers.length - right;
+  const done = state.i >= n;
+  $("prog-label").textContent = done ? `Finished ${n} questions` : `Question ${state.i + 1} of ${n}`;
+  $("prog-score").textContent = `${right} right · ${wrong} missed`;
+  $("bar-g").style.width = (n ? right / n * 100 : 0) + "%";
+  $("bar-b").style.width = (n ? wrong / n * 100 : 0) + "%";
+}
+
+function render() {
+  renderFilters();
+  renderPlan();
+  renderProgress();
+  if (!state.deck.length) {
+    $("stage").innerHTML = `<p class="prompt">Nothing to retry yet.</p><p>Questions you miss will collect here.</p>`;
+    return;
+  }
+  if (state.i >= state.deck.length) return renderResults();
+  const card = state.deck[state.i];
+  const q = BANK[card.id];
+  const done = state.partRes.length === q.parts.length;
+
+  const partsHtml = q.parts.map((p, pi) => {
+    if (pi > state.part && !done) return "";
+    const answered = pi < state.partRes.length;
+    const label = p.label ? `<span class="part-label">${p.label}</span>` : "";
+    if (p.type === "mc") {
+      const order = card.orders[pi];
+      const correctPos = order.indexOf(0);
+      const picked = answered ? state.inputs[pi] : null;
+      const opts = order.map((oi, pos) => {
+        let cls = "opt";
+        if (answered) cls += pos === correctPos ? " right" : pos === picked ? " wrong" : " dim";
+        return `<button class="${cls}" id="opt-${pi}-${pos}" data-pi="${pi}" data-pos="${pos}" ${answered ? "disabled" : ""}><span class="key">${KEYS[pos]}</span><span class="txt">${p.o[oi]}</span></button>`;
+      }).join("");
+      return `<div class="part">${label}<div class="opts">${opts}</div></div>`;
+    }
+    const val = answered ? state.inputs[pi] : "";
+    const ok = answered ? state.partRes[pi] : null;
+    return `<div class="part">${label}<div class="numrow">
+      <input id="num-${pi}" inputmode="decimal" autocomplete="off" aria-label="${p.label || "Your answer"}" value="${val}" ${answered ? `disabled class="${ok ? "right" : "wrong"}"` : ""} placeholder="?">
+      ${p.unit ? `<span class="unit">${p.unit}</span>` : ""}
+      ${answered ? `<span class="res ${ok ? "ok" : "no"}">${ok ? "✓" : `✗ Answer: ${p.ans < 0 ? "−" + Math.abs(p.ans) : p.ans}`}</span>` : `<button class="btn" id="check-${pi}">Check</button>`}
+    </div>${!answered && state.numErr ? `<p class="err">${state.numErr}</p>` : ""}</div>`;
+  }).join("");
+
+  let tail = "";
+  if (done) {
+    const ok = state.partRes.every(Boolean);
+    const audit = ok ? "" : `<div class="audit"><p>Why did you miss it?</p><div class="buckets">${Object.entries(BUCKETS).map(([k, b]) =>
+      `<button class="bucket" id="bucket-${k}" data-b="${k}" aria-pressed="${state.bucket === k}">${b.name}<small>${b.desc}</small></button>`).join("")}</div></div>`;
+    tail = `<div class="feedback ${ok ? "" : "no"}" role="status"><strong>${ok ? "Correct." : "Not quite."}</strong><p>${q.e}</p></div>${audit}`;
+  }
+  const focusTag = state.mode === "focus" && isWeak(q.s) ? `<span class="tag focus">Focus</span>` : "";
+  $("stage").innerHTML = `
+    <div class="qmeta"><div class="tags"><span class="tag">${q.s} · ${SECTIONS[q.s]}</span><span class="tag lv">${q.lv}</span>${focusTag}</div></div>
+    <p class="prompt">${q.q}</p>
+    ${partsHtml}
+    ${tail}
+    <div class="actions">
+      <span class="kbd">${done ? "Enter → next" : q.parts[state.part].type === "num" ? "Type a number, then Enter" : "Pick an answer"}</span>
+      ${done ? `<button class="btn" id="next">${state.i + 1 === state.deck.length ? "See results" : "Next question"}</button>` : ""}
+    </div>`;
+
+  $("stage").querySelectorAll(".opt:not(:disabled)").forEach(b => b.onclick = () => answerMc(+b.dataset.pos));
+  const chk = $("check-" + state.part);
+  if (chk) chk.onclick = answerNum;
+  const inp = $("num-" + state.part);
+  if (inp && !done) { inp.focus({ preventScroll: true }); inp.oninput = () => { state.inputs[state.part] = inp.value; }; }
+  $("stage").querySelectorAll(".bucket").forEach(b => b.onclick = () => { state.bucket = b.dataset.b; render(); });
+  if (done) { const n = $("next"); n.onclick = next; if (document.activeElement === document.body || !document.activeElement?.classList.contains("bucket")) n.focus({ preventScroll: true }); }
+}
+
+function currentQ() { return BANK[state.deck[state.i].id]; }
+
+function answerMc(pos) {
+  const q = currentQ(); const p = q.parts[state.part];
+  if (!p || p.type !== "mc" || state.partRes.length > state.part) return;
+  const order = state.deck[state.i].orders[state.part];
+  if (pos >= order.length) return;
+  state.inputs[state.part] = pos;
+  state.partRes[state.part] = order[pos] === 0;
+  advancePart();
+}
+function answerNum() {
+  const q = currentQ(); const p = q.parts[state.part];
+  if (!p || p.type !== "num") return;
+  const inp = $("num-" + state.part);
+  const raw = inp ? inp.value : "";
+  const v = parseNum(raw);
+  if (isNaN(v)) { state.numErr = "Type a number, like 24.31 or −1."; state.inputs[state.part] = raw; render(); return; }
+  state.numErr = "";
+  state.inputs[state.part] = raw.trim();
+  state.partRes[state.part] = Math.abs(v - p.ans) <= p.tol + 1e-9;
+  advancePart();
+}
+function advancePart() {
+  const q = currentQ();
+  if (state.partRes.length < q.parts.length) state.part++;
+  else record();
+  render();
+}
+function record() {
+  const q = currentQ();
+  const ok = state.partRes.every(Boolean);
+  state.answers.push({ id: q.id, ok, bucket: null });
+  const r = hist.recent[q.s] = (hist.recent[q.s] || []);
+  r.push(ok ? 1 : 0); while (r.length > 10) r.shift();
+  if (!hist.seen.includes(q.id)) hist.seen.push(q.id);
+  if (ok) hist.missed = hist.missed.filter(x => x !== q.id);
+  else if (!hist.missed.includes(q.id)) hist.missed.push(q.id);
+  saveHist();
+}
+function next() {
+  if (state.partRes.length < currentQ().parts.length) return;
+  state.answers[state.answers.length - 1].bucket = state.bucket;
+  state.i++; state.part = 0; state.partRes = []; state.inputs = []; state.bucket = null; state.numErr = "";
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderResults() {
+  const n = state.answers.length;
+  const right = state.answers.filter(a => a.ok).length;
+  const pct = n ? right / n : 0;
+  const verdict = pct === 1 ? "Perfect round. Start another focus round to keep it sharp."
+    : pct >= 0.8 ? "Strong. Patch the misses below, then retry them."
+    : pct >= 0.6 ? "Getting there. Sort the misses below and work on the biggest type first."
+    : "Lots of gaps found, which is the point. Work through the plan below, then go again.";
+  const secs = Object.keys(SECTIONS).map(k => {
+    const a = state.answers.filter(x => BANK[x.id].s === k);
+    if (!a.length) return "";
+    const r = a.filter(x => x.ok).length;
+    return `<div class="brow"><span class="lab">${k}</span><div class="bar"><span class="g" style="width:${r / a.length * 100}%"></span><span class="b" style="width:${(a.length - r) / a.length * 100}%"></span></div><span class="val">${r}/${a.length}</span></div>`;
+  }).join("");
+  const missed = state.answers.filter(a => !a.ok);
+  const counts = { clerical: 0, retrieval: 0, conceptual: 0, none: 0 };
+  missed.forEach(a => counts[a.bucket || "none"]++);
+  const auditHtml = missed.length ? `<h2>Study plan for the misses</h2><div class="bucket-sum">${Object.entries(BUCKETS).map(([k, b]) =>
+      `<div class="bsum"><b>${b.name}</b><span class="n">${counts[k]}</span><span>${b.action}</span></div>`).join("")}
+      ${counts.none ? `<div class="bsum"><b>Not sorted</b><span class="n">${counts.none}</span><span>Decide which type each one was. That tells you how to fix it.</span></div>` : ""}</div>` : "";
+  $("stage").innerHTML = `
+    <div class="result-top">
+      <div class="score">${right}<small>/${n}</small></div>
+      <p class="verdict">${verdict}</p>
+    </div>
+    <div class="breakdown">${secs}</div>
+    ${auditHtml}
+    ${missed.length ? `<h2>Review what you missed</h2><ul class="missed">${missed.map(a => { const q = BANK[a.id];
+      const ans = q.parts.map(p => p.type === "mc" ? p.o[0] : `${p.ans < 0 ? "−" + Math.abs(p.ans) : p.ans}${p.unit ? " " + p.unit : ""}`).join(" · ");
+      return `<li><span class="tag" style="justify-self:start">${q.s}${a.bucket === "conceptual" ? " · ★ ask in class" : a.bucket ? " · " + BUCKETS[a.bucket].name : ""}</span><span class="q">${q.q}</span><span class="a">Answer: ${ans}</span><span class="e">${q.e}</span></li>`; }).join("")}</ul>` : ""}
+    <div class="actions">
+      ${missed.length ? `<button class="btn" id="retry-missed">Retry the ${missed.length} I missed</button>` : ""}
+      <button class="btn ${missed.length ? "ghost" : ""}" id="restart">New focus round</button>
+    </div>`;
+  if (missed.length) $("retry-missed").onclick = () => { state = build("retry", missed.map(a => a.id)); render(); };
+  $("restart").onclick = () => { state = build("focus"); render(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+}
+
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!state.deck.length || state.i >= state.deck.length) return;
+  const q = currentQ();
+  const done = state.partRes.length === q.parts.length;
+  const p = q.parts[state.part];
+  const inInput = document.activeElement && document.activeElement.tagName === "INPUT";
+  if (!done && p.type === "mc" && !inInput) {
+    const k = KEYS.indexOf(e.key);
+    if (k >= 0) { answerMc(k); e.preventDefault(); return; }
+  }
+  if (e.key === "Enter") {
+    if (!done && p.type === "num") { answerNum(); e.preventDefault(); }
+    else if (done && document.activeElement?.id !== "next" && !document.activeElement?.classList.contains("bucket")) { next(); e.preventDefault(); }
+  }
+});
+
+let resetArmed = false;
+$("reset").onclick = () => {
+  if (!resetArmed) { resetArmed = true; $("reset").textContent = "Click again to reset"; setTimeout(() => { resetArmed = false; $("reset").textContent = "Reset history"; }, 4000); return; }
+  resetArmed = false; $("reset").textContent = "Reset history";
+  hist = freshHist(); saveHist(); state = build("focus"); render();
+};
+
+hist = loadHist();
+state = build("focus");
+render();
+</script>
+</body></html>

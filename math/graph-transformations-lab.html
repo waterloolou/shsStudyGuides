@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Graph Transformations Lab</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<style>
+:root{
+  --bg:var(--paper); --surface:var(--card); --line:#d8cfbc;
+  --grid:#ebe4d5; --axis:#6e675b; --accent:var(--blue); --accent-ink:#fffdf8;
+  --target:#c07a1e; --base:#a39a88; --good:var(--green); --bad:var(--red);
+  --good-bg:var(--green-soft); --bad-bg:var(--red-soft); --field:#fffdf8;
+  --display:var(--f-head); --body:var(--f-body);
+  --math:"STIX Two Text","Cambria Math","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+[hidden]:not([hidden=until-found i]){display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.score{font-variant-numeric:tabular-nums;color:var(--muted);font-size:15px;white-space:nowrap}
+.score b{color:var(--ink);font-size:18px}
+.tabs{display:flex;gap:2px;margin:18px 0 16px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{appearance:none;border:0;background:none;font:inherit;font-weight:600;color:var(--muted);padding:10px 14px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:840px){.main{grid-template-columns:1fr}}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px;min-width:0}
+#svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#svg.clickable{cursor:crosshair}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;font-size:13px;color:var(--muted);padding:8px 0 2px}
+.sw{display:inline-block;width:20px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.sw.dash{border-top-style:dashed}
+.pane{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kicker{font-size:14px;font-weight:600;color:var(--muted);margin:0}
+.prompt{font-family:var(--math);font-size:22px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;overflow-x:auto}
+.prompt .lead{display:block;font-family:var(--body);font-size:15px;color:var(--muted);margin-bottom:4px}
+.prompt ol{margin:4px 0 0;padding-left:1.4em;font-family:var(--body);font-size:17px;display:grid;gap:6px}
+.vec{display:inline-grid;line-height:1.15;text-align:center;padding:0 7px;margin:0 2px;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:9px;vertical-align:middle;font-family:var(--math);font-size:.95em}
+.hint{margin:0;color:var(--muted);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row label{font-weight:600;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.b{font:inherit;font-weight:600;font-size:15px;padding:9px 14px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.b.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.b:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fb{border-radius:var(--radius);padding:10px 12px;font-weight:600}
+.fb:empty{display:none}
+.fb.good{background:var(--good-bg);color:var(--good)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb.info{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.work{font-size:16px;display:flex;flex-direction:column;gap:8px}
+.work:empty{display:none}
+.work p{margin:0}
+.work .math,.math{font-family:var(--math);font-size:18px}
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.tw table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}
+.tw td,.tw th{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;white-space:nowrap}
+.tw tr:last-child td{border-bottom:0}
+.tw th{font-size:13px;color:var(--muted)}
+input.n{font-family:var(--math);font-size:20px;width:3.4em;padding:2px 6px;border:1px solid var(--line);border-bottom:2px solid var(--muted);border-radius:2px;background:var(--field);color:var(--ink);text-align:center}
+input.n.wide{width:7em}
+input.n.good{border-color:var(--good);background:var(--good-bg)}
+input.n.bad{border-color:var(--bad);background:var(--bad-bg)}
+select{font:inherit;padding:6px 8px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+select.good{border-color:var(--good)} select.bad{border-color:var(--bad)}
+.fields{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.field{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.field>span:first-child{min-width:12.5em;font-weight:600;font-size:15px}
+#svg text{font-family:var(--body);font-size:12px;fill:var(--muted)}
+#svg .lbl{font-family:var(--math);font-style:italic;font-size:18px;fill:var(--base)}
+#svg .lbl.acc{fill:var(--accent)}
+.g-line{stroke:var(--grid);stroke-width:1}
+.g-axis{stroke:var(--axis);stroke-width:1.6}
+.base{fill:none;stroke:var(--base);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.base.faint{opacity:.55}
+.basedot{fill:var(--base)}
+.user{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 5}
+.udot{fill:var(--accent)} .udot.good{fill:var(--good)} .udot.bad{fill:var(--bad)}
+.ans{fill:none;stroke:var(--good);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.ansdot{fill:var(--good)}
+.miss{fill:var(--surface);stroke:var(--good);stroke-width:2.5}
+.target{fill:none;stroke:var(--target);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.tdot{fill:var(--target)}
+.guess{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:7 5}
+.gdot{fill:var(--accent)}
+.fcurve{fill:none;stroke:var(--base);stroke-width:2.5}
+.recip{fill:none;stroke:var(--accent);stroke-width:3}
+.asym{stroke:var(--bad);stroke-width:1.6;stroke-dasharray:6 5}
+.rdot{fill:var(--accent)}
+</style></head><body>
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Math</a></nav>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Graph Transformations Lab</h1>
+      <p class="sub">Practice for the Pre-IB HL transformations quiz. Plot where a graph goes, write the equation of a moved graph, or work out the features of 1/f(x). Problems are random, so you can keep going.</p>
+    </div>
+    <div class="score">Streak <b id="streak">0</b> &nbsp;·&nbsp; Solved <b id="solved">0</b></div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-plot" data-mode="plot" aria-selected="true">Plot it</button>
+    <button role="tab" id="tab-match" data-mode="match" aria-selected="false">Match it</button>
+    <button role="tab" id="tab-recip" data-mode="recip" aria-selected="false">Reciprocal</button>
+  </nav>
+
+  <div class="main">
+    <section class="board">
+      <svg id="svg" viewBox="0 0 480 480" aria-label="Coordinate grid"></svg>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="pane" id="p-plot">
+      <div class="row">
+        <label for="plotKind">Prompts</label>
+        <select id="plotKind">
+          <option value="mixed">Mixed</option>
+          <option value="words">Words (order matters)</option>
+          <option value="eq">Equations</option>
+        </select>
+      </div>
+      <p class="kicker">Graph the image of f</p>
+      <div class="prompt" id="plotPrompt"></div>
+      <p class="hint">Tap the grid to place each moved key point. Tap a point again to remove it. <span id="plotCount"></span></p>
+      <div class="btns">
+        <button class="b primary" id="plotCheck">Check</button>
+        <button class="b" id="plotClear">Clear points</button>
+        <button class="b" id="plotShow">Show answer</button>
+        <button class="b" id="plotNext">Next problem</button>
+      </div>
+      <div class="fb" id="plotFb" role="status"></div>
+      <div class="work" id="plotWork"></div>
+    </section>
+
+    <section class="pane" id="p-match" hidden>
+      <p class="kicker">Write the equation of the orange graph</p>
+      <div class="prompt">
+        <span class="lead">The orange graph is the gray graph of <i>f</i> after some transformations.</span>
+        <i>y</i> = <input class="n" id="ma" value="1" aria-label="a"> <i>f</i>( <input class="n" id="mb" value="1" aria-label="b">(<i>x</i> − <input class="n" id="mh" value="0" aria-label="h">) ) + <input class="n" id="mk" value="0" aria-label="k">
+      </div>
+      <p class="hint">Type fractions like 1/2 and negatives like -3. The blue dashed graph follows your equation as you type.</p>
+      <div class="btns">
+        <button class="b primary" id="matchCheck">Check</button>
+        <button class="b" id="matchShow">Show answer</button>
+        <button class="b" id="matchNext">Next problem</button>
+      </div>
+      <div class="fb" id="matchFb" role="status"></div>
+      <div class="work" id="matchWork"></div>
+    </section>
+
+    <section class="pane" id="p-recip" hidden>
+      <p class="kicker">Sketch y = 1/f(x)</p>
+      <div class="prompt" id="rPrompt"></div>
+      <div class="fields">
+        <div class="field"><span>Vertical asymptotes</span><i class="math">x</i> = <input class="n wide" id="rva" placeholder="1, 5"></div>
+        <div class="field"><span>Horizontal asymptote</span><i class="math">y</i> = <input class="n" id="rha"></div>
+        <div class="field"><span>Turning point of 1/f</span>( <input class="n" id="rtx" aria-label="turning point x"> , <input class="n" id="rty" aria-label="turning point y"> )
+          <select id="rtk" aria-label="max or min"><option value="">max or min?</option><option value="max">local max</option><option value="min">local min</option></select></div>
+        <div class="field"><span>y-intercept of 1/f</span>(0, <input class="n" id="ryi" aria-label="y-intercept">)</div>
+      </div>
+      <p class="hint">Type “none” if there are no vertical asymptotes. Fractions like -1/4 are fine.</p>
+      <div class="btns">
+        <button class="b primary" id="rCheck">Check</button>
+        <button class="b" id="rShow">Show 1/f</button>
+        <button class="b" id="rNext">Next problem</button>
+      </div>
+      <div class="fb" id="rFb" role="status"></div>
+      <div class="work" id="rWork"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const svg = $('svg'), NS = 'http://www.w3.org/2000/svg', S = 480;
+let W = {xmin:-8,xmax:8,ymin:-8,ymax:8};
+const U = () => S/(W.xmax-W.xmin);
+const sx = x => (x-W.xmin)*U(), sy = y => (W.ymax-y)*U();
+function el(tag, attrs){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; }
+const rnd = a => a[Math.floor(Math.random()*a.length)];
+const ri = (lo,hi) => lo+Math.floor(Math.random()*(hi-lo+1));
+const near = (u,v) => Math.abs(u-v) < 1e-6;
+const isInt = v => Math.abs(v-Math.round(v)) < 1e-9;
+const onHalf = v => isInt(v*2);
+const key = p => Math.round(p[0]*1000)+','+Math.round(p[1]*1000);
+function sameSet(A,B){ if(A.length!==B.length) return false; const a=new Set(A.map(key)), b=new Set(B.map(key)); if(a.size!==b.size) return false; for(const k of a) if(!b.has(k)) return false; return true; }
+
+/* ---------- number formatting ---------- */
+const VUL = {'1/2':'½','1/3':'⅓','2/3':'⅔','1/4':'¼','3/4':'¾','1/8':'⅛'};
+const gcd = (a,b) => b ? gcd(b,a%b) : a;
+function fmt(n){
+  if (Math.abs(n) < 1e-9) return '0';
+  const neg = n < 0, v = Math.abs(n);
+  let s = null;
+  for (const d of [1,2,3,4,6,8,16]) { const N=v*d; if (isInt(N)) { let num=Math.round(N), den=d; const g=gcd(num,den); num/=g; den/=g; s = den===1 ? String(num) : (VUL[num+'/'+den] || num+'/'+den); break; } }
+  if (s === null) s = String(+v.toFixed(3));
+  return (neg?'−':'') + s;
+}
+function fmtC(n){ const r=Math.round(n*1000)/1000; return (r<0?'−':'')+Math.abs(r); }
+const pt = p => '('+fmtC(p[0])+', '+fmtC(p[1])+')';
+function coef(c){ if(near(c,1)) return ''; if(near(c,-1)) return '−'; return fmt(c); }
+function shiftStr(v){ if(near(v,0)) return ''; return v>0 ? ' − '+fmt(v) : ' + '+fmt(-v); }
+function plusStr(v){ if(near(v,0)) return ''; return v>0 ? ' + '+fmt(v) : ' − '+fmt(-v); }
+const X = '<i>x</i>';
+function inside(b,h,expanded){
+  if (near(b,1)) return X+shiftStr(h);
+  if (near(h,0)) return coef(b)+X;
+  if (expanded) return coef(b)+X+plusStr(-b*h);
+  return coef(b)+'('+X+shiftStr(h)+')';
+}
+const eqHTML = (P,expanded) => '<i>y</i> = '+coef(P.a)+'<i>f</i>('+inside(P.b,P.h,expanded)+')'+plusStr(P.k);
+const vecHTML = (a,b) => '<span class="vec"><span>'+fmt(a)+'</span><span>'+fmt(b)+'</span></span>';
+function ruleHTML(P){ return '('+X+', <i>y</i>) → ('+coef(1/P.b)+X+plusStr(P.h)+', '+coef(P.a)+'<i>y</i>'+plusStr(P.k)+')'; }
+function parseNum(s){
+  s = String(s).trim().replace(/[−–]/g,'-').replace(/½/g,'1/2').replace(/¼/g,'1/4').replace(/¾/g,'3/4').replace(/⅓/g,'1/3').replace(/\s+/g,'');
+  if (!s) return NaN;
+  if (s.includes('/')) { const [p,q]=s.split('/'); const pn = p===''||p==='+'?1:(p==='-'?-1:Number(p)); return pn/Number(q); }
+  return Number(s);
+}
+function nums(str){ return (String(str).replace(/[−–]/g,'-').match(/-?\d+(?:\.\d+)?(?:\/\d+)?/g)||[]).map(parseNum); }
+const mapPts = (pts,P) => pts.map(([x,y]) => [x/P.b + P.h, P.a*y + P.k]);
+function describe(P){
+  const out=[], ab=Math.abs(P.b), aa=Math.abs(P.a);
+  if (!near(ab,1)) out.push('horizontal stretch, factor '+fmt(1/ab));
+  if (P.b<0) out.push('reflect in the <i>y</i>-axis');
+  if (!near(aa,1)) out.push('vertical stretch, factor '+fmt(aa));
+  if (P.a<0) out.push('reflect in the <i>x</i>-axis');
+  if (!near(P.h,0) || !near(P.k,0)) out.push('translate by '+vecHTML(P.h,P.k));
+  return out;
+}
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+
+/* ---------- score ---------- */
+let streak=0, solved=0;
+function upd(){ $('streak').textContent=streak; $('solved').textContent=solved; }
+function fb(id, cls, msg){ const e=$(id); e.className='fb '+cls; e.innerHTML=msg; }
+function clearFb(id){ const e=$(id); e.className='fb'; e.innerHTML=''; }
+
+/* ---------- grid ---------- */
+function drawGrid(){
+  svg.innerHTML='';
+  for (let x=Math.ceil(W.xmin); x<=W.xmax; x++) if (x!==0) el('line',{x1:sx(x),x2:sx(x),y1:0,y2:S,class:'g-line'});
+  for (let y=Math.ceil(W.ymin); y<=W.ymax; y++) if (y!==0) el('line',{y1:sy(y),y2:sy(y),x1:0,x2:S,class:'g-line'});
+  el('line',{x1:sx(0),x2:sx(0),y1:0,y2:S,class:'g-axis'});
+  el('line',{y1:sy(0),y2:sy(0),x1:0,x2:S,class:'g-axis'});
+  const ly = Math.min(Math.max(sy(0)+16,14),S-4), lx = Math.min(Math.max(sx(0)-6,20),S-4);
+  for (let x=Math.ceil(W.xmin)+1; x<W.xmax; x++) if (x!==0 && x%2===0) el('text',{x:sx(x),y:ly,'text-anchor':'middle'}).textContent=fmtC(x);
+  for (let y=Math.ceil(W.ymin)+1; y<W.ymax; y++) if (y!==0 && y%2===0) el('text',{x:lx,y:sy(y)+4,'text-anchor':'end'}).textContent=fmtC(y);
+  el('text',{x:S-10,y:sy(0)-8,class:'lbl'}).textContent='x';
+  el('text',{x:sx(0)+8,y:16,class:'lbl'}).textContent='y';
+}
+const attr = pts => pts.map(p=>sx(p[0]).toFixed(2)+','+sy(p[1]).toFixed(2)).join(' ');
+function dots(pts, cls, r){ pts.forEach(p=>el('circle',{cx:sx(p[0]),cy:sy(p[1]),r:r,class:cls})); }
+function drawBase(shape, faint){
+  el('polyline',{points:attr(shape),class:'base'+(faint?' faint':'')});
+  dots(shape,'basedot',4.5);
+  const p=shape[0]; el('text',{x:sx(p[0])-6,y:sy(p[1])-10,class:'lbl','text-anchor':'end'}).textContent='f';
+}
+function curve(fn, cls){
+  let d='', pen=false, prev=null;
+  const N=1400;
+  for (let i=0;i<=N;i++){
+    const x=W.xmin+(W.xmax-W.xmin)*i/N, y=fn(x);
+    const ok=isFinite(y) && Math.abs(y)<60;
+    if (ok && pen && prev!==null && Math.abs(y-prev)>20) pen=false;
+    if (ok){ d+=(pen?'L':'M')+sx(x).toFixed(2)+' '+sy(y).toFixed(2); pen=true; } else pen=false;
+    prev = ok ? y : null;
+  }
+  el('path',{d:d,class:cls});
+}
+
+/* ---------- shapes (key points of f) ---------- */
+const SHAPES = [
+  [[-3,0],[-1,2],[1,2],[2,0]],
+  [[-2,-2],[0,0],[1,0],[3,2]],
+  [[-3,2],[-1,-1],[1,1],[2,-1]],
+  [[-2,0],[0,3],[2,0]],
+  [[-1,-2],[0,1],[2,1],[3,-1]],
+  [[-3,-1],[-2,1],[0,1],[1,-2]],
+  [[-2,1],[0,-1],[2,-1],[3,1]],
+  [[0,0],[1,2],[3,2],[4,0]]
+];
+
+/* ---------- words ops ---------- */
+function genOps(){
+  const kinds=['T','V','H','RX','RY'];
+  const n = Math.random()<0.5 ? 2 : 3;
+  const pick=[];
+  if (Math.random()<0.85) pick.push('T');
+  while (pick.length<n){ const k=rnd(kinds); if(!pick.includes(k)) pick.push(k); }
+  for (let i=pick.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pick[i],pick[j]]=[pick[j],pick[i]]; }
+  return pick.map(k=>{
+    if (k==='T'){ let dh=0,dk=0; while(dh===0&&dk===0){ dh=ri(-4,4); dk=ri(-4,4); } return {k,dh,dk,vec:Math.random()<0.5}; }
+    if (k==='V') return {k,p:rnd([2,3,0.5]),alt:Math.random()<0.5};
+    if (k==='H') return {k,q:rnd([2,0.5,3]),alt:Math.random()<0.5};
+    return {k,alt:Math.random()<0.5};
+  });
+}
+function compose(ops){
+  const P={a:1,b:1,h:0,k:0};
+  for (const o of ops){
+    if (o.k==='T'){ P.h+=o.dh; P.k+=o.dk; }
+    else if (o.k==='V'){ P.a*=o.p; P.k*=o.p; }
+    else if (o.k==='RX'){ P.a*=-1; P.k*=-1; }
+    else if (o.k==='H'){ P.b/=o.q; P.h*=o.q; }
+    else if (o.k==='RY'){ P.b*=-1; P.h*=-1; }
+  }
+  return P;
+}
+function opText(o){
+  if (o.k==='T'){
+    if (o.vec) return 'Translate by the vector '+vecHTML(o.dh,o.dk);
+    const parts=[];
+    if (o.dh) parts.push(Math.abs(o.dh)+' '+(o.dh>0?'right':'left'));
+    if (o.dk) parts.push(Math.abs(o.dk)+' '+(o.dk>0?'up':'down'));
+    return 'Translate '+parts.join(' and ');
+  }
+  if (o.k==='V') return o.alt ? 'Dilate vertically, scale factor '+fmt(o.p) : 'Stretch vertically by a factor of '+fmt(o.p);
+  if (o.k==='H') return o.alt ? 'Dilate horizontally, scale factor '+fmt(o.q) : 'Stretch horizontally by a factor of '+fmt(o.q);
+  if (o.k==='RX') return (o.alt?'Reflect across':'Reflect in')+' the <i>x</i>-axis';
+  return (o.alt?'Reflect across':'Reflect in')+' the <i>y</i>-axis';
+}
+function validPts(pts, lim){ return pts.every(p=>onHalf(p[0])&&onHalf(p[1])&&Math.abs(p[0])<=lim&&Math.abs(p[1])<=lim); }
+
+/* ================= PLOT IT ================= */
+let PL=null;
+function genPlot(){
+  const sel=$('plotKind').value;
+  for (let t=0;t<2000;t++){
+    const kind = sel==='mixed' ? (Math.random()<0.5?'words':'eq') : sel;
+    const shape=rnd(SHAPES);
+    let P, ops=null;
+    if (kind==='eq'){
+      P={a:rnd([1,1,-1,2,-2,0.5,-0.5,3]), b:rnd([1,1,-1,2,0.5,-2,-0.5]), h:ri(-4,4), k:ri(-4,4)};
+      const n=(P.a!==1)+(P.b!==1)+(P.h!==0)+(P.k!==0);
+      if (n<2) continue;
+    } else { ops=genOps(); P=compose(ops); }
+    const exp=mapPts(shape,P);
+    if (!validPts(exp,7.5) || sameSet(exp,shape)) continue;
+    const snap = exp.every(p=>isInt(p[0])&&isInt(p[1])) ? 1 : 0.5;
+    PL={kind,shape,P,ops,exp,snap,expanded:Math.random()<0.5,user:[],checked:false,revealed:false,done:false,failed:false};
+    break;
+  }
+  const s=PL;
+  $('plotPrompt').innerHTML = s.kind==='words'
+    ? '<span class="lead">Start from the gray graph of <i>f</i>. Apply these in order:</span><ol>'+s.ops.map(o=>'<li>'+opText(o)+'</li>').join('')+'</ol>'
+    : '<span class="lead">Graph the image of the gray graph under</span>'+eqHTML(s.P,s.expanded);
+  clearFb('plotFb'); $('plotWork').innerHTML='';
+  render();
+}
+function renderPlot(){
+  W={xmin:-8,xmax:8,ymin:-8,ymax:8}; drawGrid();
+  const s=PL;
+  drawBase(s.shape,false);
+  if (s.revealed || s.done){ el('polyline',{points:attr(s.exp),class:'ans'}); dots(s.exp,'ansdot',5); }
+  const us=[...s.user].sort((p,q)=>p[0]-q[0]);
+  if (us.length>1 && !s.done) el('polyline',{points:attr(us),class:'user'});
+  s.user.forEach(p=>{
+    let c='udot';
+    if (s.checked) c += s.exp.some(e=>key(e)===key(p)) ? ' good' : ' bad';
+    el('circle',{cx:sx(p[0]),cy:sy(p[1]),r:6.5,class:c});
+  });
+  if (s.revealed) dots(s.exp.filter(e=>!s.user.some(p=>key(p)===key(e))),'miss',6.5);
+  $('plotCount').textContent = s.user.length+' of '+s.exp.length+' points placed. Points snap to '+(s.snap===1?'whole numbers.':'half units.');
+  svg.classList.toggle('clickable', !(s.revealed||s.done));
+}
+function plotWork(){
+  const s=PL, P=s.P;
+  let h='';
+  if (s.kind==='words'){
+    h+='<div class="tw"><table><tr><th>Step</th><th>Equation so far</th></tr><tr><td>Start</td><td class="math"><i>y</i> = <i>f</i>(<i>x</i>)</td></tr>';
+    s.ops.forEach((o,i)=>{ h+='<tr><td>'+opText(o)+'</td><td class="math">'+eqHTML(compose(s.ops.slice(0,i+1)),false)+'</td></tr>'; });
+    h+='</table></div>';
+  } else {
+    if (s.expanded && !near(P.b,1) && !near(P.h,0)) h+='<p>Factor the inside first: <span class="math">'+eqHTML(P,false)+'</span></p>';
+    h+='<p><b>In order:</b> '+cap(describe(P).join(', then '))+'.</p>';
+  }
+  h+='<p><b>Point rule:</b> <span class="math">'+ruleHTML(P)+'</span></p>';
+  h+='<div class="tw"><table><tr><th>Key point on f</th><th>Moves to</th></tr>'+s.shape.map((p,i)=>'<tr><td>'+pt(p)+'</td><td>'+pt(s.exp[i])+'</td></tr>').join('')+'</table></div>';
+  $('plotWork').innerHTML=h;
+}
+$('plotCheck').onclick=()=>{
+  const s=PL; if (s.revealed || s.done) return;
+  if (!s.user.length){ fb('plotFb','bad','Place some points on the grid first.'); return; }
+  s.checked=true;
+  const good=s.user.filter(p=>s.exp.some(e=>key(e)===key(p))).length;
+  const ok = good===s.exp.length && s.user.length===s.exp.length;
+  if (ok){
+    s.done=true; solved++; if(!s.failed) streak++; upd();
+    fb('plotFb','good','Correct. All '+s.exp.length+' points are in the right place.');
+    plotWork();
+  } else {
+    if (!s.failed){ s.failed=true; streak=0; upd(); }
+    let m=good+' of '+s.exp.length+' points are right.';
+    if (s.user.length>s.exp.length) m+=' You have extra points.';
+    if (s.user.length<s.exp.length) m+=' Some points are missing.';
+    if (good<s.user.length) m+=' Red points are off; tap one to remove it.';
+    fb('plotFb','bad',m);
+  }
+  render();
+};
+$('plotClear').onclick=()=>{ if(PL.revealed||PL.done) return; PL.user=[]; PL.checked=false; clearFb('plotFb'); render(); };
+$('plotShow').onclick=()=>{ const s=PL; if(s.done) return; if(!s.revealed){ s.revealed=true; if(!s.failed){ streak=0; upd(); } s.checked=s.user.length>0; } fb('plotFb','info','Answer shown in green. Hollow circles are points you were missing.'); plotWork(); render(); };
+$('plotNext').onclick=genPlot;
+$('plotKind').onchange=genPlot;
+
+svg.addEventListener('pointerdown',e=>{
+  if (mode!=='plot' || PL.revealed || PL.done) return;
+  const r=svg.getBoundingClientRect();
+  const px=(e.clientX-r.left)/r.width*S, py=(e.clientY-r.top)/r.height*S;
+  const sn=PL.snap;
+  let x=Math.round((px/U()+W.xmin)/sn)*sn, y=Math.round((W.ymax-py/U())/sn)*sn;
+  x=Math.max(W.xmin,Math.min(W.xmax,x)); y=Math.max(W.ymin,Math.min(W.ymax,y));
+  x=+x.toFixed(3); y=+y.toFixed(3);
+  const i=PL.user.findIndex(p=>key(p)===key([x,y]));
+  if (i>=0) PL.user.splice(i,1); else PL.user.push([x,y]);
+  if (PL.checked){ PL.checked=false; }
+  render();
+});
+
+/* ================= MATCH IT ================= */
+let MT=null;
+function genMatch(){
+  for (let t=0;t<2000;t++){
+    const shape=rnd(SHAPES);
+    const P={a:rnd([1,-1,2,-2,0.5]), b:rnd([1,1,-1,2,0.5]), h:ri(-4,4), k:ri(-4,4)};
+    const n=(P.a!==1)+(P.b!==1)+(P.h!==0)+(P.k!==0);
+    if (n<2) continue;
+    const tgt=mapPts(shape,P);
+    if (!validPts(tgt,7.5) || sameSet(tgt,shape)) continue;
+    MT={shape,P,tgt,done:false,failed:false,revealed:false}; break;
+  }
+  ['ma','mb'].forEach(id=>{ $(id).value='1'; $(id).className='n'; });
+  ['mh','mk'].forEach(id=>{ $(id).value='0'; $(id).className='n'; });
+  clearFb('matchFb'); $('matchWork').innerHTML='';
+  render();
+}
+function readGuess(){
+  const g={a:parseNum($('ma').value), b:parseNum($('mb').value), h:parseNum($('mh').value), k:parseNum($('mk').value)};
+  if ([g.a,g.b,g.h,g.k].some(v=>!isFinite(v)) || near(g.b,0)) return null;
+  return g;
+}
+function renderMatch(){
+  W={xmin:-8,xmax:8,ymin:-8,ymax:8}; drawGrid();
+  const s=MT;
+  drawBase(s.shape,true);
+  el('polyline',{points:attr(s.tgt),class:'target'}); dots(s.tgt,'tdot',5);
+  const g=readGuess();
+  if (g){ const gp=mapPts(s.shape,g); el('polyline',{points:attr(gp),class:'guess'}); dots(gp,'gdot',3.5); }
+  svg.classList.remove('clickable');
+}
+function matchWork(){
+  const P=MT.P;
+  $('matchWork').innerHTML='<p><b>Answer:</b> <span class="math">'+eqHTML(P,false)+'</span></p>'+
+    '<p><b>In order:</b> '+cap(describe(P).join(', then '))+'.</p>'+
+    '<p><b>Point rule:</b> <span class="math">'+ruleHTML(P)+'</span></p>'+
+    '<p class="hint">Other equations can draw the same graph. Any equation that lands every key point on the orange graph counts.</p>';
+}
+['ma','mb','mh','mk'].forEach(id=>$(id).addEventListener('input',()=>{ $(id).className='n'; if(mode==='match') render(); }));
+$('matchCheck').onclick=()=>{
+  const s=MT; if (s.done||s.revealed) return;
+  const g=readGuess();
+  if (!g){ fb('matchFb','bad','Fill all four boxes with numbers. The number inside the bracket cannot be 0.'); return; }
+  if (sameSet(mapPts(s.shape,g),s.tgt)){
+    s.done=true; solved++; if(!s.failed) streak++; upd();
+    fb('matchFb','good','Correct. Your graph lands exactly on the orange one.'); matchWork();
+  } else {
+    if (!s.failed){ s.failed=true; streak=0; upd(); }
+    const gp=mapPts(s.shape,g);
+    let hint='Not yet.';
+    const sameX = gp.map(p=>p[0]).sort((a,b)=>a-b).join() === s.tgt.map(p=>p[0]).sort((a,b)=>a-b).join();
+    if (sameX) hint+=' The x-values line up, so check the outside numbers (a and k).';
+    else hint+=' The x-values are off, so check the inside numbers (b and h). Remember h has the opposite sign of what you see in f(x + 3).';
+    fb('matchFb','bad',hint);
+  }
+};
+$('matchShow').onclick=()=>{ const s=MT; if(s.done) return; s.revealed=true; if(!s.failed){ streak=0; upd(); }
+  $('ma').value=fmtC(s.P.a); $('mb').value=s.P.b===0.5?'1/2':fmtC(s.P.b); $('mh').value=fmtC(s.P.h); $('mk').value=fmtC(s.P.k);
+  fb('matchFb','info','Answer filled in. The blue dashed graph now sits on the orange one.'); matchWork(); render(); };
+$('matchNext').onclick=genMatch;
+
+/* ================= RECIPROCAL ================= */
+let RC=null;
+function poly(A,B,C){
+  let s=coef(A)+X+'²';
+  if (!near(B,0)) s+=(B>0?' + ':' − ')+(near(Math.abs(B),1)?'':fmt(Math.abs(B)))+X;
+  s+=plusStr(C);
+  return s;
+}
+function genRecip(){
+  for (let t=0;t<500;t++){
+    let R;
+    const expd=Math.random()<0.4;
+    if (Math.random()<0.7){
+      const s=rnd([1,1,-1]), d=rnd([2,4]), r1=ri(-5,5-d), r2=r1+d;
+      if (r1===0||r2===0) continue;
+      const str = expd ? poly(s,-s*(r1+r2),s*r1*r2) : (s<0?'−':'')+'('+X+shiftStr(r1)+')('+X+shiftStr(r2)+')';
+      const alt = expd ? (s<0?'−':'')+'('+X+shiftStr(r1)+')('+X+shiftStr(r2)+')' : null;
+      R={type:'fact',s,f:x=>s*(x-r1)*(x-r2),str,alt,va:[r1,r2],p:(r1+r2)/2};
+    } else {
+      const s=rnd([1,-1]), p=ri(-3,3), q=rnd([1,2,4]);
+      const vtx=(s<0?'−':'')+(p===0?X+'²':'('+X+shiftStr(p)+')²')+plusStr(s*q);
+      const str = expd ? poly(s,-2*s*p,s*(p*p+q)) : vtx;
+      R={type:'vert',s,f:x=>s*((x-p)*(x-p)+q),str,alt:expd?vtx:null,va:[],p};
+    }
+    R.m=R.f(R.p); R.tp=[R.p,1/R.m]; R.tpk=R.s>0?'max':'min'; R.f0=R.f(0); R.yint=1/R.f0;
+    if (!isFinite(R.yint) || near(R.m,0)) continue;
+    R.show=false; R.done=false; R.failed=false;
+    RC=R; break;
+  }
+  $('rPrompt').innerHTML='<span class="lead">The gray curve is</span><i>f</i>('+X+') = '+RC.str+'<span class="lead" style="margin-top:6px">Find the features of <i>y</i> = 1/<i>f</i>(<i>x</i>), then check or show the sketch.</span>';
+  ['rva','rha','rtx','rty','ryi'].forEach(id=>{ $(id).value=''; $(id).className='n'+(id==='rva'?' wide':''); });
+  $('rtk').value=''; $('rtk').className='';
+  clearFb('rFb'); $('rWork').innerHTML=''; $('rShow').textContent='Show 1/f';
+  render();
+}
+function renderRecip(){
+  W={xmin:-6,xmax:6,ymin:-6,ymax:6}; drawGrid();
+  const R=RC;
+  curve(R.f,'fcurve');
+  const fl=W.xmax-0.4, fy=R.f(fl);
+  if (Math.abs(fy)<5.5) el('text',{x:sx(fl),y:sy(fy)-10,class:'lbl','text-anchor':'end'}).textContent='f';
+  if (R.show){
+    R.va.forEach(a=>el('line',{x1:sx(a),x2:sx(a),y1:0,y2:S,class:'asym'}));
+    curve(x=>1/R.f(x),'recip');
+    dots([R.tp,[0,R.yint]],'rdot',5);
+    const tx=sx(R.tp[0]), ty=sy(R.tp[1])+(R.tpk==='max'?-12:22);
+    el('text',{x:tx,y:ty,'text-anchor':'middle',class:'lbl acc'}).textContent='('+fmt(R.tp[0])+', '+fmt(R.tp[1])+')';
+  }
+  svg.classList.remove('clickable');
+}
+function recipWork(){
+  const R=RC;
+  let h='';
+  if (R.alt) h+='<p>Rewrite first: <span class="math"><i>f</i>('+X+') = '+R.alt+'</span></p>';
+  if (R.va.length) h+='<p><b>Zeros of f</b> at <span class="math">'+X+' = '+fmt(R.va[0])+'</span> and <span class="math">'+X+' = '+fmt(R.va[1])+'</span>, so those are the vertical asymptotes of 1/f.</p>';
+  else h+='<p><b>f has no zeros</b> (it never touches the x-axis), so 1/f has no vertical asymptotes.</p>';
+  h+='<p><b>Vertex of f</b> is <span class="math">('+fmt(R.p)+', '+fmt(R.m)+')</span>, a local '+(R.s>0?'min':'max')+'. So 1/f has a local <b>'+R.tpk+'</b> at <span class="math">('+fmt(R.p)+', '+fmt(1/R.m)+')</span>.</p>';
+  h+='<p><b>y-intercept:</b> f(0) = '+fmt(R.f0)+', so 1/f passes through <span class="math">(0, '+fmt(R.yint)+')</span>.</p>';
+  h+='<p><b>Horizontal asymptote</b> <span class="math"><i>y</i> = 0</span>, because f grows without bound at both ends.</p>';
+  $('rWork').innerHTML=h;
+}
+function mark(id,ok){ const e=$(id); e.classList.remove('good','bad'); e.classList.add(ok?'good':'bad'); }
+$('rCheck').onclick=()=>{
+  const R=RC;
+  const vaRaw=$('rva').value.trim();
+  let vaOK;
+  if (/none|no/i.test(vaRaw)) vaOK = R.va.length===0;
+  else { const v=nums(vaRaw); vaOK = vaRaw!=='' && v.length===R.va.length && [...v].sort((a,b)=>a-b).every((x,i)=>near(x,[...R.va].sort((a,b)=>a-b)[i])); }
+  const ha=nums($('rha').value); const haOK = ha.length===1 && near(ha[0],0);
+  const tx=parseNum($('rtx').value), ty=parseNum($('rty').value);
+  const txOK=near(tx,R.tp[0]), tyOK=Math.abs(ty-R.tp[1])<1e-3, tkOK=$('rtk').value===R.tpk;
+  const yi=nums($('ryi').value); const yiOK = yi.length===1 && Math.abs(yi[0]-R.yint)<1e-3;
+  mark('rva',vaOK); mark('rha',haOK); mark('rtx',txOK); mark('rty',tyOK); mark('ryi',yiOK);
+  $('rtk').className = tkOK?'good':'bad';
+  const all=[vaOK,haOK,txOK,tyOK,tkOK,yiOK]; const n=all.filter(Boolean).length;
+  if (n===all.length){
+    if (!R.done){ R.done=true; solved++; if(!R.failed) streak++; upd(); }
+    R.show=true; $('rShow').textContent='Hide 1/f';
+    fb('rFb','good','All features correct. Here is the sketch of 1/f.'); recipWork();
+  } else {
+    if (!R.failed && !R.done){ R.failed=true; streak=0; upd(); }
+    fb('rFb','bad',n+' of '+all.length+' answers are right. Red boxes need another look.');
+  }
+  render();
+};
+$('rShow').onclick=()=>{ const R=RC; R.show=!R.show; $('rShow').textContent=R.show?'Hide 1/f':'Show 1/f'; if(R.show){ if(!R.done&&!R.failed){ R.failed=true; streak=0; upd(); } recipWork(); } render(); };
+$('rNext').onclick=genRecip;
+
+/* ---------- modes ---------- */
+let mode='plot';
+const LEG = {
+  plot:'<span><i class="sw" style="color:var(--base)"></i>f (given)</span><span><i class="sw dash" style="color:var(--accent)"></i>your points</span><span><i class="sw" style="color:var(--good)"></i>answer</span>',
+  match:'<span><i class="sw" style="color:var(--base)"></i>f (given)</span><span><i class="sw" style="color:var(--target)"></i>target graph</span><span><i class="sw dash" style="color:var(--accent)"></i>your equation</span>',
+  recip:'<span><i class="sw" style="color:var(--base)"></i>y = f(x)</span><span><i class="sw" style="color:var(--accent)"></i>y = 1/f(x)</span><span><i class="sw dash" style="color:var(--bad)"></i>vertical asymptote</span>'
+};
+function render(){ if(mode==='plot') renderPlot(); else if(mode==='match') renderMatch(); else renderRecip(); $('legend').innerHTML=LEG[mode]; }
+function setMode(m){
+  mode=m;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.mode===m ? 'true':'false'));
+  $('p-plot').hidden = m!=='plot'; $('p-match').hidden = m!=='match'; $('p-recip').hidden = m!=='recip';
+  render();
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+
+genPlot(); genMatch(); genRecip(); setMode('plot');
+})();
+</script>
+</body></html>

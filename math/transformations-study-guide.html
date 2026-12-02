@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Transformations Quiz Study Guide</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="doc-page">
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Math</a></nav>
+<main class="doc">
+<p class="meta">Pre-IB HL Math · Graph transformations</p>
+<h1>Transformations Quiz Study Guide</h1>
+<p>The master form, a words-to-equation dictionary, order of transformations, moving points, rational functions, and reciprocal graphs. Spend most of your time on order of transformations and words → equations; those are where most points get lost. Do the problems with a pencil, not just in your head.</p>
+
+<h2>The master form</h2>
+<p>Almost every quiz question reduces to this one form. Get the equation into it and everything else is reading off numbers.</p>
+\[ y = a\,f\big(b(x-h)\big) + k \]
+<div class="table-wrap"><table>
+<tr><th>Part</th><th>Where it sits</th><th>What it does</th><th>Acts on</th></tr>
+<tr><td>a</td><td>outside</td><td>vertical stretch by factor |a|; if a &lt; 0 also reflect in the x-axis</td><td>y-values, works the way it looks</td></tr>
+<tr><td>b</td><td>inside</td><td>horizontal stretch by factor 1/|b|; if b &lt; 0 also reflect in the y-axis</td><td>x-values, works the opposite of how it looks</td></tr>
+<tr><td>h</td><td>inside</td><td>translate h right (h &lt; 0 means left)</td><td>x-values, opposite sign</td></tr>
+<tr><td>k</td><td>outside</td><td>translate k up (k &lt; 0 means down)</td><td>y-values, same sign</td></tr>
+</table></div>
+<p><strong>The point-mapping rule.</strong> Every point (x, y) on f moves to:</p>
+\[ (x,\ y) \;\longrightarrow\; \left(\frac{x}{b} + h,\ \ a\,y + k\right) \]
+<p>Outside the brackets: do what you see, in normal order of operations (multiply by a, then add k). Inside the brackets: do the opposite, in reverse order (undo the b by dividing, then undo the −h by adding h).</p>
+<p>Why horizontal is backwards: f(2x) needs only half as much x to reach the same input, so the graph gets squeezed toward the y-axis by factor ½, not stretched by 2.</p>
+
+<h2>Words → equation dictionary</h2>
+<p>Each phrase is one substitution. Inside phrases replace x; outside phrases change the whole output.</p>
+<div class="table-wrap"><table>
+<tr><th>Words on the quiz</th><th>Do this to the current equation</th><th>Example from y = f(x)</th></tr>
+<tr><td>translate right 7</td><td>replace x with (x − 7)</td><td>f(x − 7)</td></tr>
+<tr><td>translate left 2</td><td>replace x with (x + 2)</td><td>f(x + 2)</td></tr>
+<tr><td>translate up 3 / down 8</td><td>add 3 / subtract 8 at the end</td><td>f(x) + 3 / f(x) − 8</td></tr>
+<tr><td>translate by vector (a, b)</td><td>replace x with (x − a), then add b</td><td>f(x − a) + b</td></tr>
+<tr><td>reflect in (across) the x-axis</td><td>multiply the whole output by −1</td><td>−f(x)</td></tr>
+<tr><td>reflect in the y-axis</td><td>replace x with (−x)</td><td>f(−x)</td></tr>
+<tr><td>vertical stretch / dilation, factor p</td><td>multiply the whole output by p</td><td>p·f(x)</td></tr>
+<tr><td>horizontal stretch / dilation, factor q</td><td>replace x with (x / q)</td><td>f(x/q), so factor 3 gives f(x/3) and factor ½ gives f(2x)</td></tr>
+</table></div>
+<p class="callout">The one that costs the most points: horizontal dilation by factor 3 is <mark>f(⅓x), not f(3x)</mark>.</p>
+<p><strong>Exit-ticket style example.</strong> Start with f(x) = 6/x. Reflect across the x-axis, horizontally dilate by factor 3, translate right 7, then down 8.</p>
+<ol>
+<li>Reflect in x-axis: y = −6/x</li>
+<li>Horizontal dilation factor 3 (x → x/3): y = −6/(x/3) = −18/x</li>
+<li>Translate right 7 (x → x − 7): y = −18/(x − 7)</li>
+<li>Translate down 8: y = −18/(x − 7) − 8</li>
+</ol>
+<p>So k(x) = −18/(x − 7) − 8.</p>
+
+<h2>Order of transformations</h2>
+<p>Apply each step to the equation you have so far, never to the original f(x). That single habit handles every order question.</p>
+<p>The substitution method:</p>
+<ul>
+<li>An <strong>inside</strong> step (left/right, horizontal stretch, reflect in y-axis) replaces every x in the current equation, including any numbers already stuck to it.</li>
+<li>An <strong>outside</strong> step (up/down, vertical stretch, reflect in x-axis) acts on the entire current equation, including any +k already there.</li>
+</ul>
+<p>Why order matters: a stretch after a translation also stretches that translation. A translation after a stretch does not get stretched.</p>
+
+<h3>HW520 #7, worked</h3>
+<div class="table-wrap"><table>
+<tr><th>#</th><th>Steps in order</th><th>Working</th><th>Result</th></tr>
+<tr><td>a</td><td>translate (4, −1), then reflect in y-axis</td><td>f(x − 4) − 1, then x → −x</td><td>f(−x − 4) − 1</td></tr>
+<tr><td>b</td><td>reflect in y-axis, then translate (4, −1)</td><td>f(−x), then x → x − 4</td><td>f(−(x − 4)) − 1 = f(−x + 4) − 1</td></tr>
+<tr><td>c</td><td>translate (−2, 1), then vertical stretch ½</td><td>f(x + 2) + 1, then multiply everything by ½</td><td>½f(x + 2) + ½</td></tr>
+<tr><td>d</td><td>vertical stretch ½, then translate (−2, 1)</td><td>½f(x), then x → x + 2, add 1</td><td>½f(x + 2) + 1</td></tr>
+<tr><td>e</td><td>translate (3, −5), then horizontal stretch 4</td><td>f(x − 3) − 5, then x → x/4</td><td>f(¼x − 3) − 5</td></tr>
+<tr><td>f</td><td>horizontal stretch 4, then translate (3, −5)</td><td>f(¼x), then x → x − 3</td><td>f(¼(x − 3)) − 5</td></tr>
+</table></div>
+<p>Compare c with d and e with f: same steps, different answers. In c the +1 got halved. In e the −3 did not get multiplied by ¼, so the graph ends up 12 right after factoring: f(¼(x − 12)) − 5.</p>
+
+<h3>HW520 #10, worked (f(x) = √x)</h3>
+<p>T<sub>A</sub> = translate (−2, 3), T<sub>B</sub> = reflect in y-axis, T<sub>C</sub> = vertical stretch 5.</p>
+<div class="table-wrap"><table>
+<tr><th>Order</th><th>Working</th><th>Result</th><th>Domain</th><th>Range</th></tr>
+<tr><td>A, B, C</td><td>√(x + 2) + 3 → √(−x + 2) + 3 → 5(√(2 − x) + 3)</td><td>y = 5√(2 − x) + 15</td><td>x ≤ 2</td><td>y ≥ 15</td></tr>
+<tr><td>C, A, B</td><td>5√x → 5√(x + 2) + 3 → 5√(−x + 2) + 3</td><td>y = 5√(2 − x) + 3</td><td>x ≤ 2</td><td>y ≥ 3</td></tr>
+<tr><td>C, B, A</td><td>5√x → 5√(−x) → 5√(−(x + 2)) + 3</td><td>y = 5√(−x − 2) + 3</td><td>x ≤ −2</td><td>y ≥ 3</td></tr>
+</table></div>
+<p>Check the last one: reflecting first sends the starting point (0, 0) to (0, 0), then the translation moves it to (−2, 3). The graph starts at (−2, 3) and heads left, so x ≤ −2.</p>
+
+<h2>Equation → words</h2>
+<p>Factor the inside into b(x − h) first, then list stretches and reflections before translations. That order is always correct for the factored form.</p>
+<p>Recipe:</p>
+<ol>
+<li>Factor the coefficient out of the inside: f(3x − 1) = f(3(x − ⅓)).</li>
+<li>Read b: horizontal stretch factor 1/|b|, plus reflect in y-axis if b &lt; 0.</li>
+<li>Read a: vertical stretch factor |a|, plus reflect in x-axis if a &lt; 0.</li>
+<li>Read h and k: translate by the vector (h, k).</li>
+</ol>
+<h3>HW520 #8, worked</h3>
+<div class="table-wrap"><table>
+<tr><th>#</th><th>Given</th><th>Factored</th><th>Description</th></tr>
+<tr><td>a</td><td>−f(x + 1) + 3</td><td>−f(x − (−1)) + 3</td><td>reflect in x-axis, then translate (−1, 3)</td></tr>
+<tr><td>b</td><td>f(½x) − 7</td><td>same</td><td>horizontal stretch factor 2, then translate (0, −7)</td></tr>
+<tr><td>c</td><td>f(3x − 1)</td><td>f(3(x − ⅓))</td><td>horizontal stretch factor ⅓, then translate (⅓, 0)</td></tr>
+<tr><td>d</td><td>−1 + 2f(¼x − 1)</td><td>2f(¼(x − 4)) − 1</td><td>horizontal stretch factor 4, vertical stretch factor 2, then translate (4, −1)</td></tr>
+<tr><td>e</td><td>5 + 2f(3(x − 1))</td><td>2f(3(x − 1)) + 5</td><td>horizontal stretch factor ⅓, vertical stretch factor 2, then translate (1, 5)</td></tr>
+<tr><td>f</td><td>−4f(½(x + 3)) − 1</td><td>same</td><td>horizontal stretch factor 2, vertical stretch factor 4, reflect in x-axis, then translate (−3, −1)</td></tr>
+</table></div>
+<p>For c there is a second correct answer: translate right 1 first, then horizontal stretch factor ⅓. If you translate first, use the unfactored number. If you stretch first, use the factored number. Mixing them (stretch, then right 1) is the classic wrong answer.</p>
+
+<h2>Moving points</h2>
+<p>Fastest method: the inside must equal the old x, and the outside acts on the old y. No factoring needed.</p>
+<p><strong>Forward.</strong> (5, −2) is on y = f(x). Where does it go under y = 3f(2x − 4) + 1?</p>
+<ul>
+<li>New x: set the inside equal to the old x. 2x − 4 = 5, so x = 4.5.</li>
+<li>New y: apply the outside to the old y. 3(−2) + 1 = −5.</li>
+<li>Answer: (4.5, −5).</li>
+</ul>
+<p><strong>Backward.</strong> Which point on y = f(x) moves to (5, −2) under g(x) = −2f(x + 3) + 4?</p>
+<ul>
+<li>Old x: plug the new x into the inside. 5 + 3 = 8.</li>
+<li>Old y: solve the outside for the old y. −2y + 4 = −2, so y = 3.</li>
+<li>Answer: (8, 3). Check: g(5) = −2f(8) + 4 = −2(3) + 4 = −2.</li>
+</ul>
+<p>The same idea works for the graphing questions: take each key point of the given graph (corners, endpoints, turning points), move it, then join the new points in the same order.</p>
+
+<h2>Rational functions</h2>
+<p>Translating 1/x by (h, k) moves the asymptotes to x = h and y = k. To get the (ax + b)/(cx + d) form, put everything over a common denominator.</p>
+<p>Translate f(x) = 1/x by the vector (3, −2):</p>
+\[ g(x) = \frac{1}{x-3} - 2 = \frac{1 - 2(x-3)}{x-3} = \frac{-2x + 7}{x - 3} \]
+<p>Vertical asymptote x = 3, horizontal asymptote y = −2. Domain x ≠ 3, range y ≠ −2.</p>
+<p><strong>Going the other way.</strong> Describe g(x) = (3x − 1)/(x + 2) as a transformation of 1/x. Divide so the numerator is a multiple of the denominator plus a remainder:</p>
+\[ \frac{3x-1}{x+2} = \frac{3(x+2) - 7}{x+2} = 3 - \frac{7}{x+2} = -7\cdot\frac{1}{x+2} + 3 \]
+<p>That is a vertical stretch factor 7, a reflection in the x-axis, then a translation by (−2, 3). Quick check: the horizontal asymptote of (ax + b)/(cx + d) is always y = a/c, here 3/1 = 3.</p>
+
+<h2>Reciprocal graphs, y = 1/f(x)</h2>
+<p>Sketch f first, then convert feature by feature. Big becomes small, small becomes big, and the sign never changes.</p>
+<div class="table-wrap"><table>
+<tr><th>Feature of f</th><th>Becomes on 1/f</th></tr>
+<tr><td>zero at x = a</td><td>vertical asymptote x = a</td></tr>
+<tr><td>vertical asymptote x = a</td><td>1/f approaches 0 there (touches the x-axis, open point)</td></tr>
+<tr><td>f → ±∞ as x → ±∞</td><td>horizontal asymptote y = 0</td></tr>
+<tr><td>horizontal asymptote y = c (c ≠ 0)</td><td>horizontal asymptote y = 1/c</td></tr>
+<tr><td>local min (p, m), m ≠ 0</td><td>local max (p, 1/m)</td></tr>
+<tr><td>local max (p, m), m ≠ 0</td><td>local min (p, 1/m)</td></tr>
+<tr><td>y-intercept (0, c), c ≠ 0</td><td>y-intercept (0, 1/c)</td></tr>
+<tr><td>points where f = 1 or f = −1</td><td>invariant, they stay put</td></tr>
+<tr><td>f positive / negative</td><td>1/f positive / negative on the same intervals</td></tr>
+</table></div>
+<p><strong>Worked example:</strong> f(x) = (x − 1)(x − 5).</p>
+<ol>
+<li>Zeros at x = 1 and x = 5, so vertical asymptotes x = 1 and x = 5.</li>
+<li>Vertex at x = (1 + 5)/2 = 3, f(3) = (2)(−2) = −4. So 1/f has a local max at (3, −¼).</li>
+<li>y-intercept: f(0) = 5, so 1/f passes through (0, ⅕).</li>
+<li>f grows without bound at both ends, so 1/f has horizontal asymptote y = 0.</li>
+<li>Shape: between x = 1 and x = 5, f is negative, so 1/f is an upside-down arch below the x-axis with its top at (3, −¼), diving to −∞ at both asymptotes. Outside, f is positive, so 1/f sits above the x-axis, rising toward +∞ near each asymptote and flattening toward 0 far away.</li>
+</ol>
+<p>For a quadratic not in factored form, like 2x² − 6x − 20, factor or complete the square first: 2(x² − 3x − 10) = 2(x − 5)(x + 2), vertex at x = 1.5.</p>
+
+<h2>Traps checklist</h2>
+<p>Read this right before the quiz.</p>
+<ul>
+<li>Horizontal dilation factor q means f(x/q). Factor 3 is f(⅓x).</li>
+<li>Inside numbers have the opposite sign: f(x + 4) moves left 4.</li>
+<li>f(2x − 6) moves right 3, not 6. Factor to f(2(x − 3)) before reading h.</li>
+<li>A vertical stretch after a translation stretches the k too: ½(f(x) + 1) = ½f(x) + ½.</li>
+<li>A horizontal stretch after a translation stretches the h too.</li>
+<li>Reflect in the x-axis flips y-values (−f(x)); reflect in the y-axis flips x-values (f(−x)). Easy to swap.</li>
+<li>Reflect in y-axis after a translation: replace every x, giving f(−x − 4), not f(−x + 4).</li>
+<li>When graphing, move every key point, including endpoints. Keep open/closed dots the same.</li>
+<li>On 1/f, label asymptotes as equations (x = 1, y = 0) and give the turning point as coordinates.</li>
+<li>State domain and range when asked; translations and reflections change them.</li>
+</ul>
+</main>
+</body>
+</html>

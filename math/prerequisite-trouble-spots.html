@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trouble-Spot Review Guide</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<style>
+.doc .trap{margin:6px 0 12px}
+.doc .ex{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--blue);padding:10px 14px 4px;margin:8px 0 14px}
+.doc .ex ul{margin-bottom:8px}
+.doc .prac{margin:4px 0 0}
+.doc .formula{font-family:"STIX Two Text","Cambria Math",serif;font-size:19px;text-align:center;margin:10px 0;overflow-x:auto}
+.doc .key p{margin:0 0 8px}
+</style>
+</head><body class="doc-page">
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Math</a></nav>
+<main class="doc">
+<p class="meta">Pre-IB HL Math · Prerequisites review</p>
+<h1>Trouble-Spot Review Guide</h1>
+<p>The ten prerequisite problem types people miss most. Each section has the rule, a worked example, and a couple of practice problems with answers at the bottom. A 50-problem set covering every category is at the end.</p>
+
+<h2>1. Literal equations</h2>
+<p class="trap"><strong>The trap:</strong> when you isolate a variable, watch which side you're dividing or adding to. It's easy to flip a sign.</p>
+<div class="ex"><p><strong>Example:</strong> solve 9(2x − 4y) = 36 for x.</p>
+<ul>
+<li>Divide both sides by 9: 2x − 4y = 4</li>
+<li>Add 4y to both sides: 2x = 4 + 4y</li>
+<li>Divide by 2: <strong>x = 2 + 2y</strong></li>
+</ul>
+<p>Check it: pick y = 0, so x should be 2. In the original: 9(2(2) − 4(0)) = 36 ✓</p></div>
+<p><strong>Practice</strong></p>
+<ol class="prac"><li>Solve for x: 4(3x − 2y) = 24</li><li>Solve for x: 6(x + 5y) = 30</li></ol>
+
+<h2>2. Equations of the form (x + a)² = k</h2>
+<p class="trap"><strong>The trap:</strong> a square root always has <strong>two</strong> answers. Forgetting the ± is the most common mistake here.</p>
+<div class="ex"><p><strong>Example:</strong> (x + 3)² = 16</p>
+<ul>
+<li>Square root both sides: x + 3 = ±4</li>
+<li>x + 3 = 4 gives x = 1, <strong>and</strong> x + 3 = −4 gives x = −7</li>
+<li><strong>x = 1 or x = −7</strong></li>
+</ul></div>
+<p><strong>Practice</strong></p>
+<ol class="prac" start="3"><li>Solve: (x − 5)² = 9</li><li>Solve: (x + 1)² = 25</li></ol>
+
+<h2>3. Solving polynomials by GCF + factoring</h2>
+<p class="trap"><strong>The trap:</strong> when you factor an x out as the GCF, that x is itself a factor equal to zero. Don't lose it as a solution.</p>
+<div class="ex"><p><strong>Example:</strong> 5x³ + 15x² − 20x = 0</p>
+<ul>
+<li>Factor out 5x: 5x(x² + 3x − 4) = 0</li>
+<li>Factor the trinomial: 5x(x + 4)(x − 1) = 0</li>
+<li>Set each factor to 0: <strong>x = 0, x = −4, x = 1</strong>. Three roots, not two.</li>
+</ul></div>
+<p><strong>Practice</strong></p>
+<ol class="prac" start="5"><li>Solve: 3x³ − 12x² − 15x = 0</li><li>Solve: 2x³ + 8x² − 10x = 0</li></ol>
+
+<h2>4. The discriminant and number of solutions</h2>
+<p>For ax² + bx + c = 0, check b² − 4ac <em>before</em> factoring or using the full formula:</p>
+<ul>
+<li>Greater than 0: two real solutions</li>
+<li>Equal to 0: one real solution (a repeated root)</li>
+<li><strong>Less than 0: no real solutions</strong> (the roots are complex)</li>
+</ul>
+<div class="ex"><p><strong>Example:</strong> 2x² − 4x + 7 = 0</p>
+<ul>
+<li>a = 2, b = −4, c = 7</li>
+<li>Discriminant = (−4)² − 4(2)(7) = 16 − 56 = <strong>−40</strong></li>
+<li>Negative, so <strong>no real solutions</strong>. (If complex answers are wanted: x = 1 ± (i√10)/2.)</li>
+</ul></div>
+<p><strong>Practice</strong></p>
+<ol class="prac" start="7"><li>How many real solutions: x² + 2x + 5 = 0</li><li>How many real solutions: 3x² − 12x + 12 = 0</li></ol>
+
+<h2>5. Rational equations that become quadratics</h2>
+<p class="trap"><strong>The trap:</strong> cross-multiplying gives you a <em>quadratic</em>, not a linear equation. Don't stop after one step, and fully simplify the radical at the end.</p>
+<div class="ex"><p><strong>Example:</strong> 4/x = 3x/(x + 3)</p>
+<ul>
+<li>Cross-multiply: 4(x + 3) = 3x², so 3x² − 4x − 12 = 0</li>
+<li>Quadratic formula: x = (4 ± √(16 + 144)) / 6 = (4 ± √160) / 6</li>
+<li>√160 = √(16·10) = 4√10, so x = (4 ± 4√10) / 6</li>
+<li>Reduce by 2: <strong>x = (2 ± 2√10) / 3</strong></li>
+<li>Domain check: x ≠ 0 and x ≠ −3. Neither root is excluded.</li>
+</ul></div>
+<p>A common way to lose marks here is leaving the answer as (4 ± 4√10)/6. Always check if the whole fraction shares a common factor.</p>
+<p><strong>Practice</strong></p>
+<ol class="prac" start="9"><li>Solve: 5/x = 2x/(x + 4)</li><li>Solve: 3/x = x/(x − 2)</li></ol>
+
+<h2>6. Odd roots with variables</h2>
+<p>Odd-index roots (cube roots, 5th roots) can have negative answers. For a variable power inside a cube root, divide the exponent by 3.</p>
+<div class="ex"><p><strong>Example:</strong> ∛(−125/m⁶)</p>
+<ul>
+<li>∛(−125) = −5, since (−5)³ = −125</li>
+<li>∛(m⁶) = m^(6/3) = m²</li>
+<li><strong>−5/m²</strong></li>
+</ul></div>
+<p><strong>Practice</strong></p>
+<ol class="prac" start="11"><li>Simplify: ∛(−27/x⁹)</li><li>Simplify: ∛(8/y¹²)</li></ol>
+
+<h2>7. Rationalizing a cube-root denominator</h2>
+<p>For a square root you multiply by the same root. For a <strong>cube root</strong>, multiply by whatever makes the radicand a <strong>perfect cube</strong>. Usually that's two more copies of its factors, not one.</p>
+<div class="ex"><p><strong>Example:</strong> 3/∛7</p>
+<ul>
+<li>Multiply top and bottom by ∛49, which makes the bottom ∛343 = 7</li>
+<li><strong>3∛49 / 7</strong></li>
+</ul></div>
+<p><strong>Practice</strong></p>
+<ol class="prac" start="13"><li>Rationalize: 5/∛2</li><li>Rationalize: 4/∛9 (what do you multiply 9 by to get a perfect cube?)</li></ol>
+
+<h2>8. Simplifying big rational expressions</h2>
+<p class="trap"><strong>The trap:</strong> factor the top <em>and</em> bottom completely before cancelling. Never cancel a term that isn't a factor of the whole top and bottom.</p>
+<div class="ex"><p><strong>Example:</strong> (32x³ − 16x² − 48x) / (12x⁴ + 8x³ − 4x²)</p>
+<ul>
+<li>Top: 16x(2x² − x − 3) = 16x(2x − 3)(x + 1)</li>
+<li>Bottom: 4x²(3x² + 2x − 1) = 4x²(3x − 1)(x + 1)</li>
+<li>Cancel one x and the (x + 1)</li>
+<li><strong>4(2x − 3) / [x(3x − 1)]</strong>, with x ≠ 0, −1, 1/3</li>
+</ul></div>
+<p><strong>Practice</strong></p>
+<ol class="prac" start="15"><li>Simplify: (6x³ + 9x² − 6x) / (4x⁴ + 10x³ + 4x²)</li></ol>
+
+<h2>9. Negative exponents in nested expressions</h2>
+<p>Work from the inside out. Apply the outside exponent to <em>everything</em> in the brackets first, then combine matching bases, then move negative exponents across the fraction bar.</p>
+<div class="ex"><p><strong>Example:</strong> [6a²(b⁻³c)⁻²] / [(2a⁻³b⁴c)³]</p>
+<ul>
+<li>Top: (b⁻³c)⁻² = b⁶c⁻², so the top is 6a²b⁶/c²</li>
+<li>Bottom: (2a⁻³b⁴c)³ = 8a⁻⁹b¹²c³ = 8b¹²c³/a⁹</li>
+<li>Divide: (6a²b⁶/c²) × (a⁹ / 8b¹²c³)</li>
+<li>a² · a⁹ = a¹¹, b⁶/b¹² = 1/b⁶, 1/(c²·c³) = 1/c⁵, 6/8 = 3/4</li>
+<li><strong>3a¹¹ / (4b⁶c⁵)</strong></li>
+</ul></div>
+<p><strong>Practice</strong></p>
+<ol class="prac" start="16"><li>Simplify: [4a³(b⁻²c)⁻³] / [(2a⁻²b³c)²]</li></ol>
+
+<h2>10. Circle sector and segment areas</h2>
+<p><strong>The ratio to memorize:</strong></p>
+<p class="formula">central angle / 360° = sector area / πr² = arc length / 2πr</p>
+<p><strong>Segment area</strong> (between a chord and the arc) = sector area − triangle area.</p>
+<div class="ex"><p><strong>Example A:</strong> quarter circle (90°), radius 3. Sector = ¼π(9) = 9π/4. Triangle = ½(3)(3) = 4.5. <strong>Segment = 9π/4 − 4.5</strong></p>
+<p><strong>Example B (area back to radius):</strong> a 150° sector has area 60π cm². Find the circumference.<br>
+150/360 = 60π/(πr²), so 5/12 = 60/r², r² = 144, r = 12, and <strong>C = 24π cm</strong>.</p></div>
+<p><strong>Practice</strong></p>
+<ol class="prac" start="17"><li>A sector has a central angle of 60° and radius 6 cm. Find its area.</li><li>A sector's area is 40π cm² and its central angle is 120°. Find the radius.</li></ol>
+
+<h2>Answer key (practice 1–18)</h2>
+<details class="key"><summary>Show answers</summary>
+<ol>
+<li>x = (6 + 2y)/3</li>
+<li>x = 5 − 5y</li>
+<li>x = 8 or x = 2</li>
+<li>x = 4 or x = −6</li>
+<li>3x(x − 5)(x + 1) = 0, so x = 0, 5, −1</li>
+<li>2x(x + 5)(x − 1) = 0, so x = 0, 1, −5</li>
+<li>Discriminant = 4 − 20 = −16, no real solutions</li>
+<li>Discriminant = 144 − 144 = 0, one real solution</li>
+<li>5(x + 4) = 2x², so 2x² − 5x − 20 = 0 and x = (5 ± √185)/4</li>
+<li>3(x − 2) = x², so x² − 3x + 6 = 0. Discriminant = 9 − 24 = −15, no real solution</li>
+<li>−3/x³</li>
+<li>2/y⁴</li>
+<li>5∛4 / 2</li>
+<li>4∛3 / 3 (multiply by ∛3, since 9 · 3 = 27)</li>
+<li>Top 3x(2x − 1)(x + 2), bottom 2x²(2x + 1)(x + 2), so 3(2x − 1) / [2x(2x + 1)]</li>
+<li>(4a³b⁶c⁻³)/(4a⁻⁴b⁶c²) = a⁷/c⁵</li>
+<li>(60/360)π(6)² = 6π cm²</li>
+<li>1/3 = 40/r², r² = 120, r = 2√30 cm</li>
+</ol>
+</details>
+
+<h2>50 more practice problems</h2>
+<p>Five per category, same order as above. Do a whole category in one sitting, then check the key. If one still trips you up, redo its worked example before moving on.</p>
+
+<h3>Category 1: Literal equations (solve for x)</h3>
+<p>P1. 5(2x − 3y) = 20<br>P2. 8(x − 2y) = 16<br>P3. 3(4x + y) = 21<br>P4. 10(3x − y) = 50<br>P5. 7(x + 4y) = 35</p>
+<h3>Category 2: (x + a)² = k</h3>
+<p>P6. (x − 2)² = 49<br>P7. (x + 6)² = 4<br>P8. (x − 1)² = 36<br>P9. (x + 3)² = 100<br>P10. (x − 7)² = 1</p>
+<h3>Category 3: GCF + factoring (cubics = 0)</h3>
+<p>P11. 4x³ + 8x² − 60x = 0<br>P12. 3x³ − 9x² − 30x = 0<br>P13. 6x³ + 18x² − 24x = 0<br>P14. 2x³ − 2x² − 40x = 0<br>P15. 5x³ + 25x² − 30x = 0</p>
+<h3>Category 4: Discriminant (how many real solutions?)</h3>
+<p>P16. x² + 4x + 9 = 0<br>P17. 3x² − 6x + 3 = 0<br>P18. 2x² + 3x − 5 = 0<br>P19. x² − 2x + 5 = 0<br>P20. 4x² − 4x + 1 = 0</p>
+<h3>Category 5: Rational equations → quadratics</h3>
+<p>P21. 1/x = x/(x + 2)<br>P22. 2/x = x/(x + 4)<br>P23. 4/x = 3x/(x + 2)<br>P24. 6/x = 2x/(x + 5)<br>P25. 5/x = 4x/(x − 3)</p>
+<h3>Category 6: Odd-root radicals with variables</h3>
+<p>P26. ∛(−8/x¹²)<br>P27. ∛(−64/y⁹)<br>P28. ∛(27/z¹⁵)<br>P29. ∛(−1000/m⁶)<br>P30. ∛(216/n²¹)</p>
+<h3>Category 7: Rationalizing cube-root denominators</h3>
+<p>P31. 2/∛3<br>P32. 5/∛4<br>P33. 7/∛5<br>P34. 3/∛25<br>P35. 6/∛16</p>
+<h3>Category 8: Simplifying big rational expressions</h3>
+<p>P36. (8x³ + 28x² + 12x) / (6x⁴ + 16x³ − 6x²)<br>P37. (5x³ − 10x² − 40x) / (6x⁴ + 27x³ + 30x²)<br>P38. (18x³ − 6x² − 12x) / (4x⁴ + 24x³ − 28x²)<br>P39. (10x³ + 34x² − 24x) / (8x⁴ − 16x³ − 192x²)<br>P40. (12x³ + 63x² + 15x) / (18x⁴ + 27x³ − 315x²)</p>
+<h3>Category 9: Nested negative exponents</h3>
+<p>P41. [8a³(b⁻²c)⁻³] / [(2a⁻²b³c)²]<br>P42. [9a⁴(b⁻¹c)⁻²] / [(3a⁻²b²c)²]<br>P43. [4a²(b⁻²c²)⁻¹] / [(2a⁻¹b³c)³]<br>P44. [10a⁵(b⁻³c)⁻²] / [(5a⁻²b⁵c²)²]<br>P45. [12a⁶(b⁻¹c³)⁻²] / [(2a⁻³b²c)⁴]</p>
+<h3>Category 10: Circle sectors and segments</h3>
+<p>P46. A quarter circle has radius 4 in. Find the area of the segment between the chord and the arc.<br>P47. A quarter circle has radius 5 cm. Find the area of the segment between the chord and the arc.<br>P48. A sector with a 90° central angle has area 16π cm². Find the circle's circumference.<br>P49. A sector has a central angle of 120° and radius 9. Find the sector's area.<br>P50. A sector's area is 18π and its central angle is 45°. Find the radius.</p>
+
+<h2 id="key-50">Answer key: 50 practice problems</h2>
+<details class="key"><summary>Show answers</summary>
+<p><strong>Category 1:</strong> P1. x = (3y + 4)/2 · P2. x = 2 + 2y · P3. x = (7 − y)/4 · P4. x = (5 + y)/3 · P5. x = 5 − 4y</p>
+<p><strong>Category 2:</strong> P6. 9 or −5 · P7. −4 or −8 · P8. 7 or −5 · P9. 7 or −13 · P10. 8 or 6</p>
+<p><strong>Category 3:</strong> P11. 0, −5, 3 · P12. 0, 5, −2 · P13. 0, −4, 1 · P14. 0, 5, −4 · P15. 0, −6, 1</p>
+<p><strong>Category 4:</strong> P16. −20, none · P17. 0, one · P18. 49, two · P19. −16, none · P20. 0, one</p>
+<p><strong>Category 5:</strong> P21. x² − x − 2 = 0, x = 2 or −1 · P22. x² − 2x − 8 = 0, x = 4 or −2 · P23. 3x² − 4x − 8 = 0, x = (2 ± 2√7)/3 · P24. x² − 3x − 15 = 0, x = (3 ± √69)/2 · P25. 4x² − 5x + 15 = 0, discriminant −215, no real solution</p>
+<p><strong>Category 6:</strong> P26. −2/x⁴ · P27. −4/y³ · P28. 3/z⁵ · P29. −10/m² · P30. 6/n⁷</p>
+<p><strong>Category 7:</strong> P31. 2∛9/3 · P32. 5∛2/2 · P33. 7∛25/5 · P34. 3∛5/5 · P35. 3∛4/2</p>
+<p><strong>Category 8:</strong> P36. 2(2x + 1)/[x(3x − 1)] · P37. 5(x − 4)/[3x(2x + 5)] · P38. 3(3x + 2)/[2x(x + 7)] · P39. (5x − 3)/[4x(x − 6)] · P40. (4x + 1)/[3x(2x − 7)]</p>
+<p><strong>Category 9:</strong> P41. 2a⁷/c⁵ · P42. a⁸/(b²c⁴) · P43. a⁵/(2b⁷c⁵) · P44. 2a⁹/(5b⁴c⁶) · P45. 3a¹⁸/(4b⁶c¹⁰)</p>
+<p><strong>Category 10:</strong> P46. 4π − 8 in² · P47. 25π/4 − 25/2 cm² · P48. r = 8, C = 16π cm · P49. 27π · P50. r = 12</p>
+</details>
+</main>
+</body></html>

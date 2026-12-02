@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Measurement &amp; Uncertainty</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<style>
+:root{
+  --bg:var(--paper); --surface:var(--card); --fg:var(--ink);
+  --accent:var(--blue); --accent-soft:var(--blue-soft); --good:var(--green); --good-soft:var(--green-soft); --bad:var(--red); --bad-soft:var(--red-soft); --warn:#8a5a12; --warn-soft:#f7ecd2;
+  --display:var(--f-head); --body:var(--f-body); --mono:var(--f-mono);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
+img{max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{padding-block:32px 24px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(30px,6vw,42px);line-height:1.1;margin:8px 0 10px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 18px;max-width:60ch}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px}
+nav.toc a{font-size:13px;text-decoration:none;color:var(--fg);border:1px solid var(--line);background:var(--surface);padding:4px 10px;border-radius:3px}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--accent)}
+h2{font-family:var(--display);font-weight:600;font-size:26px;margin:48px 0 6px;text-wrap:balance;display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:4px}
+h2 .n{font-family:var(--mono);font-size:14px;color:var(--red)}
+h3{font-family:var(--display);font-weight:600;font-size:19px;margin:26px 0 6px}
+p{margin:8px 0;max-width:68ch}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+code,.m{font-family:var(--mono);font-size:.92em}
+.formula{font-family:var(--mono);background:var(--blue-soft);border-radius:3px;padding:10px 14px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--muted);background:var(--paper-2)}
+.leak{background:var(--card);border-left:3px solid var(--red);padding:12px 18px;margin-top:28px}
+.leak h3{margin-top:0;color:var(--red)}
+.ex{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:14px 0}
+.ex .lbl{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.practice{margin-top:18px}
+.practice .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:12px 16px;margin:10px 0}
+.q > p:first-child{margin-top:0}
+details summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;list-style:none;display:inline-flex;gap:6px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";font-family:var(--mono);display:inline-block;width:14px}
+details[open] summary::before{content:"−"}
+details .sol{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.ans{font-weight:600;color:var(--good)}
+button{font:inherit;cursor:pointer}
+.btn{font-size:13px;font-weight:600;border:1px solid var(--accent);color:var(--accent);background:transparent;padding:6px 12px;border-radius:3px}
+.btn:hover{background:var(--accent-soft)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+@media (max-width:560px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fig{text-align:center;font-size:13px;color:var(--muted)}
+.fig svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto 4px}
+.fig b{color:var(--fg);display:block}
+.ruler{overflow-x:auto;margin:12px 0}
+.ruler svg{display:block;min-width:420px;width:100%;max-width:560px;height:auto}
+.mc .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+@media (max-width:480px){.mc .opts{grid-template-columns:1fr}}
+.mc .opts button{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:8px 12px;border-radius:3px;font-family:var(--mono);font-size:14px}
+.mc .opts button:hover:not(:disabled){border-color:var(--accent)}
+.mc .opts button.right{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.mc .opts button.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.mc .opts button:disabled{cursor:default}
+.fb{font-size:14px;margin-top:8px}
+.fb[hidden]{display:none}
+.score{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;font-variant-numeric:tabular-nums}
+.score strong{font-family:var(--display);font-size:18px}
+.qn{font-family:var(--mono);color:var(--accent);font-weight:600;margin-right:6px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:3px;padding:1px 6px;color:var(--muted);margin-left:6px}
+footer{color:var(--muted);font-size:13px;margin-top:48px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style></head><body>
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Chemistry</a></nav>
+
+<header class="top"><div class="wrap">
+  <div class="eyebrow">Pre-IB Chemistry · Measurement unit</div>
+  <h1>Measurement &amp; Uncertainty</h1>
+  <p class="sub">Notes, worked examples and practice for units, sig figs, accuracy vs. precision, errors and uncertainty. Tap any "Show solution" to check your work.</p>
+  <nav class="toc" aria-label="Sections">
+    <a href="#units">SI units</a><a href="#sigfigs">Sig figs</a><a href="#accprec">Accuracy vs. precision</a><a href="#errors">Errors</a><a href="#instr">Instrument uncertainty</a><a href="#unc">Uncertainty</a><a href="#prop">Propagation</a><a href="#perr">Percent error</a><a href="#test">Practice test</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+
+<section class="leak">
+  <h3>Where the points leak</h3>
+  <ul>
+    <li><b>Adding or subtracting:</b> round to the fewest <i>decimal places</i>, not sig figs.</li>
+    <li><b>Multiplying or dividing:</b> round to the fewest <i>sig figs</i>.</li>
+    <li><b>Round only at the end.</b> Keep extra digits through the steps.</li>
+    <li><b>Uncertainty gets 1 sig fig,</b> and the value is rounded to the same decimal place.</li>
+    <li><b>Propagation:</b> + and − add <i>absolute</i> uncertainties; × and ÷ add <i>percentage</i> uncertainties.</li>
+    <li><b>Repeating trials</b> reduces random error. It does nothing for systematic error.</li>
+    <li><b>Precise but wrong</b> means systematic error. Scattered means random error.</li>
+    <li><b>Units on every number,</b> including the uncertainty.</li>
+  </ul>
+</section>
+
+<section id="units">
+<h2><span class="n">01</span>SI units, prefixes and conversions</h2>
+<p>The seven SI base units. Chemistry mostly uses the first five.</p>
+<div class="tbl"><table>
+<tr><th>Quantity</th><th>Unit</th><th>Symbol</th></tr>
+<tr><td>Mass</td><td>kilogram</td><td class="m">kg</td></tr>
+<tr><td>Length</td><td>metre</td><td class="m">m</td></tr>
+<tr><td>Time</td><td>second</td><td class="m">s</td></tr>
+<tr><td>Amount of substance</td><td>mole</td><td class="m">mol</td></tr>
+<tr><td>Temperature</td><td>kelvin</td><td class="m">K</td></tr>
+<tr><td>Electric current</td><td>ampere</td><td class="m">A</td></tr>
+<tr><td>Luminous intensity</td><td>candela</td><td class="m">cd</td></tr>
+</table></div>
+<p>Derived units are built from these: volume in m³ (labs use cm³ and dm³), density in g cm⁻³ or kg m⁻³, concentration in mol dm⁻³.</p>
+<div class="tbl"><table>
+<tr><th>Prefix</th><th>Symbol</th><th>Factor</th></tr>
+<tr><td>giga</td><td class="m">G</td><td class="m">10⁹</td></tr>
+<tr><td>mega</td><td class="m">M</td><td class="m">10⁶</td></tr>
+<tr><td>kilo</td><td class="m">k</td><td class="m">10³</td></tr>
+<tr><td>deci</td><td class="m">d</td><td class="m">10⁻¹</td></tr>
+<tr><td>centi</td><td class="m">c</td><td class="m">10⁻²</td></tr>
+<tr><td>milli</td><td class="m">m</td><td class="m">10⁻³</td></tr>
+<tr><td>micro</td><td class="m">μ</td><td class="m">10⁻⁶</td></tr>
+<tr><td>nano</td><td class="m">n</td><td class="m">10⁻⁹</td></tr>
+</table></div>
+<div class="formula">1 cm³ = 1 mL &nbsp;·&nbsp; 1 dm³ = 1 L = 1000 cm³ &nbsp;·&nbsp; 0 °C = 273.15 K</div>
+<p><b>Scientific notation:</b> write a number as <span class="m">a × 10ⁿ</span> with 1 ≤ a &lt; 10. Every digit in <span class="m">a</span> is significant, so it removes any doubt about trailing zeros: 2500 written as 2.50 × 10³ clearly has 3 sig figs.</p>
+<p><b>Conversions:</b> multiply by a fraction equal to 1 so the old unit cancels. When a unit is cubed or squared, cube or square the factor too.</p>
+<div class="ex"><div class="lbl">Worked example</div>
+<p>Convert 2.5 g cm⁻³ to kg m⁻³.</p>
+<p>2.5 g/cm³ × (1 kg / 1000 g) × (100 cm / 1 m)³ = 2.5 × 10⁶ / 10³ = <b>2.5 × 10³ kg m⁻³</b>. The cm³ needs (100)³ = 10⁶, not 100.</p>
+</div>
+
+<div class="practice"><div class="head"><h3>Practice</h3></div>
+<div class="q"><p><span class="qn">1.1</span>Convert 345 mL to L.</p><details><summary>Show solution</summary><div class="sol">345 mL × (1 L / 1000 mL) = <span class="ans">0.345 L</span></div></details></div>
+<div class="q"><p><span class="qn">1.2</span>Convert 0.0045 km to mm. Give the answer in scientific notation.</p><details><summary>Show solution</summary><div class="sol">0.0045 km × 1000 m/km × 1000 mm/m = 4500 mm = <span class="ans">4.5 × 10³ mm</span>. Still 2 sig figs, same as 0.0045.</div></details></div>
+<div class="q"><p><span class="qn">1.3</span>Convert 36 μs to seconds.</p><details><summary>Show solution</summary><div class="sol">36 × 10⁻⁶ s = <span class="ans">3.6 × 10⁻⁵ s</span></div></details></div>
+<div class="q"><p><span class="qn">1.4</span>Convert 1.50 dm³ to cm³.</p><details><summary>Show solution</summary><div class="sol">1 dm³ = 1000 cm³, so 1.50 × 1000 = <span class="ans">1.50 × 10³ cm³</span>. Scientific notation keeps the 3 sig figs visible.</div></details></div>
+<div class="q"><p><span class="qn">1.5</span>Convert 72 km/h to m/s.</p><details><summary>Show solution</summary><div class="sol">72 km/h × 1000 m/km × (1 h / 3600 s) = <span class="ans">20. m/s</span> (2 sig figs; the decimal point shows the zero counts).</div></details></div>
+</div>
+</section>
+
+<section id="sigfigs">
+<h2><span class="n">02</span>Significant figures</h2>
+<p>Sig figs are the digits you actually measured plus one estimated digit. They show how precise a measurement is.</p>
+<h3>Counting rules</h3>
+<ul>
+<li><b>Non-zero digits</b> always count. 4.56 has 3.</li>
+<li><b>Zeros between</b> non-zero digits count. 1002 has 4.</li>
+<li><b>Leading zeros</b> never count. 0.0045 has 2.</li>
+<li><b>Trailing zeros after a decimal point</b> count. 4.500 has 4.</li>
+<li><b>Trailing zeros with no decimal point</b> are ambiguous. Treat 2500 as 2 sig figs; write 2.50 × 10³ or "2500." if you mean more.</li>
+<li><b>Exact numbers</b> (counted items, defined conversions like 1000 mL = 1 L) have unlimited sig figs and never limit the answer.</li>
+</ul>
+<h3>Calculation rules</h3>
+<div class="tbl"><table>
+<tr><th>Operation</th><th>Rule</th><th>Example</th></tr>
+<tr><td>+ and −</td><td>Fewest <b>decimal places</b></td><td class="m">12.11 + 0.3 = 12.41 → 12.4</td></tr>
+<tr><td>× and ÷</td><td>Fewest <b>sig figs</b></td><td class="m">2.0 × 3.456 = 6.912 → 6.9</td></tr>
+<tr><td>Mixed</td><td>Apply each rule step by step, keep extra digits, round at the end</td><td class="m">(3.45 × 2.1) + 5.67</td></tr>
+</table></div>
+<div class="ex"><div class="lbl">Worked example</div>
+<p>(3.45 × 2.1) + 5.67</p>
+<p>3.45 × 2.1 = 7.245, which is only good to 2 sig figs (7.2), so it is known to the tenths place. Keep 7.245 for now. 7.245 + 5.67 = 12.915. The least precise term is known to tenths, so the answer is <b>12.9</b>.</p>
+</div>
+
+<div class="practice"><h3>Practice</h3>
+<div class="q"><p><span class="qn">2.1</span>How many sig figs: (a) 0.00450 (b) 30.040 (c) 7.00 × 10⁻³ (d) 1.020 × 10³ (e) 2500</p><details><summary>Show solution</summary><div class="sol"><span class="ans">(a) 3 (b) 5 (c) 3 (d) 4 (e) 2</span>. In (a) the leading zeros don't count but the final zero does. In (e) the trailing zeros are ambiguous without a decimal point.</div></details></div>
+<div class="q"><p><span class="qn">2.2</span>12.52 + 349.0 + 8.24</p><details><summary>Show solution</summary><div class="sol">Sum = 369.76. 349.0 has only 1 decimal place, so <span class="ans">369.8</span>.</div></details></div>
+<div class="q"><p><span class="qn">2.3</span>4.56 × 1.4</p><details><summary>Show solution</summary><div class="sol">6.384. 1.4 has 2 sig figs, so <span class="ans">6.4</span>.</div></details></div>
+<div class="q"><p><span class="qn">2.4</span>2.8 ÷ 0.0610</p><details><summary>Show solution</summary><div class="sol">45.90… 2.8 has 2 sig figs, so <span class="ans">46</span>.</div></details></div>
+<div class="q"><p><span class="qn">2.5</span>50.0 − 2.345</p><details><summary>Show solution</summary><div class="sol">47.655. 50.0 has 1 decimal place, so <span class="ans">47.7</span>.</div></details></div>
+</div>
+</section>
+
+<section id="accprec">
+<h2><span class="n">03</span>Accuracy vs. precision</h2>
+<ul>
+<li><b>Accuracy:</b> how close a measurement (or the mean) is to the true or accepted value.</li>
+<li><b>Precision:</b> how close repeated measurements are to each other. Also used for how many decimal places an instrument gives.</li>
+</ul>
+<div class="figs" role="img" aria-label="Four targets: accurate and precise, precise not accurate, accurate not precise, neither">
+  <div class="fig"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="50" cy="50" r="30" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="50" cy="50" r="14" fill="var(--accent-soft)" stroke="var(--line)" stroke-width="2"/><g fill="var(--accent)"><circle cx="48" cy="49" r="3.5"/><circle cx="52" cy="52" r="3.5"/><circle cx="51" cy="47" r="3.5"/><circle cx="47" cy="53" r="3.5"/></g></svg><b>Accurate and precise</b>Tight cluster on target</div>
+  <div class="fig"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="50" cy="50" r="30" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="50" cy="50" r="14" fill="var(--accent-soft)" stroke="var(--line)" stroke-width="2"/><g fill="var(--accent)"><circle cx="72" cy="26" r="3.5"/><circle cx="76" cy="29" r="3.5"/><circle cx="73" cy="31" r="3.5"/><circle cx="77" cy="25" r="3.5"/></g></svg><b>Precise, not accurate</b>Systematic error</div>
+  <div class="fig"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="50" cy="50" r="30" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="50" cy="50" r="14" fill="var(--accent-soft)" stroke="var(--line)" stroke-width="2"/><g fill="var(--accent)"><circle cx="30" cy="40" r="3.5"/><circle cx="70" cy="58" r="3.5"/><circle cx="46" cy="76" r="3.5"/><circle cx="56" cy="24" r="3.5"/></g></svg><b>Accurate, not precise</b>Random error; mean is close</div>
+  <div class="fig"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="50" cy="50" r="30" fill="none" stroke="var(--line)" stroke-width="2"/><circle cx="50" cy="50" r="14" fill="var(--accent-soft)" stroke="var(--line)" stroke-width="2"/><g fill="var(--accent)"><circle cx="20" cy="70" r="3.5"/><circle cx="38" cy="84" r="3.5"/><circle cx="14" cy="50" r="3.5"/><circle cx="30" cy="62" r="3.5"/></g></svg><b>Neither</b>Both kinds of error</div>
+</div>
+<div class="practice"><h3>Practice</h3>
+<div class="q"><p><span class="qn">3.1</span>A pipette should deliver 25.00 mL. Classify each student's three trials.</p>
+<div class="tbl"><table><tr><th>Student</th><th>Trials (mL)</th></tr>
+<tr><td>A</td><td class="m">24.98, 25.01, 25.00</td></tr>
+<tr><td>B</td><td class="m">26.10, 26.12, 26.11</td></tr>
+<tr><td>C</td><td class="m">24.2, 25.9, 24.8</td></tr>
+<tr><td>D</td><td class="m">22.8, 24.9, 23.6</td></tr></table></div>
+<details><summary>Show solution</summary><div class="sol">
+<ul>
+<li><b>A:</b> mean 25.00, spread 0.03. <span class="ans">Accurate and precise.</span></li>
+<li><b>B:</b> mean 26.11, spread 0.02. <span class="ans">Precise, not accurate</span> (systematic error, about 1.1 mL too high every time).</li>
+<li><b>C:</b> mean 24.97, spread 1.7. <span class="ans">Accurate on average, not precise</span> (random error).</li>
+<li><b>D:</b> mean 23.77, spread 2.1. <span class="ans">Neither.</span></li>
+</ul></div></details></div>
+</div>
+</section>
+
+<section id="errors">
+<h2><span class="n">04</span>Random vs. systematic error</h2>
+<div class="tbl"><table>
+<tr><th></th><th>Random error</th><th>Systematic error</th></tr>
+<tr><td>What it does</td><td>Readings scatter above and below the true value unpredictably</td><td>Every reading is off in the <b>same direction</b> by a similar amount</td></tr>
+<tr><td>Affects</td><td>Precision</td><td>Accuracy</td></tr>
+<tr><td>Causes</td><td>Estimating the last digit, reaction time, drafts on a balance, small fluctuations</td><td>Miscalibrated or unzeroed instrument, parallax read the same way every time, heat lost to surroundings, impure reagent</td></tr>
+<tr><td>Reduce it by</td><td>Repeating trials and averaging; a more precise instrument</td><td>Calibrating, zeroing, better method or design. <b>Repeats don't help.</b></td></tr>
+</table></div>
+<p>Mistakes like spilling, misreading a scale or using the wrong chemical are <b>not</b> "error" in this sense. Discard the trial and redo it.</p>
+<div class="practice"><h3>Practice</h3>
+<div class="q"><p><span class="qn">4.1</span>Random or systematic? (a) A balance reads 0.12 g with nothing on it. (b) A student always reads the meniscus from above eye level. (c) The balance reading flickers because of air currents. (d) A thermometer reads 1 °C high. (e) Heat escapes from a coffee-cup calorimeter. (f) Judging the exact moment a solution changes color.</p>
+<details><summary>Show solution</summary><div class="sol"><span class="ans">(a) systematic (zero error) (b) systematic (same parallax every time) (c) random (d) systematic (e) systematic (always makes ΔT too small) (f) random</span></div></details></div>
+<div class="q"><p><span class="qn">4.2</span>A student repeats a titration 5 times instead of 3 with a burette that was rinsed with water, not the titrant. Does this improve accuracy?</p>
+<details><summary>Show solution</summary><div class="sol"><span class="ans">No.</span> The water dilutes the titrant every time, a systematic error. More repeats make the mean more precise but leave it just as far off. Fix the method: rinse with titrant.</div></details></div>
+</div>
+</section>
+
+<section id="instr">
+<h2><span class="n">05</span>Instrument uncertainty and reading measurements</h2>
+<div class="tbl"><table>
+<tr><th>Instrument</th><th>Uncertainty</th><th>Example</th></tr>
+<tr><td><b>Analog</b> (scale you read by eye)</td><td>± half the smallest division</td><td>Burette marked every 0.1 mL → ±0.05 mL, read as 23.45 mL</td></tr>
+<tr><td><b>Digital</b></td><td>± 1 in the last digit shown</td><td>Balance shows 12.37 g → ±0.01 g</td></tr>
+</table></div>
+<p>Record the reading to the <b>same decimal place as the uncertainty</b>. A burette reading of "23.4 mL" is wrong; write 23.40 mL or 23.45 mL (±0.05 mL). A digital stopwatch shows ±0.01 s, but your reaction time (around ±0.2 s) is the larger, more honest uncertainty.</p>
+<div class="practice"><h3>Practice</h3>
+<div class="q"><p><span class="qn">5.1</span>Give the uncertainty: (a) thermometer marked every 1 °C (b) 100 mL graduated cylinder marked every 1 mL (c) digital balance showing 3.050 g (d) thermometer marked every 0.2 °C</p>
+<details><summary>Show solution</summary><div class="sol"><span class="ans">(a) ±0.5 °C (b) ±0.5 mL (c) ±0.001 g (d) ±0.1 °C</span></div></details></div>
+<div class="q"><p><span class="qn">5.2</span>Read the ruler (marked in mm). What length do you record, with uncertainty?</p>
+<div class="ruler"><svg viewBox="0 0 540 96" role="img" aria-label="Ruler from 0 to 5 cm with a bar ending halfway between 3.6 and 3.7 cm">
+  <rect x="20" y="12" width="365" height="20" rx="2" fill="var(--accent)" opacity=".85"/>
+  <line x1="20" y1="44" x2="520" y2="44" stroke="var(--fg)" stroke-width="1.5"/>
+  <g id="ticks" stroke="var(--fg)"></g>
+  <g id="nums" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--muted)" text-anchor="middle"></g>
+</svg></div>
+<details><summary>Show solution</summary><div class="sol">Smallest division is 0.1 cm, so the uncertainty is ±0.05 cm. The bar ends halfway between 3.6 and 3.7. Record <span class="ans">3.65 ± 0.05 cm</span>.</div></details></div>
+</div>
+</section>
+
+<section id="unc">
+<h2><span class="n">06</span>Absolute, relative and percentage uncertainty</h2>
+<div class="formula">absolute: x ± Δx &nbsp;&nbsp;|&nbsp;&nbsp; relative = Δx / x &nbsp;&nbsp;|&nbsp;&nbsp; percentage = (Δx / x) × 100%</div>
+<ul>
+<li><b>Absolute uncertainty</b> has the same units as the measurement.</li>
+<li><b>Relative (fractional)</b> and <b>percentage</b> uncertainty have no units.</li>
+<li>The same ±0.05 mL is a big deal on 2.00 mL (2.5%) and tiny on 25.00 mL (0.2%). Measure larger amounts to cut percentage uncertainty.</li>
+<li><b>Repeated trials:</b> report the mean ± half the range, (max − min) / 2.</li>
+</ul>
+<div class="ex"><div class="lbl">Worked example</div>
+<p>Titres: 23.40, 23.60, 23.50 mL. Mean = 23.50 mL. Half range = (23.60 − 23.40) / 2 = 0.10 mL → 1 sig fig: ±0.1 mL. Report <b>23.5 ± 0.1 mL</b>.</p>
+</div>
+<div class="practice"><h3>Practice</h3>
+<div class="q"><p><span class="qn">6.1</span>Find the percentage uncertainty: (a) 25.0 ± 0.5 cm³ (b) 0.85 ± 0.01 g (c) 2.00 ± 0.05 mL</p>
+<details><summary>Show solution</summary><div class="sol"><span class="ans">(a) 2% (b) 1.2% (c) 2.5%</span>. For (b): 0.01 ÷ 0.85 × 100 = 1.18%.</div></details></div>
+<div class="q"><p><span class="qn">6.2</span>Which is more precise in relative terms: 150 ± 1 g or 2.0 ± 0.1 g?</p>
+<details><summary>Show solution</summary><div class="sol">150 ± 1 is 0.67%; 2.0 ± 0.1 is 5%. <span class="ans">150 ± 1 g</span> has the smaller percentage uncertainty, even though its absolute uncertainty is bigger.</div></details></div>
+</div>
+</section>
+
+<section id="prop">
+<h2><span class="n">07</span>Propagating uncertainties</h2>
+<div class="tbl"><table>
+<tr><th>Calculation</th><th>Rule</th></tr>
+<tr><td>Add or subtract (A + B, A − B)</td><td><b>Add the absolute</b> uncertainties. Always add, even when subtracting.</td></tr>
+<tr><td>Multiply or divide (A × B, A ÷ B)</td><td><b>Add the percentage</b> (or relative) uncertainties, then convert back to absolute.</td></tr>
+<tr><td>Multiply by an exact number (2A)</td><td>Absolute uncertainty is multiplied too; percentage stays the same.</td></tr>
+<tr><td>Power (Aⁿ)</td><td>Multiply the percentage uncertainty by n.</td></tr>
+</table></div>
+<p>Finish by rounding the absolute uncertainty to 1 sig fig and the value to the same decimal place.</p>
+<div class="ex"><div class="lbl">Worked example: subtraction</div>
+<p>Initial temperature 21.0 ± 0.5 °C, final 34.5 ± 0.5 °C. ΔT = 13.5 °C, uncertainty 0.5 + 0.5 = 1.0 °C → <b>ΔT = 13.5 ± 1 °C</b> (7.4%). Notice how two small readings make a big percentage uncertainty on a difference.</p>
+</div>
+<div class="ex"><div class="lbl">Worked example: division</div>
+<p>m = 12.35 ± 0.01 g, V = 4.60 ± 0.05 cm³.</p>
+<p>ρ = 12.35 ÷ 4.60 = 2.6848 g cm⁻³.<br>% uncertainty = (0.01 ÷ 12.35 × 100) + (0.05 ÷ 4.60 × 100) = 0.08% + 1.09% = 1.17%.<br>Absolute = 2.6848 × 0.0117 = 0.031 → ±0.03.<br><b>ρ = 2.68 ± 0.03 g cm⁻³</b></p>
+</div>
+<div class="practice"><h3>Practice</h3>
+<div class="q"><p><span class="qn">7.1</span>Beaker + sample = 45.67 ± 0.01 g. Empty beaker = 32.15 ± 0.01 g. Mass of sample?</p>
+<details><summary>Show solution</summary><div class="sol">45.67 − 32.15 = 13.52 g; 0.01 + 0.01 = 0.02 g. <span class="ans">13.52 ± 0.02 g</span></div></details></div>
+<div class="q"><p><span class="qn">7.2</span>Burette: initial 1.20 ± 0.05 mL, final 24.65 ± 0.05 mL. Find the titre and its percentage uncertainty.</p>
+<details><summary>Show solution</summary><div class="sol">24.65 − 1.20 = 23.45 mL; uncertainty 0.05 + 0.05 = 0.10 mL → <span class="ans">23.45 ± 0.10 mL, about 0.4%</span> (0.10 ÷ 23.45 × 100 = 0.43%). Burette titres usually keep 2 decimals like this; by the strict 1-sig-fig rule it would be 23.5 ± 0.1 mL. Use whichever your teacher uses.</div></details></div>
+<div class="q"><p><span class="qn">7.3</span>A rectangle is 2.0 ± 0.1 cm by 4.0 ± 0.1 cm. Area with uncertainty?</p>
+<details><summary>Show solution</summary><div class="sol">Area = 8.0 cm². % = 5% + 2.5% = 7.5%. Absolute = 8.0 × 0.075 = 0.6. <span class="ans">8.0 ± 0.6 cm²</span></div></details></div>
+<div class="q"><p><span class="qn">7.4</span><span class="tag">Challenge</span> A cube has side 2.50 ± 0.05 cm and mass 42.19 ± 0.01 g. Find its density with uncertainty.</p>
+<details><summary>Show solution</summary><div class="sol">V = 2.50³ = 15.625 cm³. % side = 2%, so % V = 3 × 2% = 6%. % mass = 0.02%. Total = 6.02%.<br>ρ = 42.19 ÷ 15.625 = 2.700 g cm⁻³. Absolute = 2.700 × 0.0602 = 0.16 → ±0.2.<br><span class="ans">ρ = 2.7 ± 0.2 g cm⁻³</span></div></details></div>
+</div>
+</section>
+
+<section id="perr">
+<h2><span class="n">08</span>Percent error</h2>
+<div class="formula">% error = |experimental − accepted| / accepted × 100%</div>
+<p>Percent error measures <b>accuracy</b>. Percentage uncertainty measures <b>precision</b>. Compare them:</p>
+<ul>
+<li><b>% error ≤ % uncertainty:</b> the difference can be explained by random error alone.</li>
+<li><b>% error &gt; % uncertainty:</b> random error can't cover it, so a <b>systematic error</b> is present. Name a likely one and how to fix it.</li>
+</ul>
+<div class="ex"><div class="lbl">Worked example</div>
+<p>Measured enthalpy of neutralization −51.2 kJ mol⁻¹, accepted −57.1 kJ mol⁻¹, total uncertainty 4%.</p>
+<p>% error = |−51.2 − (−57.1)| ÷ 57.1 × 100 = 5.9 ÷ 57.1 × 100 = <b>10.3%</b>. Since 10.3% &gt; 4%, there is a systematic error, most likely heat lost to the surroundings. Use a lid and better insulation.</p>
+</div>
+<div class="practice"><h3>Practice</h3>
+<div class="q"><p><span class="qn">8.1</span>A student measures the density of aluminium as 2.61 g cm⁻³. Accepted value: 2.70 g cm⁻³. Percent error?</p>
+<details><summary>Show solution</summary><div class="sol">|2.61 − 2.70| ÷ 2.70 × 100 = <span class="ans">3.3%</span></div></details></div>
+<div class="q"><p><span class="qn">8.2</span>Water boiled at 98.2 °C in the lab (accepted 100.0 °C). The thermometer's percentage uncertainty is 0.5%. What does this suggest?</p>
+<details><summary>Show solution</summary><div class="sol">% error = 1.8 ÷ 100.0 × 100 = 1.8%. That is bigger than 0.5%, so <span class="ans">a systematic error is likely</span>: a miscalibrated thermometer, or lower air pressure (which really does lower the boiling point).</div></details></div>
+</div>
+</section>
+
+<section id="test">
+<h2><span class="n">09</span>Mixed practice test</h2>
+<p>Tap an answer to check it. Work it out on paper first.</p>
+<div class="score" aria-live="polite"><span>Score: <strong id="score">0</strong> / <span id="answered">0</span> answered of <span id="total">0</span></span><button class="btn" id="reset" type="button">Reset test</button></div>
+<div id="mc"></div>
+
+<h3>Written questions</h3>
+<div class="q"><p><span class="qn">13</span>Explain why repeating a measurement many times reduces random error but not systematic error.</p>
+<details><summary>Show solution</summary><div class="sol">Random errors scatter above and below the true value, so they partly cancel when you average. A systematic error shifts every reading the same way, so the average is shifted by the same amount no matter how many trials you do.</div></details></div>
+<div class="q"><p><span class="qn">14</span>Concentration c = n ÷ V. If n has 0.8% uncertainty and V = 250.0 ± 0.3 cm³, what is the percentage uncertainty in c?</p>
+<details><summary>Show solution</summary><div class="sol">% V = 0.3 ÷ 250.0 × 100 = 0.12%. Division, so add: 0.8% + 0.12% = <span class="ans">0.9%</span> (0.92%).</div></details></div>
+<div class="q"><p><span class="qn">15</span>Three masses: 5.12, 5.20, 5.16 g. Report the mean with uncertainty.</p>
+<details><summary>Show solution</summary><div class="sol">Mean = 15.48 ÷ 3 = 5.16 g. Half range = (5.20 − 5.12) ÷ 2 = 0.04 g. <span class="ans">5.16 ± 0.04 g</span></div></details></div>
+</section>
+
+<footer>Units, sig figs and uncertainty conventions follow IB Chemistry.</footer>
+</main>
+
+<script>
+(function(){
+  const t=document.getElementById('ticks'), n=document.getElementById('nums'); if(!t) return;
+  const x0=20, mmw=10; let s='', u='';
+  for(let i=0;i<=50;i++){const x=x0+i*mmw; const h=i%10===0?22:(i%5===0?15:9);
+    s+=`<line x1="${x}" y1="44" x2="${x}" y2="${44+h}" stroke-width="${i%10===0?1.5:1}"/>`;
+    if(i%10===0) u+=`<text x="${x}" y="86">${i/10}</text>`;}
+  t.innerHTML=s; n.innerHTML=u;
+})();
+
+const Q=[
+ {q:"How many significant figures are in 0.020400?",o:["3","4","5","6"],a:2,e:"Leading zeros don't count; the zero between 2 and 4 and the two trailing zeros after the decimal do: 2, 0, 4, 0, 0."},
+ {q:"8.314 × 0.0250 = ?",o:["0.2","0.21","0.208","0.2079"],a:2,e:"0.207850. 0.0250 has 3 sig figs, so 0.208."},
+ {q:"105.3 − 4.27 + 0.105 = ?",o:["101","101.1","101.14","101.135"],a:1,e:"101.135. 105.3 has 1 decimal place, so 101.1."},
+ {q:"Convert 1.25 × 10⁻³ km to cm.",o:["12.5 cm","125 cm","1250 cm","1.25 × 10⁴ cm"],a:1,e:"1.25 × 10⁻³ km = 1.25 m = 125 cm."},
+ {q:"Trials are close to each other but all far from the accepted value. This shows:",o:["High accuracy, low precision","Random error","Systematic error","No error"],a:2,e:"Precise but not accurate: every reading is shifted the same way."},
+ {q:"Which reduces the effect of random error?",o:["Calibrating the balance","Repeating trials and averaging","Zeroing the instrument","Using a different method"],a:1,e:"Averaging lets random scatter cancel out. The others fix systematic error."},
+ {q:"An analog thermometer is marked every 0.2 °C. Its uncertainty is:",o:["±0.05 °C","±0.1 °C","±0.2 °C","±0.5 °C"],a:1,e:"Half the smallest division: 0.2 ÷ 2 = 0.1 °C."},
+ {q:"A digital balance shows 3.050 g. Its uncertainty is:",o:["±0.5 g","±0.05 g","±0.01 g","±0.001 g"],a:3,e:"Digital: ± 1 in the last digit shown."},
+ {q:"10.50 ± 0.01 g and 2.25 ± 0.01 g are added. The total is:",o:["12.75 ± 0.01 g","12.75 ± 0.02 g","12.75 ± 0.5%","12.8 ± 0.02 g"],a:1,e:"Addition: add absolute uncertainties. 0.01 + 0.01 = 0.02 g."},
+ {q:"Area of a 2.0 ± 0.1 cm by 4.0 ± 0.1 cm rectangle:",o:["8.0 ± 0.2 cm²","8.0 ± 0.6 cm²","8.0 ± 0.01 cm²","8 ± 7.5 cm²"],a:1,e:"Multiply: 5% + 2.5% = 7.5% of 8.0 = 0.6 cm²."},
+ {q:"Measured 98.2 °C, accepted 100.0 °C. Percent error:",o:["0.018%","1.8%","1.83%","18%"],a:1,e:"1.8 ÷ 100.0 × 100 = 1.8%."},
+ {q:"% uncertainty is 1.5% but % error is 6%. You conclude:",o:["Only random error is present","The result is accurate","A systematic error is present","More sig figs are needed"],a:2,e:"The error is bigger than the uncertainty can explain, so something shifted the result systematically."}
+];
+const box=document.getElementById('mc'), sc=document.getElementById('score'), an=document.getElementById('answered');
+document.getElementById('total').textContent=Q.length;
+let score=0, done=0;
+function build(){
+  box.innerHTML=''; score=0; done=0; sc.textContent=0; an.textContent=0;
+  Q.forEach((it,i)=>{
+    const d=document.createElement('div'); d.className='q mc';
+    d.innerHTML=`<p><span class="qn">${i+1}</span>${it.q}</p><div class="opts"></div><div class="fb" hidden></div>`;
+    const opts=d.querySelector('.opts'), fb=d.querySelector('.fb');
+    it.o.forEach((txt,j)=>{
+      const b=document.createElement('button'); b.type='button'; b.textContent=txt; b.id=`q${i}o${j}`;
+      b.onclick=()=>{
+        const btns=opts.querySelectorAll('button'); btns.forEach(x=>x.disabled=true);
+        btns[it.a].classList.add('right');
+        const ok=j===it.a; if(!ok) b.classList.add('wrong'); else score++;
+        done++; sc.textContent=score; an.textContent=done;
+        fb.hidden=false; fb.innerHTML=(ok?'<b style="color:var(--good)">Correct.</b> ':'<b style="color:var(--bad)">Not quite.</b> ')+it.e;
+      };
+      opts.appendChild(b);
+    });
+    box.appendChild(d);
+  });
+}
+document.getElementById('reset').onclick=build;
+build();
+</script>
+</body></html>

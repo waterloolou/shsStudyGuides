@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unit 2B Kinematics Workbook</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<style>
+:root{
+  --bg:var(--paper); --accent:var(--blue); --accent-soft:var(--blue-soft); --s2:#b8692a;
+  --good:var(--green); --good-soft:var(--green-soft); --warn:#9a6a12; --warn-soft:#f6ecd2; --bad:var(--red); --bad-soft:var(--red-soft); --plot:var(--paper);
+  --display:var(--f-head); --body:var(--f-body); --mono:var(--f-mono);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{padding-block:28px 14px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(30px,6vw,42px);line-height:1.1;margin:0;text-wrap:balance}
+.lede{margin:8px 0 0;color:var(--muted);max-width:62ch}
+.status{margin-top:10px;font-size:14px;color:var(--muted)}
+.status b{color:var(--ink)}
+nav.sec{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav.sec .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:thin}
+nav.sec a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:7px 12px;border-radius:var(--radius);border:1px solid var(--line);display:flex;gap:8px;align-items:center;white-space:nowrap}
+nav.sec a[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+nav.sec a small{font-family:var(--mono);font-size:12px;color:var(--muted)}
+main{display:flex;flex-direction:column;gap:18px;padding-block:22px 80px}
+.secintro{display:flex;flex-direction:column;gap:4px}
+.secintro h2{font-family:var(--display);font-weight:600;font-size:28px;margin:0;line-height:1.15}
+.secintro p{margin:0;color:var(--muted);max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card.st-correct{border-left:4px solid var(--good)}
+.card.st-partial{border-left:4px solid var(--warn)}
+.card.st-incorrect{border-left:4px solid var(--bad)}
+.src{font-size:13px;font-weight:600;color:var(--accent)}
+.ptitle{font-family:var(--display);font-weight:600;font-size:22px;margin:0;line-height:1.2}
+.setup{margin:0;background:var(--paper-2);border-left:3px solid var(--accent);padding:12px 14px}
+.q{font-size:18px;font-weight:600;margin:0;text-wrap:pretty}
+.part{display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.card>.part:first-of-type,.card>.fig+.part,.card>.setup+.part{border-top:none;padding-top:0}
+.part .q{font-size:17px}
+.part.st-correct .q::before{content:"✓ ";color:var(--good)}
+.part.st-partial .q::before{content:"◐ ";color:var(--warn)}
+.part.st-incorrect .q::before{content:"✗ ";color:var(--bad)}
+textarea,input[type=text]{font:inherit;font-size:16.5px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;width:100%}
+textarea{min-height:92px;resize:vertical;line-height:1.45}
+textarea.work{min-height:70px;font-size:15.5px}
+input.ans{font-family:var(--mono);font-size:16px;max-width:280px}
+textarea:focus-visible,input:focus-visible,.btn:focus-visible,nav.sec a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:600 15px var(--body);padding:9px 16px;min-height:42px;border-radius:var(--radius);border:1px solid var(--accent);background:var(--accent);color:var(--paper);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.quiet{background:transparent;color:var(--muted);border-color:var(--line);font-weight:600}
+.btn:disabled{opacity:.55;cursor:default}
+.fb{padding:11px 14px;font-size:15.5px;display:flex;flex-direction:column;gap:4px}
+.fb strong{font-size:15.5px}
+.fb.correct{background:var(--good-soft);border-left:3px solid var(--good)}
+.fb.partial{background:var(--warn-soft);border-left:3px solid var(--warn)}
+.fb.incorrect{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.fb ul{margin:2px 0 0;padding-left:18px}
+.model{font-size:15.5px;border:1px solid var(--line);background:var(--paper);padding:10px 14px}
+.model b{display:block;font-size:13px;color:var(--muted)}
+.model ul{margin:6px 0 0;padding-left:18px}
+.hint{color:var(--muted);font-size:14.5px;margin:0}
+.hint a{color:var(--blue)}
+.fig{background:var(--plot);border:1px solid var(--line);border-radius:var(--radius);padding:8px;display:flex;justify-content:center;overflow-x:auto}
+.fig svg{max-width:100%;height:auto}
+svg .ax{stroke:var(--muted);stroke-width:1.5;fill:none}
+svg .gl{stroke:var(--rule);stroke-width:1;fill:none}
+svg .s1{stroke:var(--accent);stroke-width:3;fill:none;stroke-linecap:round}
+svg .s2{stroke:var(--s2);stroke-width:3;fill:none;stroke-linecap:round}
+svg .tan{stroke:var(--bad);stroke-width:2;stroke-dasharray:6 4;fill:none}
+svg text{fill:var(--muted);font-family:var(--mono);font-size:11px}
+svg .lab{font-family:var(--body);font-size:13px;font-weight:700}
+svg .l1{fill:var(--accent)} svg .l2{fill:var(--s2)}
+svg .dot{fill:var(--accent)}
+.mono{font-family:var(--mono);font-size:.92em}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.summary div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.summary b{display:block;font-family:var(--display);font-size:28px;line-height:1.1}
+.summary span{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Physics</a></nav>
+<header class="top wrap">
+  <h1>Unit 2B Kinematics Workbook</h1>
+  <p class="lede">Every question here needs a written answer. For explanations, write yours first, then open the model answer and mark yourself against its key points. Calculations get checked for the value, the units and the sig figs, so type answers like <span class="mono">16 m</span>, <span class="mono">−9.8 m/s^2</span> or <span class="mono">18 m/s down</span>. Up is + and g = 9.8 m/s² unless a problem says otherwise.</p>
+  <p class="status" id="status"></p>
+</header>
+<nav class="sec" aria-label="Sections"><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="main"></main>
+
+<script>
+function graph(o){
+  const W=340,H=210,m={l:46,r:14,t:14,b:34},tmax=o.tmax||10,ymin=o.ymin??0,ymax=o.ymax??10;
+  const X=t=>m.l+(t/tmax)*(W-m.l-m.r),Y=y=>H-m.b-((y-ymin)/(ymax-ymin))*(H-m.t-m.b);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${o.type==='d'?'position':'velocity'}-time graph">`;
+  for(let t=2;t<=tmax;t+=2)s+=`<line class="gl" x1="${X(t)}" y1="${Y(ymin)}" x2="${X(t)}" y2="${Y(ymax)}"/>`;
+  const step=o.ystep||((ymax-ymin)/5);
+  for(let y=ymin;y<=ymax+1e-9;y+=step){if(Math.abs(y)>1e-9)s+=`<line class="gl" x1="${X(0)}" y1="${Y(y)}" x2="${X(tmax)}" y2="${Y(y)}"/>`;s+=`<text x="${m.l-6}" y="${Y(y)+4}" text-anchor="end">${+y.toFixed(1)}</text>`;}
+  for(let t=0;t<=tmax;t+=2)s+=`<text x="${X(t)}" y="${H-m.b+15}" text-anchor="middle">${t}</text>`;
+  const y0=ymin<0?0:ymin;
+  s+=`<line class="ax" x1="${X(0)}" y1="${Y(y0)}" x2="${X(tmax)}" y2="${Y(y0)}"/><line class="ax" x1="${X(0)}" y1="${Y(ymin)}" x2="${X(0)}" y2="${Y(ymax)}"/>`;
+  (o.series||[]).forEach((se,k)=>{const a=se.from??0,b=se.to??tmax;let p='';
+    for(let i=0;i<=60;i++){const t=a+(b-a)*i/60;p+=(i?' L':'M')+X(t).toFixed(1)+','+Y(se.f(t)).toFixed(1);}
+    s+=`<path class="s${k+1}" d="${p}"/>`;
+    if(se.label)s+=`<text class="lab l${k+1}" x="${X(b)-4}" y="${Y(se.f(b))+(se.ly||-8)}" text-anchor="end">${se.label}</text>`;});
+  if(o.tan){const{t,f}=o.tan,h=1e-3,sl=(f(t+h)-f(t-h))/(2*h),a=Math.max(0,t-2.6),b=Math.min(tmax,t+2.6);
+    s+=`<line class="tan" x1="${X(a)}" y1="${Y(f(t)+sl*(a-t))}" x2="${X(b)}" y2="${Y(f(t)+sl*(b-t))}"/><circle cx="${X(t)}" cy="${Y(f(t))}" r="4" fill="var(--bad)"/>`;}
+  s+=`<text class="lab" x="${(W+m.l)/2}" y="${H-2}" text-anchor="middle">time (s)</text><text class="lab" transform="translate(12,${(H-m.b+m.t)/2}) rotate(-90)" text-anchor="middle">${o.type==='d'?'position (m)':'velocity (m/s)'}</text>`;
+  return s+'</svg>';
+}
+function dots(xs){let s=`<svg viewBox="0 0 340 56" width="340" height="56" role="img" aria-label="dot diagram"><line class="ax" x1="10" y1="30" x2="330" y2="30"/>`;
+  xs.forEach((x,i)=>{s+=`<circle class="dot" cx="${16+x}" cy="30" r="6"/><text x="${16+x}" y="52" text-anchor="middle">${i}s</text>`;});return s+'</svg>';}
+
+const T=(id,q,model,points,extra)=>Object.assign({id,type:'text',q,model,points},extra||{});
+const N=(id,q,ans,units,sf,model,signed)=>({id,type:'num',q,ans,units,sf,model,signed:!!signed});
+const MS='m/s', MS2=['m/s2','m/s/s'];
+
+const SECTIONS=[
+ {id:'concepts',name:'Concepts',intro:'Explain in your own words. Full sentences, physics vocabulary. These match the conceptual multiple-choice questions on the quiz.',
+  items:[
+   {parts:[T('c1','Name the 3 vector quantities and the 3 scalar quantities from this unit. What makes something a vector?','Vectors: displacement, velocity, acceleration. Scalars: distance, speed, time. A vector has both magnitude and direction; a scalar has only magnitude.',['displacement, velocity, acceleration are vectors','distance, speed, time are scalars','vector = magnitude AND direction'])],src:'Motion Practice #4 #1'},
+   {parts:[T('c2','What is the difference between distance and displacement? Give an example where they are different.','Distance is the total length of the path traveled (scalar). Displacement is the straight-line change in position from start to finish, with direction (vector). Running one lap of a 400 m track: distance 400 m, displacement 0.',['distance = total path length, scalar','displacement = change in position from start to end, has direction','a valid example where they differ (e.g. round trip)'])]},
+   {parts:[T('c3','What is the difference between average velocity and instantaneous velocity? How do you get each one from a d-t graph?','Average velocity is total displacement divided by total time; on a d-t graph it is the slope of the straight line between the two endpoints. Instantaneous velocity is the velocity at one exact moment; on a d-t graph it is the slope of the tangent line at that time.',['average = displacement ÷ time over an interval','instantaneous = velocity at one moment','average from slope between two points; instantaneous from slope of the tangent line'])],src:'Unit 2B #1'},
+   {parts:[T('c4','A ball is thrown straight up and caught at the same height. Describe its velocity and its acceleration on the way up, at the very top, and on the way down.','On the way up: velocity is upward and decreasing; acceleration is 9.8 m/s² downward. At the top: velocity is zero for an instant; acceleration is still 9.8 m/s² downward. On the way down: velocity is downward and increasing in size; acceleration is still 9.8 m/s² downward. It returns at the same speed it was thrown.',['velocity up and slowing on the way up','velocity is 0 at the top','acceleration is 9.8 m/s² downward the WHOLE time, including at the top','velocity down and speeding up on the way down'])],src:'Motion Practice #4 #8'},
+   {parts:[T('c5','Can an object have a negative acceleration and be speeding up? Explain with an example.','Yes. An object speeds up when its velocity and acceleration have the same sign. If it moves in the negative direction (negative velocity) and has negative acceleration, it speeds up. Example: with up = +, a dropped rock has negative velocity and a = −9.8 m/s², and it speeds up as it falls.',['yes','speeding up when v and a have the same sign / same direction','valid example such as a falling object with up = +'])]},
+   {parts:[T('c6','Leslie has a constant acceleration of 3.25 m/s². Describe how her velocity changes each second.','Her velocity increases by 3.25 m/s every second. Constant acceleration means the velocity changes by the same amount in each second.',['velocity increases by 3.25 m/s each second','constant acceleration = same change in velocity every second'])],src:'Motion Practice #4 #4c'},
+   {parts:[T('c7','What does it mean for an object to be in free fall? Is Ben\'s rock, dropped on a mysterious planet where g is not 9.8 m/s², in free fall? How do you know?','Free fall means gravity is the only force acting on the object (no air resistance or other forces). Ben\'s rock is in free fall because gravity is the only force acting on it; the value of g is just different on that planet.',['free fall = only force is gravity','yes, Ben\'s rock is in free fall','a different value of g does not change that'])],src:'Motion Practice #4 #6c'},
+   {parts:[T('c8','Describe the velocity and acceleration of Ben\'s rock as it falls.','The velocity is downward and increases in size by the same amount every second (the rock speeds up at a steady rate). The acceleration is constant and points downward, equal to that planet\'s g.',['velocity is downward','velocity increases steadily / by the same amount each second','acceleration is constant and downward'])],src:'Motion Practice #4 #6b'},
+   {parts:[T('c9','Tom throws Rock A straight down off a cliff while Anne throws Rock B straight up at the same speed. Both land at the bottom. Compare their speeds at impact and explain why.','They hit the ground at the same speed. Rock B goes up, slows to a stop, then falls back past the cliff edge at the same speed it was thrown, now moving downward. From that point it is identical to Rock A, so it lands at the same speed; it just takes longer.',['same impact speed','Rock B returns to the launch height at the same speed, moving down','from there the motion matches Rock A (it only takes longer)'])],src:'Motion Practice #4 #9'},
+   {parts:[T('c10','Andy runs downfield at a steady 4.5 m/s for 23 s. What is his acceleration? Explain why.','His acceleration is 0 m/s². He moves at a steady (constant) velocity, so his velocity does not change, and acceleration is the rate of change of velocity.',['acceleration is zero','because velocity is constant / not changing'])],src:'Motion Practice #4 #3a'},
+   {parts:[T('c11','Explain how you decide which kinematic equation to use on a problem.','List the givens (with signs and units) and the unknown. Find the one variable you neither know nor need, then pick the equation that leaves that variable out. Constant-velocity problems use v = Δx/t; the other four need constant acceleration.',['list knowns and the unknown first','pick the equation missing the variable you don\'t know and don\'t need','(bonus) v = Δx/t only for constant velocity'])]},
+   {parts:[T('c12','List the phrases in a problem that tell you a velocity is zero, and say which velocity (v_i or v_f) each one sets.','"From rest", "starts", "dropped", "released", "lets go" → v_i = 0. "Stops", "comes to rest", "brakes to a stop" → v_f = 0. "At the top / maximum height" → v = 0 at the top (v_f if the interval ends there, v_i if it starts there).',['from rest / dropped / released → v_i = 0','stops / comes to rest → v_f = 0','top of the path → v = 0 at the top'])]},
+   {parts:[T('c13','Using one of the kinematic equations, explain why doubling a car\'s speed makes its braking distance four times longer.','From v_f² = v_i² + 2aΔx with v_f = 0, Δx = −v_i²/(2a). Stopping distance depends on the initial speed squared, so doubling v_i multiplies the distance by 2² = 4 (with the same braking acceleration).',['uses v_f² = v_i² + 2aΔx (or equivalent)','distance is proportional to speed squared','2² = 4'])]},
+   {parts:[T('c14','In a cliff problem where a rock is thrown up and lands at the bottom, why does it matter when you "start the clock"? What has to match?','v_i, Δx and t must all describe the same interval. If the clock starts at the throw, v_i is the throw velocity and Δx is from the hand to the ground. If it starts at the top, v_i = 0 and Δx is from the top to the ground. Mixing values from different intervals gives a wrong answer.',['v_i, Δx and t must describe the same interval','example: starting at the throw vs starting at the top changes v_i and Δx'])]}
+  ]},
+ {id:'graphs',name:'Graphs',intro:'Check the axis label first. Describe the motion in words, or calculate with units.',
+  items:[
+   {g:graph({type:'d',series:[{f:t=>6}]}),parts:[T('g1','Describe the motion shown on this graph.','The object is at rest at a position of 6 m. The position does not change, so the slope (velocity) is zero.',['at rest / not moving','because position is constant / slope is zero'])]},
+   {g:graph({type:'v',series:[{f:t=>6}]}),parts:[T('g2','Describe the motion shown on this graph. How is it different from the last one?','The object moves at a constant velocity of 6 m/s with zero acceleration. The last graph was a d-t graph (at rest); this is a v-t graph, so a flat line means constant velocity, not rest.',['constant velocity of 6 m/s','acceleration is zero','different because this is a v-t graph, not a d-t graph'])]},
+   {g:graph({type:'d',ymax:20,ystep:5,series:[{f:t=>0.2*t*t}]}),parts:[T('g3','Describe the motion shown on this graph and explain how you can tell.','The object is speeding up (moving in the + direction). The curve gets steeper over time, so the slope of the d-t graph, which is velocity, increases.',['speeding up','curve gets steeper','slope of d-t = velocity, which increases'])]},
+   {g:graph({type:'d',ymax:20,ystep:5,series:[{f:t=>18-1.5*t}]}),parts:[T('g4','Describe the motion shown on this graph. Is it slowing down?','It moves at a constant velocity of −1.5 m/s, back toward the origin. It is NOT slowing down: the line is straight, so the slope (velocity) is constant. A downward slope means negative velocity.',['constant velocity','negative direction / toward origin','not slowing down: straight line = constant slope'])]},
+   {g:graph({type:'v',ymin:-10,ymax:10,ystep:5,series:[{f:t=>8-1.6*t}]}),parts:[T('g5','This is a v-t graph with up = +. Describe the motion and name a real situation it could show.','It starts moving upward at 8 m/s and slows down steadily, stops for an instant at t = 5 s, then moves downward and speeds up. The acceleration is constant and negative the whole time (straight line). This is a ball thrown straight up that comes back down.',['moving up and slowing at first','momentarily at rest at t = 5 s','then moving down and speeding up','constant negative acceleration / a ball thrown upward'])]},
+   {g:graph({type:'d',ymax:20,ystep:5,series:[{f:t=>2*t,label:'A',ly:14},{f:t=>5+t,label:'B',ly:-8}]}),parts:[T('g6','What happens at t = 5 s, where the lines cross? Which car is faster?','At t = 5 s, A and B are at the same position (10 m), so A passes B. A is faster because its line is steeper (2 m/s vs 1 m/s).',['same position at 5 s','A passes B','A is faster because its slope is steeper'])]},
+   {g:graph({type:'v',ymax:20,ystep:5,series:[{f:t=>2*t,label:'A',ly:14},{f:t=>10,label:'B',ly:-8}]}),parts:[T('g7','This is a v-t graph. What does the crossing at t = 5 s mean? Are A and B at the same position there?','At t = 5 s, A and B have the same velocity (10 m/s). That does not mean they are at the same position. B was faster before 5 s, so B is ahead at that moment.',['same velocity at 5 s','NOT the same position','B is ahead (it was faster earlier)'])]},
+   {g:graph({type:'d',ymax:20,ystep:5,series:[{f:t=>0.2*t*t}],tan:{t:5,f:t=>0.2*t*t}}),parts:[T('g8','What does the slope of a tangent line at t = 5 s on this graph tell you, and how would you calculate it?','It gives the instantaneous velocity at t = 5 s. Draw a straight line that just touches the curve at t = 5 s, pick two far-apart points on that tangent line (not on the curve), and compute Δd ÷ Δt.',['instantaneous velocity at 5 s','pick two points on the tangent line','slope = Δd/Δt'])],src:'Unit 2B #1c'},
+   {g:dots([0,90,160,210,240,250]),parts:[T('g9','Dots are taken once per second. Describe the motion and whether the acceleration is constant.','The object is slowing down: the gaps shrink (90, 70, 50, 30, 10). They shrink by the same amount each second, so the acceleration is constant (and opposite the motion).',['slowing down','gaps get smaller','gaps shrink by the same amount, so constant acceleration'])],src:'Motion Practice #4 #2'},
+   {g:graph({type:'d',ymax:20,ystep:5,series:[{f:t=>4*t,to:5}]}),parts:[N('g10','Calculate the velocity shown on this graph.',4,[MS],1,'Slope = Δd/Δt = 20 m ÷ 5 s = 4 m/s.')]},
+   {g:graph({type:'v',ymax:10,series:[{f:t=>2.5*t,to:4}]}),parts:[N('g11','Calculate the acceleration.',2.5,MS2,2,'Slope of v-t = Δv/Δt = 10 m/s ÷ 4 s = 2.5 m/s².'),N('g12','Calculate the displacement in the first 4 s.',20,['m'],1,'Area under v-t = ½ × 4 s × 10 m/s = 20 m.')]},
+   {parts:[T('g13','Swimmer Chris travels 5 m in each of the first three seconds. Describe in words what his v-t graph looks like and state his acceleration.','His v-t graph is a flat horizontal line at 5 m/s from t = 0 to 3 s. His acceleration is 0 m/s² because his velocity is constant.',['horizontal line','at 5 m/s','acceleration = 0'])],src:'Motion Practice #4 #5'},
+   {parts:[T('g14','Donna\'s Mercedes accelerates uniformly from 0 to 70. mi/hr in 5.0 s. Describe its v-t graph in words (shape, start and end points, what the slope means).','A straight line rising from (0 s, 0 mi/hr) to (5.0 s, 70. mi/hr). It is straight because the acceleration is uniform (constant); the slope is the acceleration, 14 mi/hr per second.',['straight line','from (0, 0) to (5.0 s, 70 mi/hr)','slope = acceleration (constant)'])],src:'Motion Practice #4 #7'}
+  ]},
+ {id:'review',name:'Unit 2B Review',intro:'The problems from the Unit 2B review sheet, typed answers only. #1 needs its graph, so it lives in the Graphs section as a concept.',
+  items:[
+   {src:'Unit 2B #2',title:'Leonard on the ski lift',setup:'Leonard\'s ski lift has stopped. He spits over the edge and it hits the slope 1.8 s later.',parts:[
+     N('r2a','a. How far is he above the ground?',15.876,['m'],2,'v_i = 0, a = −9.8 m/s², t = 1.8 s. Δx = ½at² = ½(−9.8)(1.8)² = −15.9 m → height 16 m.'),
+     N('r2b','b. If he jumped, what would his velocity be just before he hit the ground? (sign or direction)',-17.64,[MS],2,'v_f = v_i + at = 0 + (−9.8)(1.8) = −17.6 m/s → 18 m/s downward.',true)]},
+   {src:'Unit 2B #3',title:'Howard\'s two cars',setup:'Car A travels 200. m in 15 s. Car B travels 500. m in 24 s.',parts:[
+     N('r3a1','a. What is Car A\'s velocity?',13.333,[MS],2,'v = Δx/t = 200. m ÷ 15 s = 13 m/s.'),
+     N('r3a2','What is Car B\'s velocity?',20.833,[MS],2,'v = 500. m ÷ 24 s = 21 m/s. Car B is faster.'),
+     N('r3b','b. What acceleration does the slower car need to match the faster car\'s speed in 5.0 s?',1.5,MS2,2,'a = (20.83 − 13.33) m/s ÷ 5.0 s = 1.5 m/s².')]},
+   {src:'Unit 2B #4',title:'Light to Jupiter',setup:'Light travels at 3.0 × 10⁸ m/s. Jupiter is about 780 million km from the Sun.',parts:[
+     N('r4','How many minutes does sunlight take to reach Jupiter?',43.333,['min'],2,'780 million km = 7.8 × 10¹¹ m. t = d/v = 7.8 × 10¹¹ ÷ 3.0 × 10⁸ = 2600 s ÷ 60 = 43 min.')]},
+   {src:'Unit 2B #5',title:'Raj\'s ramp',setup:'Raj lets go of a ball that rolls down a ramp with a constant acceleration of 5.0 m/s². It reaches the bottom in 3.0 s.',parts:[
+     N('r5','How long is the ramp?',22.5,['m'],2,'v_i = 0. Δx = ½at² = ½(5.0)(3.0)² = 22.5 → 23 m.')]},
+   {src:'Unit 2B #6',title:'Amy the biker',setup:'Amy goes from rest to 24 m/s in 7.0 s, then slams the brakes with an acceleration of −6.1 m/s².',parts:[
+     N('r6a','a. What is her acceleration speeding up?',3.4286,MS2,2,'a = (24 − 0) m/s ÷ 7.0 s = 3.4 m/s².'),
+     N('r6b','b. How long does it take her to stop?',3.934,['s'],2,'v_i = 24 m/s, v_f = 0. t = (0 − 24) ÷ (−6.1) = 3.9 s.'),
+     N('r6c','c. How long are her skid marks?',47.21,['m'],2,'Δx = (v_f² − v_i²)/(2a) = (0 − 576) ÷ (−12.2) = 47 m.')]},
+   {src:'Unit 2B #7',title:'Bernadette\'s 747',setup:'A loaded 747 needs 84 m/s to take off and accelerates at 2.36 m/s². Runways are built twice the minimum take-off distance.',parts:[
+     N('r7a','a. How much time does take-off require?',35.593,['s'],2,'t = (84 − 0) ÷ 2.36 = 36 s.'),
+     N('r7b','b. How long should the runway be?',2989.8,['m'],2,'Δx = v_f²/(2a) = 84² ÷ (2 × 2.36) = 1495 m. Runway = 2 × 1495 = 3.0 × 10³ m.')]},
+   {src:'Unit 2B #8',title:'Stuart\'s rooftop',setup:'Stuart drops a ball off a rooftop 40. m high.',parts:[
+     N('r8a','a. How long until it hits the ground?',2.857,['s'],2,'Δx = −40. m, v_i = 0. t = √(2Δx/a) = √(2 × −40 ÷ −9.8) = 2.9 s.'),
+     N('r8b','b. How fast is it going just before it hits?',28,[MS],2,'v_f² = 0 + 2(−9.8)(−40.) = 784 → v_f = −28 m/s → 28 m/s.')]},
+   {src:'Unit 2B #9',title:'Barry\'s paintball',setup:'Barry fires a paintball straight up at 250 m/s.',parts:[
+     N('r9a','a. How long does it stay in the air?',51.02,['s'],2,'Time to top = 250 ÷ 9.8 = 25.5 s. Total = 2 × 25.5 = 51 s.'),
+     N('r9b','b. How high does it go?',3188.8,['m'],2,'Δx = (0 − 250²) ÷ (2 × −9.8) = 3189 m → 3.2 × 10³ m.')]},
+   {src:'Unit 2B #10',title:'Penny on the cliff',setup:'Penny stands on top of a 100. m cliff and throws a rock straight up at 40. m/s. It misses the cliff on the way down.',parts:[
+     N('r10a','a. How high above the ground does it get?',181.63,['m'],2,'Rise above hand = 40² ÷ 19.6 = 81.6 m. Above ground = 81.6 + 100. = 1.8 × 10² m.'),
+     N('r10b','b. How long until it returns to her level?',8.163,['s'],2,'Time to top = 40 ÷ 9.8 = 4.08 s; back to her level = 2 × 4.08 = 8.2 s.'),
+     N('r10c','c. How long from the throw until it reaches the ground?',10.17,['s'],2,'v_f² = 40² + 2(−9.8)(−100.) = 3560 → v_f = −59.7 m/s. t = (−59.7 − 40.) ÷ (−9.8) = 10. s.'),
+     N('r10d','d. How fast is it going just before it hits?',59.67,[MS],2,'From part c: |v_f| = 60. m/s.')]}
+  ]},
+ {id:'practice',name:'Motion Practice #4',intro:'The calculation parts of Motion Practice #4. Conceptual parts (#1, #4c, #5, #6b, #6c, #7, #9) are in Concepts and Graphs.',
+  items:[
+   {src:'Practice #4 #3',title:'Andy\'s soccer run',setup:'Andy runs downfield at a steady 4.5 m/s.',parts:[
+     N('p3a','a. What is his acceleration if he runs for 23 s?',0,MS2,null,'Steady speed → no change in velocity → a = 0 m/s².'),
+     N('p3b','b. How long does it take him to travel 60. m?',13.333,['s'],2,'t = Δx/v = 60. ÷ 4.5 = 13 s.')]},
+   {src:'Practice #4 #4',title:'Leslie\'s shopping cart',setup:'Leslie coasts down a hill; her speed goes from 2.0 m/s to 15 m/s in 4.0 s.',parts:[
+     N('p4a','a. What is her acceleration?',3.25,MS2,2,'a = (15 − 2.0) ÷ 4.0 = 3.25 → 3.3 m/s².'),
+     N('p4b','b. How far did she travel?',34,['m'],2,'Δx = ½(v_i + v_f)t = ½(2.0 + 15)(4.0) = 34 m.')]},
+   {src:'Practice #4 #6',title:'Ben\'s mystery planet',setup:'Ben drops a rock from an 8.0 m cliff on a mysterious planet. It lands 0.50 s later.',parts:[
+     N('p6a','a. What is the acceleration due to gravity there? (magnitude)',64,MS2,2,'Δx = ½at² → a = 2Δx/t² = 2(8.0) ÷ (0.50)² = 64 m/s².')]},
+   {src:'Practice #4 #7',title:'Donna\'s Mercedes',setup:'Donna\'s Mercedes accelerates uniformly from 0 to 70. mi/hr in 5.0 s.',parts:[
+     N('p7c','c. What is the car\'s acceleration?',14,['mi/hr/s','mph/s','mi/h/s'],2,'a = 70. mi/hr ÷ 5.0 s = 14 mi/hr per second.'),
+     N('p7a','a. What is its speed at 3.0 s?',42,['mi/hr','mph','mi/h'],2,'v = at = (14 mi/hr/s)(3.0 s) = 42 mi/hr.')]},
+   {src:'Practice #4 #8',title:'April\'s throw',setup:'April throws a ball straight up at 30. m/s. Neglect air drag.',parts:[
+     N('p8a','a. What is the acceleration 1.00 s after the throw? (sign or direction)',-9.8,MS2,2,'Free fall: a = −9.8 m/s² (9.8 m/s² downward) the whole time.',true),
+     N('p8b','b. How long to reach the top?',3.061,['s'],2,'t = (0 − 30.) ÷ (−9.8) = 3.1 s.'),
+     N('p8c','c. How fast is it going at the top?',0,[MS],null,'At the top v = 0 m/s.'),
+     N('p8d','d. What is its acceleration at the top? (sign or direction)',-9.8,MS2,2,'Still −9.8 m/s². Gravity never turns off.',true),
+     N('p8e','e. What is its maximum height?',45.92,['m'],2,'Δx = (0 − 30.²) ÷ (2 × −9.8) = 46 m.'),
+     N('p8f','f. How fast is it going when April catches it?',30,[MS],2,'Symmetry: it returns at the speed it was thrown, 30. m/s (moving down).')]}
+  ]},
+ {id:'new',name:'New problems',intro:'Fresh problems in the style of the written-response section. Use the scratch box to write out your givens, unknown, equation and substitution, then compare with the worked solution.',
+  items:[
+   {src:'Like #2',title:'Stalled Ferris wheel',setup:'Maya is stuck at the top of a stalled Ferris wheel. She drops her phone and it hits the ground 1.5 s later.',parts:[
+     N('n1a','a. How high above the ground is she?',11.025,['m'],2,'Δx = ½(−9.8)(1.5)² = −11 m → 11 m.'),
+     N('n1b','b. If she jumped, what would her velocity be just before landing? (sign or direction)',-14.7,[MS],2,'v_f = 0 + (−9.8)(1.5) = −15 m/s → 15 m/s downward.',true)]},
+   {src:'Like #6',title:'Priya\'s scooter',setup:'Priya goes from rest to 12 m/s in 4.0 s, then brakes at −4.0 m/s² to a stop.',parts:[
+     N('n2a','a. What is her acceleration speeding up?',3.0,MS2,2,'a = 12 ÷ 4.0 = 3.0 m/s².'),
+     N('n2b','b. How long does it take her to stop?',3.0,['s'],2,'t = (0 − 12) ÷ (−4.0) = 3.0 s.'),
+     N('n2c','c. How long are her skid marks?',18,['m'],2,'Δx = (0 − 144) ÷ (−8.0) = 18 m.')]},
+   {src:'Like #6',title:'Diego and the deer',setup:'Diego is driving at 20. m/s when a deer steps out. He brakes and stops in 4.0 s.',parts:[
+     N('n3a','a. What is his acceleration? (include the sign)',-5.0,MS2,2,'a = (0 − 20.) ÷ 4.0 = −5.0 m/s².',true),
+     N('n3b','b. How far does he travel while stopping?',40,['m'],2,'Δx = ½(20. + 0)(4.0) = 40. m.'),
+     N('n3c','c. With the same braking, how far would he need from 40. m/s?',160,['m'],2,'Δx = (0 − 40.²) ÷ (2 × −5.0) = 160 m. Twice the speed, 4× the distance.'),
+     T('n3d','d. Explain why part (c) is not just double part (b).','Stopping distance depends on speed squared (Δx = −v_i²/2a). Doubling the speed multiplies the distance by 4, not 2. Equivalently, it takes twice as long to stop and its average speed is twice as big, so 2 × 2 = 4.',['distance depends on v² (or: twice the time × twice the average speed)','2² = 4 times as far'])]},
+   {src:'Like #10',title:'The 60 m cliff',setup:'Standing on a 60.0 m cliff, you throw a ball straight up at 20.0 m/s. It misses the cliff on the way down.',parts:[
+     N('n4a','a. How high above the ground does it get?',80.41,['m'],3,'Rise = 20.0² ÷ 19.6 = 20.4 m; 20.4 + 60.0 = 80.4 m.'),
+     N('n4b','b. How long until it\'s back at your hand level?',4.082,['s'],3,'2 × (20.0 ÷ 9.8) = 4.08 s.'),
+     N('n4c','c. How fast is it moving just before it hits the ground?',39.70,[MS],3,'v_f² = 20.0² + 2(−9.8)(−60.0) = 1576 → 39.7 m/s.'),
+     N('n4d','d. How long after the throw does it hit the ground?',6.092,['s'],3,'t = (−39.7 − 20.0) ÷ (−9.8) = 6.09 s.')]},
+   {src:'Like #9',title:'Arrow straight up',setup:'An arrow is shot straight up at 49 m/s.',parts:[
+     N('n5a','a. How long to reach the top?',5.0,['s'],2,'t = 49 ÷ 9.8 = 5.0 s.'),
+     N('n5b','b. How high does it go?',122.5,['m'],2,'Δx = 49² ÷ 19.6 = 122.5 → 1.2 × 10² m.'),
+     T('n5c','c. Describe its velocity and acceleration at the top of its flight.','Velocity is 0 m/s for an instant; acceleration is still 9.8 m/s² downward.',['v = 0 at the top','a = 9.8 m/s² downward, not zero'])]}
+  ]}
+];
+SECTIONS.forEach(s=>s.items.forEach(it=>{it.parts.forEach(p=>{p.item=it;p.sec=s;});}));
+const ALL=SECTIONS.flatMap(s=>s.items.flatMap(it=>it.parts));
+const BYID=Object.fromEntries(ALL.map(p=>[p.id,p]));
+
+let ST={};
+try{ST=JSON.parse(localStorage.getItem('kw-state')||'{}')||{};}catch(e){ST={};}
+function saveLocal(){try{localStorage.setItem('kw-state',JSON.stringify(ST));}catch(e){}}
+function counts(){const c={correct:0,partial:0,incorrect:0,total:ALL.length};for(const p of ALL){const s=ST[p.id]?.status;if(s)c[s]++;}return c;}
+
+function parseAns(raw){
+  let s=raw.trim().replace(/[−–—]/g,'-').replace(/,/g,'');
+  const m=s.match(/^([-+]?)(\d*\.?\d*)\s*(?:(?:x|×|\*)\s*10\s*\^?\s*([-+]?\d+)|e([-+]?\d+))?/i);
+  if(!m||!m[2]||!/\d/.test(m[2])) return null;
+  const mant=m[2], exp=+(m[3]??m[4]??0), sign=m[1]==='-'?-1:1;
+  let v=sign*parseFloat(mant)*Math.pow(10,exp);
+  let rest=s.slice(m[0].length).trim().toLowerCase();
+  let dir=0; if(/\b(down|downward|downwards)\b/.test(rest)) dir=-1; else if(/\b(up|upward|upwards)\b/.test(rest)) dir=1;
+  rest=rest.replace(/\b(down|downward|downwards|up|upward|upwards|direction|minutes?|mins?)\b/g,(w)=>/^min/.test(w)?'min':'').trim();
+  return {v,dir,sf:sigfigs(mant),unit:normUnit(rest)};
+}
+function sigfigs(mant){ if(mant.includes('.')){const d=mant.replace('.','').replace(/^0+/,'');return d.length||1;} const d=mant.replace(/^0+/,'').replace(/0+$/,''); return d.length||1; }
+function normUnit(u){ return u.replace(/\s+/g,'').replace(/\^/g,'').replace(/²/g,'2').replace(/seconds?|secs?/g,'s').replace(/meters?|metres?/g,'m').replace(/hours?|hrs?/g,'hr').replace(/miles?/g,'mi').replace(/\/s\/s$/,'/s2').replace(/\bmin\b/,'min').replace(/[()]/g,''); }
+function checkNum(p,raw){
+  const r=parseAns(raw); if(!r) return {status:'incorrect',msg:'Start with a number, then the units, like "16 m" or "−9.8 m/s^2".'};
+  let val=r.v; if(p.signed&&r.dir===-1&&val>0) val=-val;
+  const tol=Math.max(Math.abs(p.ans)*0.035,0.06);
+  const unitsOK=p.units.map(normUnit).includes(r.unit);
+  const exact=Math.abs(val-p.ans)<=tol, mag=Math.abs(Math.abs(val)-Math.abs(p.ans))<=tol;
+  if(p.signed&&mag&&r.v>0&&r.dir===0&&p.ans<0) return {status:'partial',msg:'Right size, but velocity and acceleration need a direction. Put a minus sign or write "down".'};
+  const valueOK=p.signed?exact:mag;
+  if(!valueOK){ if(p.signed&&mag) return {status:'incorrect',msg:'Right size, wrong sign or direction. Check your sign convention: up is +, and which way is it moving or accelerating?'};
+    return {status:'incorrect',msg:'The value is off. Check your givens (with signs), your equation choice, and your substitution.'}; }
+  if(!r.unit) return {status:'partial',msg:`Right value, but no units. That costs points on a test: it should be in ${p.units[0].replace('2','²')}.`};
+  if(!unitsOK) return {status:'partial',msg:`Right value, wrong units. It should be ${p.units[0].replace('2','²')}.`};
+  if(p.signed&&r.v>0&&r.dir===0&&p.ans<0) return {status:'partial',msg:'Right size, but no direction. Put a minus sign or say "down".'};
+  if(p.sf&&(r.sf<p.sf||r.sf>p.sf+1)) return {status:'partial',msg:`Right value and units. Report it with ${p.sf} sig figs, based on the givens.`};
+  return {status:'correct',msg:'Correct value, units and sig figs.'};
+}
+
+function strip(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent;}
+const LBL={correct:'Correct.',partial:'Almost.',incorrect:'Not yet.'};
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function current(){const h=location.hash.slice(1);return SECTIONS.find(s=>s.id===h)?h:'concepts';}
+function secCount(s){const ps=s.items.flatMap(i=>i.parts);return {done:ps.filter(p=>ST[p.id]?.status==='correct').length,total:ps.length};}
+function renderNav(){const cur=current();
+  document.getElementById('nav').innerHTML=SECTIONS.map(s=>{const c=secCount(s);return `<a href="#${s.id}" aria-current="${s.id===cur&&location.hash!=='#summary'}">${s.name}<small>${c.done}/${c.total}</small></a>`;}).join('')+`<a href="#summary" aria-current="${location.hash==='#summary'}">Results</a>`;}
+function updateStatus(){const c=counts();
+  document.getElementById('status').innerHTML=`<b>${c.correct}</b> correct · <b>${c.partial}</b> almost · <b>${c.incorrect}</b> not yet · ${c.total-c.correct-c.partial-c.incorrect} untouched · saved in this browser`;}
+function modelHTML(p){
+  if(p.type==='num') return `<div class="model"><b>Worked solution</b>${p.model}</div>`;
+  return `<div class="model"><b>Model answer</b>${p.model}<ul>${p.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+}
+function partHTML(p){
+  const s=ST[p.id]||{}, st=s.status;
+  let h=`<div class="part ${st?'st-'+st:''}" data-id="${p.id}"><p class="q">${p.q}</p>`;
+  if(p.type==='text'){
+    h+=`<textarea id="a-${p.id}" placeholder="Write your explanation…">${esc(s.answer)}</textarea>
+      <div class="row"><button class="btn" data-act="grade">Show model answer</button>${st?'<button class="btn quiet" data-act="reset">Clear</button>':''}</div>`;
+  } else {
+    h+=`<input class="ans" type="text" id="a-${p.id}" placeholder="number + units" autocomplete="off" value="${esc(s.answer)}">
+      <textarea class="work" id="w-${p.id}" placeholder="Scratch work: givens, unknown, equation, substitution">${esc(s.work)}</textarea>
+      <div class="row"><button class="btn" data-act="check">Check answer</button><button class="btn ghost" data-act="show">Show worked solution</button>${st?'<button class="btn quiet" data-act="reset">Clear</button>':''}</div>`;
+  }
+  if(s.fb) h+=s.fb;
+  if(s.showModel) h+=modelHTML(p);
+  if(p.type==='text'&&s.showModel) h+=`<div class="row"><button class="btn quiet" data-act="self" data-v="correct">I had every point</button><button class="btn quiet" data-act="self" data-v="partial">Some points</button><button class="btn quiet" data-act="self" data-v="incorrect">Missed it</button></div>`;
+  return h+'</div>';
+}
+function itemHTML(it){
+  const sts=it.parts.map(p=>ST[p.id]?.status);
+  const agg=sts.every(x=>x==='correct')?'correct':sts.some(x=>x==='incorrect')?'incorrect':sts.some(x=>x)?'partial':'';
+  let h=`<section class="card ${agg?'st-'+agg:''}">`;
+  if(it.src) h+=`<span class="src">${it.src}</span>`;
+  if(it.title) h+=`<h3 class="ptitle">${it.title}</h3>`;
+  if(it.setup) h+=`<p class="setup">${it.setup}</p>`;
+  if(it.g) h+=`<div class="fig">${it.g}</div>`;
+  return h+it.parts.map(partHTML).join('')+'</section>';
+}
+function renderSummary(){
+  const c=counts(); const weak=ALL.filter(p=>ST[p.id]?.status&&ST[p.id].status!=='correct');
+  let h=`<div class="secintro"><h2>Results</h2><p>Everything you've answered so far. Anything not marked correct is listed below. Go back and redo it.</p></div>
+   <div class="summary"><div><b>${c.correct}</b><span>correct</span></div><div><b>${c.partial}</b><span>almost (units, sig figs, missing point)</span></div><div><b>${c.incorrect}</b><span>not yet</span></div><div><b>${c.total-c.correct-c.partial-c.incorrect}</b><span>untouched</span></div></div>`;
+  h+=SECTIONS.map(s=>{const c2=secCount(s);return `<div class="card"><div class="row" style="justify-content:space-between"><b>${s.name}</b><span class="mono">${c2.done}/${c2.total}</span></div>${
+    weak.filter(p=>p.sec===s).map(p=>`<p class="hint">${ST[p.id].status==='partial'?'◐':'✗'} <a href="#${s.id}" data-jump="${p.id}">${strip(p.q).slice(0,110)}</a></p>`).join('')||'<p class="hint">Nothing to redo here.</p>'}</div>`;}).join('');
+  h+=`<div class="row"><button class="btn quiet" id="resetall">Clear all answers</button></div>`;
+  return h;
+}
+let armedReset=false;
+function render(){
+  renderNav(); updateStatus();
+  const main=document.getElementById('main');
+  if(location.hash==='#summary'){ main.innerHTML=renderSummary();
+    main.querySelectorAll('[data-jump]').forEach(a=>a.onclick=()=>{setTimeout(()=>document.querySelector(`[data-id="${a.dataset.jump}"]`)?.scrollIntoView({block:'center'}),60);});
+    const ra=document.getElementById('resetall'); ra.onclick=()=>{ if(!armedReset){armedReset=true;ra.textContent='Click again to clear everything';return;} ST={};saveLocal();armedReset=false;render(); };
+    return; }
+  const s=SECTIONS.find(x=>x.id===current());
+  main.innerHTML=`<div class="secintro"><h2>${s.name}</h2><p>${s.intro}</p></div>`+s.items.map(itemHTML).join('');
+}
+function rerenderPart(id){const el=document.querySelector(`.part[data-id="${id}"]`);if(!el)return render();
+  const card=el.closest('.card'); const it=BYID[id].item; const tmp=document.createElement('div'); tmp.innerHTML=itemHTML(it); card.replaceWith(tmp.firstElementChild); renderNav(); updateStatus();}
+function fbHTML(status,title,msg){return `<div class="fb ${status}"><strong>${title}</strong><span>${esc(msg)}</span></div>`;}
+
+document.getElementById('main').addEventListener('input',e=>{
+  const id=(e.target.id||'').replace(/^[aw]-/,''); if(!BYID[id])return;
+  ST[id]=ST[id]||{}; if(e.target.id.startsWith('a-')) ST[id].answer=e.target.value; else ST[id].work=e.target.value; saveLocal();
+});
+document.getElementById('main').addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.classList.contains('ans')){ e.preventDefault(); e.target.closest('.part').querySelector('[data-act="check"]').click(); } });
+document.getElementById('main').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]'); if(!b) return;
+  const part=b.closest('.part'), id=part.dataset.id, p=BYID[id]; ST[id]=ST[id]||{}; const s=ST[id];
+  const act=b.dataset.act;
+  if(act==='reset'){ ST[id]={}; saveLocal(); rerenderPart(id); return; }
+  if(act==='check'){
+    const raw=(document.getElementById('a-'+id).value||'').trim(); s.answer=raw;
+    if(!raw){ s.fb=fbHTML('info','Type an answer first.','A number and its units, like "23 m".'); rerenderPart(id); return; }
+    const r=checkNum(p,raw); s.status=r.status; s.fb=fbHTML(r.status,LBL[r.status],r.msg); s.showModel=r.status!=='correct';
+    saveLocal(); rerenderPart(id); return; }
+  if(act==='show'){ s.showModel=true; saveLocal(); rerenderPart(id); return; }
+  if(act==='grade'){
+    const raw=(document.getElementById('a-'+id).value||'').trim(); s.answer=raw;
+    if(raw.length<8){ s.fb=fbHTML('info','Write a full answer first.','A sentence or two, using physics vocabulary.'); rerenderPart(id); return; }
+    s.showModel=true; s.fb=fbHTML('info','Compare with the model answer.','Mark yourself honestly: does yours hit every key point?');
+    saveLocal(); rerenderPart(id); return; }
+  if(act==='self'){ s.status=b.dataset.v; s.fb=fbHTML(s.status,'Self-graded: '+LBL[s.status],'Saved.'); saveLocal(); rerenderPart(id); }
+});
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atoms &amp; Graphs Mixer</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<style>
+:root{
+  --bg:var(--paper); --surface:var(--card);
+  --chem:var(--blue); --chem-soft:var(--blue-soft); --math:var(--green); --math-soft:var(--green-soft);
+  --good:var(--green); --bad:var(--red); --bad-soft:var(--red-soft);
+  --f-display:var(--f-head);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)}
+.page{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+h1{font:600 clamp(28px,6vw,40px)/1.05 var(--f-display);margin:0;text-wrap:balance}
+h1 .c{color:var(--chem)} h1 .m{color:var(--math)}
+.sub{color:var(--muted);margin:4px 0 0;font-size:15px}
+.score{font:500 15px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.score b{color:var(--ink)}
+.track{display:flex;gap:6px;flex-wrap:wrap;min-height:18px;align-items:center}
+.track .lbl{font:500 11px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.dot{width:16px;height:16px;border-radius:2px;border:2px solid}
+.dot.chem{border-color:var(--chem)} .dot.math{border-color:var(--math);border-radius:50%}
+.dot.chem.ok{background:var(--chem)} .dot.math.ok{background:var(--math)}
+.dot.no{background:var(--bad-soft);border-color:var(--bad)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:22px;display:flex;flex-direction:column;gap:16px;border-top:3px solid var(--topic)}
+.card.chem{--topic:var(--chem);--topic-soft:var(--chem-soft)}
+.card.math{--topic:var(--math);--topic-soft:var(--math-soft)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{font:500 12px var(--f-mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:3px;background:var(--topic-soft);color:var(--topic)}
+.pill.retry{background:var(--bad-soft);color:var(--bad)}
+.q{font:600 clamp(18px,3.6vw,21px)/1.4 var(--f-display);margin:0;text-wrap:pretty}
+.q .eq, .opt .eq{font-family:var(--f-mono);font-weight:400;font-size:.9em;white-space:nowrap}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;padding:12px 14px;border-radius:3px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--topic)}
+.opt:focus-visible{outline:2px solid var(--topic);outline-offset:2px}
+.opt .k{font:500 13px var(--f-mono);color:var(--muted);min-width:18px;padding-top:2px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--math-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:3px;padding:14px 16px;background:var(--paper-2);display:flex;flex-direction:column;gap:6px}
+.fb strong{font-family:var(--f-display);font-size:17px}
+.fb.ok strong{color:var(--good)} .fb.no strong{color:var(--bad)}
+.fb p{margin:0}
+.fb .nexthint{font-size:14px;color:var(--muted)}
+.actions{display:flex;justify-content:flex-end}
+.btn{font:700 15px var(--f-body);padding:11px 22px;border-radius:3px;border:none;background:var(--topic);color:var(--card);cursor:pointer}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400;padding:8px 14px;font-size:14px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.skillcol h2{font:500 13px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+.skillcol.chem h2{color:var(--chem)} .skillcol.math h2{color:var(--math)}
+.row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-bottom:10px;font-size:14px}
+.row .n{font:400 13px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.bar{grid-column:1/-1;height:6px;border-radius:1px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%}
+.skillcol.chem .bar i{background:var(--chem)} .skillcol.math .bar i{background:var(--math)}
+.row.weak .t{color:var(--bad);font-weight:700}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:13px}
+kbd{font:400 12px var(--f-mono);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+</style></head><body>
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Chemistry</a></nav>
+
+<div class="page"><div class="wrap">
+  <header>
+    <div>
+      <h1><span class="c">Atoms</span> &amp; <span class="m">Graphs</span> Mixer</h1>
+      <p class="sub">Questions alternate between atomic structure (chemistry) and graph transformations (math). Miss one and the next question drills the same skill.</p>
+    </div>
+    <div class="score" id="score"></div>
+  </header>
+
+  <div class="track" id="track" aria-label="Recent answers"></div>
+
+  <section class="card" id="card" aria-live="polite"></section>
+
+  <section class="skills" id="skills"></section>
+
+  <footer>
+    <span>Keys: <kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>Enter</kbd> next</span>
+    <button class="btn ghost" id="reset" type="button">Reset stats</button>
+  </footer>
+</div></div>
+
+<script>
+// Each question: correct answer is always o[0]; options are shuffled for display.
+const SKILLS = {
+  chem: {models:"Atomic models", exp:"Key experiments", iso:"Particles & isotopes", avg:"Average atomic mass"},
+  math: {order:"Order of transformations", point:"Mapping points", read:"Reading equations", dil:"Dilations & reflections", recip:"Reciprocal 1/f(x)"}
+};
+const Q = [
+ {t:"chem",s:"models",q:"Which model pictured the atom as a positive sphere with electrons stuck in it, like plum pudding?",o:["Thomson","Dalton","Rutherford","Bohr"],e:"Thomson found electrons, so he put them inside a spread-out positive ball."},
+ {t:"chem",s:"models",q:"Which order shows how the atomic model developed?",o:["Dalton → Thomson → Rutherford → Bohr → Quantum","Thomson → Dalton → Bohr → Rutherford → Quantum","Dalton → Rutherford → Thomson → Bohr → Quantum","Bohr → Dalton → Thomson → Rutherford → Quantum"],e:"Solid sphere → plum pudding → nuclear → fixed orbits → electron cloud."},
+ {t:"chem",s:"models",q:"What did the Bohr model add to Rutherford's nuclear model?",o:["Electrons travel in fixed energy levels around the nucleus","A dense positive nucleus","Neutrons inside the nucleus","Electrons spread evenly through positive charge"],e:"Rutherford had the nucleus; Bohr placed electrons in specific energy levels, which explained line spectra."},
+ {t:"chem",s:"models",q:"How does the quantum mechanical model describe where electrons are?",o:["As regions of probability (an electron cloud)","On exact circular orbits","Embedded in a positive sphere","Inside the nucleus with protons"],e:"You can't know an electron's exact path, only where it is likely to be."},
+ {t:"chem",s:"models",q:"Which of Dalton's ideas did isotopes disprove?",o:["All atoms of an element are identical","Atoms combine in whole-number ratios","Matter is made of atoms","Atoms are rearranged in reactions"],e:"Isotopes of one element have different masses, so its atoms are not all identical."},
+ {t:"chem",s:"exp",q:"In the cathode ray tube, the beam bent toward the positive plate. What did that show?",o:["The beam is made of negatively charged particles","The beam is made of positive particles","The beam has no charge","Atoms are mostly empty space"],e:"Opposite charges attract, so the particles are negative: electrons."},
+ {t:"chem",s:"exp",q:"In the gold foil experiment, most alpha particles went straight through. What did that show?",o:["Atoms are mostly empty space","Atoms are solid spheres","Electrons are negative","Gold has no electrons"],e:"Nothing was in the way for almost all particles, so most of the atom is empty."},
+ {t:"chem",s:"exp",q:"A few alpha particles bounced almost straight back off the gold foil. What did Rutherford conclude?",o:["There is a tiny, dense, positive nucleus","Electrons are spread through the atom","The foil was too thick","Alpha particles are negative"],e:"Only something small, dense and positive could push a fast positive particle straight back."},
+ {t:"chem",s:"exp",q:"What did Millikan's oil drop experiment measure?",o:["The charge of an electron","The mass of a proton","The size of the nucleus","The number of neutrons"],e:"He balanced charged oil drops in an electric field and found charge comes in multiples of one electron's charge."},
+ {t:"chem",s:"exp",q:"Why was the neutron discovered last (Chadwick, 1932)?",o:["It has no charge, so fields don't deflect it","It is much lighter than an electron","It is outside the nucleus","It only exists in radioactive atoms"],e:"Neutral particles aren't bent by electric or magnetic fields, so they were hard to detect."},
+ {t:"chem",s:"iso",q:"An atom has 20 protons and 20 neutrons. What is it?",o:["Calcium-40","Calcium-20","Zirconium-40","Argon-40"],e:"20 protons = calcium. Mass number = 20 + 20 = 40."},
+ {t:"chem",s:"iso",q:"Uranium-235 and uranium-238 are isotopes. Which statement is correct?",o:["Both have 92 protons; U-235 has 143 neutrons, U-238 has 146","Both have 146 neutrons; they differ in protons","U-235 has 92 protons and U-238 has 95","Both have 143 neutrons and 92 protons"],e:"Isotopes share protons (92). Neutrons: 235 − 92 = 143, 238 − 92 = 146."},
+ {t:"chem",s:"iso",q:"What makes two atoms isotopes of each other?",o:["Same protons, different neutrons","Same neutrons, different protons","Same mass number, different atomic number","Same electrons, different charge"],e:"Same element (protons), different neutrons, so different mass numbers."},
+ {t:"chem",s:"iso",q:"How many neutrons are in chlorine-37? (Cl has atomic number 17)",o:["20","17","37","54"],e:"Neutrons = mass number − atomic number = 37 − 17 = 20."},
+ {t:"chem",s:"iso",q:"How many electrons does a Na⁺ ion have? (Na has atomic number 11)",o:["10","11","12","23"],e:"The + charge means it lost one electron: 11 − 1 = 10."},
+ {t:"chem",s:"avg",q:"Cu-63 is 62.930 amu (69.15%) and Cu-65 is 64.928 amu (30.85%). What is copper's average atomic mass?",o:["63.55 amu","63.93 amu","64.00 amu","127.86 amu"],e:"(62.930 × 0.6915) + (64.928 × 0.3085) = 43.516 + 20.030 = 63.55 amu."},
+ {t:"chem",s:"avg",q:"Cl-35 is 34.969 amu (75.78%) and Cl-37 is 36.966 amu (24.22%). What is chlorine's average atomic mass?",o:["35.45 amu","35.97 amu","36.00 amu","71.94 amu"],e:"26.500 + 8.953 = 35.45 amu. It sits closer to 35 because Cl-35 is more common."},
+ {t:"chem",s:"avg",q:"Element X: X-50 (25%) and X-52 (75%). Using mass numbers, what is the average atomic mass?",o:["51.5 amu","51.0 amu","50.5 amu","102 amu"],e:"50(0.25) + 52(0.75) = 12.5 + 39 = 51.5 amu."},
+ {t:"chem",s:"avg",q:"Isotopes of mass 10 and 11 give an average of 10.8. Which is more common?",o:["Mass 11, since 10.8 is closer to 11","Mass 10, since it is lighter","They are equally common","You can't tell without percentages"],e:"The average leans toward the more common isotope."},
+ {t:"chem",s:"avg",q:"Before multiplying, what do you do with an abundance of 75.78%?",o:["Change it to 0.7578","Change it to 7578","Leave it as 75.78","Change it to 7.578"],e:"Divide by 100. The decimals for all isotopes should add to 1."},
+ {t:"chem",s:"avg",q:"Isotopes 19.992 amu (90.48%), 20.994 amu (0.27%), 21.991 amu (9.25%). Average mass and element?",o:["20.18 amu, neon","20.99 amu, neon","20.18 amu, calcium","21.00 amu, sodium"],e:"18.089 + 0.057 + 2.034 = 20.18 amu, which matches neon."},
+ {t:"chem",s:"avg",q:"Li-6 is 6.015 amu, Li-7 is 7.016 amu, average 6.94 amu. What is the abundance of Li-6?",o:["About 7.6%","About 92.4%","About 50%","About 24%"],e:"6.015x + 7.016(1 − x) = 6.94 → x = 0.076, so Li-6 ≈ 7.6%."},
+ {t:"chem",s:"avg",q:"B-10 is 10.013 amu, B-11 is 11.009 amu, average 10.81 amu. About what percent is B-10?",o:["20%","80%","50%","10%"],e:"x = (11.009 − 10.81) / (11.009 − 10.013) = 0.199 / 0.996 ≈ 0.20."},
+ {t:"math",s:"order",q:"Translate 4 right and 2 down, then reflect in the x-axis. What is the new equation?",o:["<span class=eq>y = −f(x − 4) + 2</span>","<span class=eq>y = −f(x − 4) − 2</span>","<span class=eq>y = −f(x + 4) + 2</span>","<span class=eq>y = f(−x − 4) − 2</span>"],e:"After step 1: f(x − 4) − 2. Reflecting multiplies the whole thing by −1, so the −2 becomes +2."},
+ {t:"math",s:"order",q:"Translate 3 up, then stretch vertically by factor 2. What is the new equation?",o:["<span class=eq>y = 2f(x) + 6</span>","<span class=eq>y = 2f(x) + 3</span>","<span class=eq>y = 2f(x + 3)</span>","<span class=eq>y = f(2x) + 3</span>"],e:"2(f(x) + 3) = 2f(x) + 6. The stretch comes after the translation, so it stretches the 3 too."},
+ {t:"math",s:"order",q:"Stretch vertically by factor 2, then translate 3 up. What is the new equation?",o:["<span class=eq>y = 2f(x) + 3</span>","<span class=eq>y = 2f(x) + 6</span>","<span class=eq>y = 2(f(x) + 3)</span>","<span class=eq>y = f(2x) + 3</span>"],e:"The translation is last, so nothing changes it: 2f(x) + 3."},
+ {t:"math",s:"order",q:"Translate 3 right, then stretch vertically by factor 2. What is the new equation?",o:["<span class=eq>y = 2f(x − 3)</span>","<span class=eq>y = 2f(x − 6)</span>","<span class=eq>y = f(2(x − 3))</span>","<span class=eq>y = 2f(x + 3)</span>"],e:"Different directions (horizontal move, vertical stretch), so order doesn't matter."},
+ {t:"math",s:"order",q:"Translate 4 right, then reflect in the y-axis. What is the new equation?",o:["<span class=eq>y = f(−x − 4)</span>","<span class=eq>y = f(−x + 4)</span>","<span class=eq>y = −f(x − 4)</span>","<span class=eq>y = f(x + 4)</span>"],e:"Start with f(x − 4), then replace every x with −x: f(−x − 4)."},
+ {t:"math",s:"order",q:"Translate 2 right, then stretch horizontally by factor 3. What is the new equation?",o:["<span class=eq>y = f(⅓(x − 6))</span>","<span class=eq>y = f(⅓(x − 2))</span>","<span class=eq>y = f(3(x − 2))</span>","<span class=eq>y = f(3x − 2)</span>"],e:"Replace x with x/3 in f(x − 2): f(x/3 − 2) = f(⅓(x − 6)). The stretch also stretches the h."},
+ {t:"math",s:"point",q:"Under <span class=eq>y = 3f(2x − 6) + 1</span>, where does the point (4, 5) go?",o:["(5, 16)","(8, 16)","(11, 16)","(5, 15)"],e:"Factor: 3f(2(x − 3)) + 1. x: 4/2 + 3 = 5. y: 3·5 + 1 = 16."},
+ {t:"math",s:"point",q:"Under <span class=eq>y = f(−2(x + ½)) − 3</span>, where does (2, 1) go?",o:["(−1.5, −2)","(−0.5, −2)","(−3.5, −2)","(−1.5, 4)"],e:"b = −2, h = −½, k = −3. x: 2/(−2) − ½ = −1.5. y: 1 − 3 = −2."},
+ {t:"math",s:"point",q:"Under <span class=eq>y = −2f(x + 1) + 4</span>, where does (3, −1) go?",o:["(2, 6)","(4, 6)","(2, 2)","(2, −6)"],e:"x: 3 − 1 = 2. y: −2(−1) + 4 = 6."},
+ {t:"math",s:"point",q:"Under <span class=eq>y = ½f(x − 2)</span>, where does (0, 8) go?",o:["(2, 4)","(−2, 4)","(2, 16)","(0, 4)"],e:"x: 0 + 2 = 2. y: ½·8 = 4."},
+ {t:"math",s:"point",q:"Shortcut: for <span class=eq>y = 3f(2x − 6) + 1</span> and old point (4, 5), what do you solve to get the new x?",o:["<span class=eq>2x − 6 = 4</span>","<span class=eq>2x − 6 = 5</span>","<span class=eq>x = 2(4) − 6</span>","<span class=eq>3x + 1 = 4</span>"],e:"Set the inside equal to the old x: 2x − 6 = 4 gives x = 5."},
+ {t:"math",s:"read",q:"How does <span class=eq>f(2x − 6)</span> move horizontally compared with <span class=eq>f(2x)</span>?",o:["Right 3","Right 6","Left 3","Left 6"],e:"Factor first: f(2(x − 3)). So h = 3, right 3."},
+ {t:"math",s:"read",q:"Which description matches <span class=eq>y = 3f(2x − 6) + 1</span>?",o:["H-stretch factor ½, V-stretch factor 3, then translate (3, 1)","H-stretch factor 2, V-stretch factor 3, then translate (6, 1)","H-stretch factor ½, V-stretch factor 3, then translate (6, 1)","V-stretch factor 3, translate (−3, 1)"],e:"b = 2 means factor ½. After factoring, h = 3. Translate last: (3, 1)."},
+ {t:"math",s:"read",q:"In <span class=eq>y = f(−2(x + ½)) − 3</span>, what is h?",o:["−½","½","−2","−3"],e:"x + ½ is x − (−½), so h = −½: a translation ½ left."},
+ {t:"math",s:"read",q:"<span class=eq>f(x + 4)</span> moves the graph which way?",o:["Left 4","Right 4","Up 4","Down 4"],e:"Inside numbers have the opposite sign: + inside moves left."},
+ {t:"math",s:"dil",q:"A vertical dilation with factor 2 is applied. Where does (1, −2) go?",o:["(1, −4)","(1, −1)","(2, −2)","(1, 0)"],e:"Multiply y by 2. The point moves away from the x-axis, which here means down."},
+ {t:"math",s:"dil",q:"Which equation is a horizontal stretch by factor 3?",o:["<span class=eq>y = f(⅓x)</span>","<span class=eq>y = f(3x)</span>","<span class=eq>y = 3f(x)</span>","<span class=eq>y = ⅓f(x)</span>"],e:"Horizontal factor q means f(x/q). Factor 3 → f(⅓x)."},
+ {t:"math",s:"dil",q:"Which points do NOT move under a vertical dilation?",o:["Points on the x-axis","Points on the y-axis","The vertex","The y-intercept"],e:"Vertical dilation multiplies y. If y = 0, it stays 0."},
+ {t:"math",s:"dil",q:"<span class=eq>y = f(−x)</span> is a reflection in which line?",o:["The y-axis","The x-axis","y = x","y = −x"],e:"The minus is on x, so x-values flip: a mirror across the y-axis."},
+ {t:"math",s:"dil",q:"<span class=eq>y = −f(x)</span> does what to the point (3, 5)?",o:["Sends it to (3, −5)","Sends it to (−3, 5)","Sends it to (−3, −5)","Leaves it unchanged"],e:"Reflect in the x-axis: y-values flip sign."},
+ {t:"math",s:"recip",q:"For <span class=eq>f(x) = x − 2</span>, what is the vertical asymptote of <span class=eq>y = 1/f(x)</span>?",o:["<span class=eq>x = 2</span>","<span class=eq>x = −2</span>","<span class=eq>y = 0</span>","<span class=eq>y = 2</span>"],e:"Zeros of f become vertical asymptotes. x − 2 = 0 at x = 2."},
+ {t:"math",s:"recip",q:"<span class=eq>f(x) = (x − 1)(x − 3)</span> has its minimum at (2, −1). What happens on <span class=eq>1/f</span>?",o:["A local maximum at (2, −1)","A local minimum at (2, −1)","A local maximum at (2, 1)","A vertical asymptote at x = 2"],e:"A min (p, m) becomes a max (p, 1/m). 1/(−1) = −1, so a max at (2, −1)."},
+ {t:"math",s:"recip",q:"For <span class=eq>f(x) = (x − 1)(x − 3)</span>, what is the y-intercept of <span class=eq>1/f</span>?",o:["1/3","3","−1/3","1"],e:"f(0) = (−1)(−3) = 3, so 1/f has y-intercept 1/3."},
+ {t:"math",s:"recip",q:"Which points on f stay in the same place on <span class=eq>1/f</span>?",o:["Points where y = 1 or y = −1","Points where y = 0","The vertex","The y-intercept"],e:"1/1 = 1 and 1/(−1) = −1, so those points don't move."},
+ {t:"math",s:"recip",q:"Where f is below the x-axis, where is <span class=eq>1/f</span>?",o:["Also below the x-axis","Above the x-axis","On the x-axis","Undefined"],e:"Taking a reciprocal never changes the sign."},
+ {t:"math",s:"recip",q:"f has a horizontal asymptote y = 1. What does it become on <span class=eq>1/f</span>?",o:["<span class=eq>y = 1</span>","<span class=eq>y = 0</span>","<span class=eq>x = 1</span>","A vertical asymptote"],e:"As f approaches 1, 1/f approaches 1/1 = 1."}
+];
+Q.forEach((q,i)=>q.id=i);
+
+const KEY="shs-atoms-graphs-mixer-v1";
+let S = load() || fresh();
+function fresh(){return {stats:{},history:[],seen:{},total:0,right:0}}
+function load(){try{const r=localStorage.getItem(KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+let cur=null, curOrder=[], answered=false, lastWrong=null, retryFlag=false, nextTopic=Math.random()<.5?"chem":"math";
+const recent=[];
+
+function pick(topic, skill){
+  let pool = Q.filter(q=>q.t===topic && (!skill || q.s===skill) && !recent.includes(q.id));
+  if(!pool.length) pool = Q.filter(q=>q.t===topic && (!skill || q.s===skill) && q.id!==(cur&&cur.id));
+  if(!pool.length) pool = Q.filter(q=>q.t===topic && q.id!==(cur&&cur.id));
+  const minSeen = Math.min(...pool.map(q=>S.seen[q.id]||0));
+  let cands = pool.filter(q=>(S.seen[q.id]||0)===minSeen);
+  if(!skill){
+    const acc = s=>{const st=S.stats[topic+":"+s]; return st? st.r/st.n : 0.5};
+    cands.sort((a,b)=>acc(a.s)-acc(b.s));
+    const lowest = acc(cands[0].s);
+    const weak = cands.filter(q=>acc(q.s)<=lowest+0.15);
+    if(Math.random()<.6) cands = weak;
+  }
+  return cands[Math.floor(Math.random()*cands.length)];
+}
+
+function next(){
+  if(lastWrong){ cur = pick(lastWrong.t, lastWrong.s); retryFlag=true; }
+  else { cur = pick(nextTopic); retryFlag=false; nextTopic = nextTopic==="chem"?"math":"chem"; }
+  recent.push(cur.id); if(recent.length>10) recent.shift();
+  curOrder = shuffle([0,1,2,3]);
+  answered=false;
+  render();
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function render(){
+  const card=document.getElementById("card");
+  card.className="card "+cur.t;
+  const topicName = cur.t==="chem"?"Chemistry":"Transformations";
+  card.innerHTML = `
+    <div class="meta">
+      <span class="pill">${topicName}</span>
+      <span class="pill">${SKILLS[cur.t][cur.s]}</span>
+      ${retryFlag?'<span class="pill retry">Same skill again</span>':''}
+    </div>
+    <p class="q">${cur.q}</p>
+    <div class="opts">${curOrder.map((oi,k)=>`<button class="opt" type="button" id="opt${k}" data-oi="${oi}"><span class="k">${k+1}</span><span>${cur.o[oi]}</span></button>`).join("")}</div>
+    <div id="fbslot"></div>`;
+  card.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>answer(+b.dataset.oi)));
+  renderSide();
+}
+
+function answer(oi){
+  if(answered) return; answered=true;
+  const ok = oi===0;
+  const k = cur.t+":"+cur.s;
+  S.stats[k] = S.stats[k]||{n:0,r:0}; S.stats[k].n++; if(ok) S.stats[k].r++;
+  S.seen[cur.id]=(S.seen[cur.id]||0)+1; S.total++; if(ok) S.right++;
+  S.history.push({t:cur.t,ok}); if(S.history.length>24) S.history.shift();
+  document.querySelectorAll(".opt").forEach(b=>{
+    b.disabled=true;
+    if(+b.dataset.oi===0) b.classList.add("right");
+    else if(+b.dataset.oi===oi) b.classList.add("wrong");
+  });
+  lastWrong = ok?null:{t:cur.t,s:cur.s};
+  if(ok && retryFlag) nextTopic = cur.t==="chem"?"math":"chem";
+  const other = cur.t==="chem"?"transformations":"chemistry";
+  document.getElementById("fbslot").innerHTML = `
+    <div class="fb ${ok?'ok':'no'}">
+      <strong>${ok?'Correct.':'Not quite.'}</strong>
+      <p>${cur.e}</p>
+      <p class="nexthint">${ok?`Next up: ${retryFlag?other:(nextTopic==="chem"?"chemistry":"transformations")}.`:`Next up: another ${SKILLS[cur.t][cur.s].toLowerCase()} question.`}</p>
+    </div>
+    <div class="actions"><button class="btn" id="nextbtn" type="button">Next question</button></div>`;
+  const nb=document.getElementById("nextbtn"); nb.addEventListener("click",next); nb.focus();
+  save(); renderSide();
+}
+
+function renderSide(){
+  const pct = S.total? Math.round(100*S.right/S.total):0;
+  document.getElementById("score").innerHTML = `<b>${S.right}</b> / ${S.total} correct · ${pct}%`;
+  const tr=document.getElementById("track");
+  tr.innerHTML = '<span class="lbl">Mix</span>' + (S.history.length? S.history.map(h=>`<span class="dot ${h.t} ${h.ok?'ok':'no'}" title="${h.t==='chem'?'Chemistry':'Transformations'}: ${h.ok?'right':'wrong'}"></span>`).join("") : '<span class="lbl" style="text-transform:none;letter-spacing:0">Square = chem, circle = math. Filled = right.</span>');
+  const col = t => `<div class="skillcol ${t}"><h2>${t==="chem"?"Chemistry skills":"Transformation skills"}</h2>${
+    Object.entries(SKILLS[t]).map(([s,name])=>{
+      const st=S.stats[t+":"+s]; const a= st? st.r/st.n : null;
+      const weak = st && st.n>=2 && a<0.6;
+      return `<div class="row ${weak?'weak':''}"><span class="t">${name}</span><span class="n">${st?`${st.r}/${st.n}`:'–'}</span><span class="bar"><i style="width:${a===null?0:Math.round(a*100)}%"></i></span></div>`;
+    }).join("")}</div>`;
+  document.getElementById("skills").innerHTML = col("chem")+col("math");
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT") return;
+  if(!answered && /^[1-4]$/.test(e.key)){ const b=document.getElementById("opt"+(+e.key-1)); if(b) b.click(); }
+  else if(answered && e.key==="Enter" && document.activeElement.id!=="nextbtn"){ next(); }
+});
+document.getElementById("reset").addEventListener("click",function(){
+  if(this.dataset.armed){ S=fresh(); save(); lastWrong=null; this.textContent="Reset stats"; delete this.dataset.armed; renderSide(); }
+  else { this.dataset.armed="1"; this.textContent="Tap again to reset"; setTimeout(()=>{this.textContent="Reset stats";delete this.dataset.armed},3000); }
+});
+next();
+</script>
+</body></html>

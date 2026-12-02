@@ -1,0 +1,78 @@
+/* SHS Study Guides — shared notebook theme.
+   Paper, ink, one blue pen, one red pen, a highlighter. Nothing glows. */
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap");
+
+:root {
+  color-scheme: light;
+  --paper: #fbf8f1;
+  --paper-2: #f4efe4;
+  --card: #fffdf8;
+  --rule: #e4dccb;
+  --line: #d8cfbc;
+  --ink: #23211d;
+  --muted: #6e675b;
+  --blue: #2b4c7e;
+  --blue-soft: #e3e9f2;
+  --red: #b4442f;
+  --red-soft: #f6e3dd;
+  --green: #3c7349;
+  --green-soft: #e2eee0;
+  --hl: #f5e59a;
+  --f-head: "Newsreader", Georgia, "Times New Roman", serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --f-hand: "Caveat", "Comic Sans MS", cursive;
+  --radius: 3px;
+}
+
+/* ---------- site bar (top of every page) ---------- */
+.site-bar {
+  font: 600 14px/1.2 var(--f-body);
+  color: var(--muted);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 10px max(16px, env(safe-area-inset-left, 0px));
+  padding-top: max(10px, env(safe-area-inset-top, 0px));
+  display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap;
+}
+.site-bar a { color: var(--ink); text-decoration: none; }
+.site-bar a:hover { color: var(--blue); text-decoration: underline; }
+.site-bar .home { font-family: var(--f-head); font-size: 17px; }
+.site-bar .sep { color: var(--line); }
+
+/* ---------- converted docs (.doc pages) ---------- */
+body.doc-page {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.6 var(--f-body);
+}
+.doc {
+  max-width: 760px; margin: 0 auto;
+  padding: 28px max(18px, env(safe-area-inset-right, 0px)) 80px max(18px, env(safe-area-inset-left, 0px));
+}
+.doc .meta { color: var(--muted); font-size: 14px; margin: 0 0 4px; }
+.doc h1 { font: 600 clamp(30px, 6vw, 40px)/1.15 var(--f-head); margin: 0 0 10px; }
+.doc h2 { font: 600 25px/1.25 var(--f-head); margin: 40px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
+.doc h3 { font: 600 19px/1.3 var(--f-head); margin: 26px 0 6px; }
+.doc p, .doc ul, .doc ol { margin: 0 0 12px; }
+.doc li { margin: 3px 0; }
+.doc a { color: var(--blue); }
+.doc code { font-family: var(--f-mono); font-size: 0.92em; background: var(--paper-2); padding: 1px 4px; border-radius: var(--radius); }
+.doc table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; background: var(--card); font-size: 15px; }
+.doc .table-wrap { overflow-x: auto; }
+.doc th, .doc td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+.doc th { background: var(--paper-2); font-weight: 600; }
+.doc blockquote, .doc .callout {
+  margin: 12px 0; padding: 10px 14px; background: var(--card);
+  border-left: 3px solid var(--red); border-radius: 0;
+}
+.doc mark, .hl { background: linear-gradient(transparent 35%, var(--hl) 35%); padding: 0 2px; }
+.doc details { margin: 8px 0 14px; border: 1px solid var(--line); background: var(--card); padding: 8px 12px; border-radius: var(--radius); }
+.doc summary { cursor: pointer; font-weight: 600; color: var(--blue); }
+.doc hr { border: 0; border-top: 1px dashed var(--line); margin: 28px 0; }
+
+/* small handwritten margin note — use sparingly */
+.margin-note { font: 500 21px/1.2 var(--f-hand); color: var(--red); }
+
+/* MathJax shouldn't overflow phones */
+mjx-container { max-width: 100%; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }

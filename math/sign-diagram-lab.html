@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign Diagram Lab</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:var(--paper); --surface:var(--card); --grid:#ebe4d6; --axis:#7d7566; --accent:var(--blue); --accent-ink:#FFFFFF; --accent-soft:var(--blue-soft);
+  --curve:#7a3b6b; --asym:var(--blue); --good:var(--green); --bad:var(--red); --good-bg:var(--green-soft); --bad-bg:var(--red-soft); --field:var(--paper);
+  --plus:var(--green); --minus:var(--red); --note:var(--red); --shade:var(--green);
+  --display:var(--f-head);
+  --body:var(--f-body);
+  --math:"STIX Two Text","Cambria Math","Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:1160px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);max-width:70ch}
+.tabs{display:flex;gap:2px;margin:18px 0 18px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{appearance:none;border:0;background:none;font:inherit;font-weight:700;color:var(--muted);padding:10px 12px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
+.ct{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:20px;align-items:start}
+@media (max-width:900px){.main{grid-template-columns:1fr}.main>.board{order:2}}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px;min-width:0;display:flex;flex-direction:column;gap:6px;position:sticky;top:12px}
+@media (max-width:900px){.board{position:static}}
+.board svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;font-size:13px;color:var(--muted)}
+.sw{display:inline-block;width:20px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.sw.dash{border-top-style:dashed}
+.pane{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--red);margin:0}
+.prompt{font-family:var(--math);font-size:23px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;overflow-x:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;text-align:center}
+.frac>span{padding:1px 6px;white-space:nowrap}
+.frac>span:first-child{border-bottom:1.5px solid currentColor}
+.hint{margin:0;color:var(--muted);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row label{font-weight:700;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.b{font:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.b.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.b:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fb{border-radius:var(--radius);padding:10px 12px;font-weight:700}
+.fb:empty{display:none}
+.fb.good{background:var(--good-bg);color:var(--good)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb.info{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.work{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.work:empty{display:none}
+.work p{margin:0}
+.work h4{margin:4px 0 0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.note{color:var(--note);font-weight:700}
+.math{font-family:var(--math);font-size:18px}
+.mrow{font-family:var(--math);font-size:19px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;overflow-x:auto}
+.tw{overflow-x:auto}
+.tw table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}
+.tw td,.tw th{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}
+.tw td.math{font-size:17px}
+.tw tr:last-child td{border-bottom:0}
+.tw th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+input.n,input.t{font-family:var(--math);font-size:19px;padding:3px 7px;border:1px solid var(--line);border-radius:var(--radius);background:var(--field);color:var(--ink)}
+input.n{width:5em;text-align:center}
+input.n.ww{width:12em;text-align:left}
+input.t{width:100%;min-width:0}
+input.good{border-color:var(--good);background:var(--good-bg)}
+input.bad{border-color:var(--bad);background:var(--bad-bg)}
+select{font:inherit;font-size:14px;padding:6px 8px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.step{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.step h3{margin:0;font-size:15px;font-weight:700}
+.step h3 .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--red);color:var(--red);font-size:12px;margin-right:8px}
+.field{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--math);font-size:19px}
+.field .l{font-family:var(--body);font-size:14px;font-weight:700;min-width:9em}
+.field.full{flex-wrap:nowrap}
+.field.full .l{min-width:auto;white-space:nowrap}
+.field .l.s{min-width:2.4em}
+.err{color:var(--bad);font-size:14px;font-weight:700;margin:0}
+.sdwrap{overflow-x:auto;padding:4px 0 2px}
+.sd{display:flex;align-items:flex-start;min-width:max-content;position:relative;padding:4px 6px}
+.sd::before{content:"";position:absolute;left:0;right:0;top:25px;height:2px;background:var(--axis)}
+.sdi,.sdc{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+.sdi button{min-width:64px;height:42px;font-family:var(--math);font-size:24px;font-weight:600;border:1px dashed var(--line);border-radius:var(--radius);background:var(--surface);color:var(--muted);cursor:pointer;position:relative;z-index:1}
+.sdi button.p{color:var(--plus);border-style:solid;border-color:var(--plus)}
+.sdi button.m{color:var(--minus);border-style:solid;border-color:var(--minus)}
+.sdc button{width:42px;height:42px;border-radius:50%;font-family:var(--math);font-size:18px;font-weight:700;border:2px solid var(--axis);background:var(--surface);color:var(--ink);cursor:pointer;position:relative;z-index:1;margin:0 2px}
+.sdc .v{font-family:var(--math);font-size:16px;color:var(--ink)}
+.sdi .v{font-size:12px;color:var(--muted);font-family:var(--body);height:18px}
+.sd button.good{outline:3px solid var(--good);outline-offset:1px}
+.sd button.bad{outline:3px solid var(--bad);outline-offset:1px}
+.sdkey{font-size:13px;color:var(--muted)}
+details.tips{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px}
+details.tips summary{cursor:pointer;font-weight:700}
+details.tips ul,details.tips ol{margin:8px 0 2px;padding-left:1.3em;display:grid;gap:5px}
+svg text{font-family:var(--body);font-size:12px;fill:var(--muted)}
+svg .lbl{font-family:var(--math);font-style:italic;font-size:17px;fill:var(--muted)}
+svg .ptl{font-family:var(--math);font-size:15px;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:4px}
+.gl{stroke:var(--grid);stroke-width:1}
+.ga{stroke:var(--axis);stroke-width:1.6}
+.curve{fill:none;stroke:var(--curve);stroke-width:3;stroke-linejoin:round}
+.as{stroke:var(--asym);stroke-width:1.6;stroke-dasharray:7 5;fill:none}
+.shade{stroke:var(--shade);stroke-width:7;stroke-linecap:butt;opacity:.85}
+.dotc{fill:var(--shade);stroke:var(--shade);stroke-width:2.5}
+.doto{fill:var(--surface);stroke:var(--shade);stroke-width:2.5}
+.dot{fill:var(--curve)}
+</style>
+</head>
+<body>
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Math</a></nav>
+<div class="wrap">
+  <header>
+    <h1>Sign Diagram Lab</h1>
+    <p class="sub">Practice for the Topic 4 test: rational inequalities with sign diagrams, and partial fractions with long division. Every problem is new, each step gets checked, and Show solution walks through the full working.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Stations">
+    <button role="tab" id="tab-in" data-mod="in" aria-selected="true">Inequalities <span class="ct" id="ct-in"></span></button>
+    <button role="tab" id="tab-pf" data-mod="pf" aria-selected="false">Partial fractions <span class="ct" id="ct-pf"></span></button>
+  </nav>
+
+  <section class="mod" id="m-in">
+    <div class="main">
+      <div class="pane">
+        <div class="row"><label for="iKind">Questions</label>
+          <select id="iKind">
+            <option value="mixed">Mixed</option>
+            <option value="fact">Already factored (incl. squared factors)</option>
+            <option value="compare">Fraction compared to a number</option>
+            <option value="plusk">Fraction plus a number</option>
+            <option value="sum">Two fractions</option>
+            <option value="xplus">x + c compared to k/x</option>
+          </select>
+        </div>
+        <p class="kicker">Solve. Build a sign diagram, answer in interval notation.</p>
+        <div class="prompt" id="iPrompt"></div>
+
+        <div class="step" id="iStep1">
+          <h3><span class="num">1</span>Move everything to one side and combine into one fraction (compared to 0)</h3>
+          <div class="field full"><span class="l math" id="iS1lab"></span><input class="t" id="iComb" autocomplete="off" spellcheck="false" placeholder="e.g. (-x+13)/(x-4)"></div>
+          <p class="hint">Never multiply both sides by something with x in it. You don’t know if it’s positive or negative.</p>
+        </div>
+
+        <div class="step">
+          <h3><span class="num" id="iN2">2</span>Critical values</h3>
+          <div class="field"><span class="l s math"><i>x</i> =</span><input class="n ww" id="iCrit" autocomplete="off" spellcheck="false" placeholder="e.g. 4, 13"></div>
+          <p class="hint">Where the top is 0 and where the bottom is 0. Factor first.</p>
+        </div>
+
+        <div class="step">
+          <h3><span class="num" id="iN3">3</span>Sign diagram</h3>
+          <div id="iSDbox"><p class="hint" id="iSDhint">Get the critical values right, then the number line appears here.</p></div>
+          <p class="sdkey" id="iSDkey" hidden>Tap each gap to set + or −. Tap each critical value: <b>0</b> if the top is zero there, <b>✕</b> if the function is undefined.</p>
+        </div>
+
+        <div class="step">
+          <h3><span class="num" id="iN4">4</span>Answer in interval notation</h3>
+          <div class="field full"><span class="l math">x ∈</span><input class="t" id="iAns" autocomplete="off" spellcheck="false" placeholder="e.g. (-inf, 4) U (13, inf)"></div>
+          <p class="hint">Type inf for ∞ and U for ∪. Use [ ] to include an endpoint, ( ) to leave it out, and {2} for a single point.</p>
+        </div>
+
+        <div class="btns">
+          <button class="b primary" id="iCheck">Check</button>
+          <button class="b" id="iShow">Show solution</button>
+          <button class="b" id="iNext">Next problem</button>
+        </div>
+        <div class="fb" id="iFb" role="status"></div>
+        <div class="work" id="iWork"></div>
+        <details class="tips"><summary>The method</summary>
+          <ol>
+            <li>Get 0 on one side. Subtract, don’t cross-multiply.</li>
+            <li>Combine into one fraction and factor the top and bottom.</li>
+            <li>Critical values: zeros of the top (the function = 0) and zeros of the bottom (undefined).</li>
+            <li>Test one number in each gap, or count signs: a factor to an <b>odd</b> power flips the sign as you cross it, an <b>even</b> power doesn’t.</li>
+            <li>Pick the gaps that match the inequality. With ≤ or ≥, include the zeros of the top with [ ]. Never include a zero of the bottom.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="board">
+        <svg id="iSvg" viewBox="0 0 480 420" aria-label="Graph of the combined fraction"></svg>
+        <div class="legend"><span><i class="sw" style="color:var(--curve)"></i>one-side fraction</span><span><i class="sw dash" style="color:var(--asym)"></i>asymptote</span><span><i class="sw" style="color:var(--shade)"></i>solution set</span></div>
+        <p class="hint" style="text-align:center" id="iGHint">The graph appears after you check or show the solution. The solution is where the curve is above or below the x-axis.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mod" id="m-pf" hidden>
+    <div class="main">
+      <div class="pane">
+        <div class="row"><label for="pKind">Questions</label>
+          <select id="pKind"><option value="div">Long division first</option><option value="mixed">Mixed</option><option value="proper">No division needed</option></select>
+        </div>
+        <p class="kicker">Decompose</p>
+        <div class="prompt" id="pPrompt"></div>
+        <div class="step" id="pStepQ">
+          <h3><span class="num">1</span>Long division: quotient</h3>
+          <div class="field full"><span class="l math">ax + b =</span><input class="t" id="pQ" autocomplete="off" spellcheck="false" placeholder="e.g. 2x - 1"></div>
+        </div>
+        <div class="step">
+          <h3><span class="num" id="pN2">2</span>Partial fractions</h3>
+          <div class="field"><span class="l s math"><i>A</i> =</span><input class="n" id="pA" autocomplete="off"></div>
+          <div class="field"><span class="l s math"><i>B</i> =</span><input class="n" id="pB" autocomplete="off"></div>
+        </div>
+        <div class="step" id="pStepX">
+          <h3><span class="num" id="pN3">3</span>Bonus: where does the graph cross its oblique asymptote?</h3>
+          <div class="field"><span class="l s math"><i>x</i> =</span><input class="n ww" id="pX" autocomplete="off" placeholder="number or none"></div>
+          <p class="hint">Optional, but it shows up on tests.</p>
+        </div>
+        <div class="btns">
+          <button class="b primary" id="pCheck">Check</button>
+          <button class="b" id="pShow">Show solution</button>
+          <button class="b" id="pNext">Next problem</button>
+        </div>
+        <div class="fb" id="pFb" role="status"></div>
+        <div class="work" id="pWork"></div>
+        <details class="tips"><summary>The method</summary>
+          <ol>
+            <li>If the top’s degree is the same or higher, long divide first. Quotient = ax + b, and keep the remainder over the denominator.</li>
+            <li>Factor the denominator.</li>
+            <li>Write remainder = A·(second factor) + B·(first factor).</li>
+            <li>Plug in the root of the first factor: the B term vanishes, solve for A. Plug in the root of the second factor to get B.</li>
+            <li>Check by recombining.</li>
+            <li>The graph crosses its oblique asymptote where the fraction part is 0, which is where the remainder is 0.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="board">
+        <svg id="pSvg" viewBox="0 0 480 420" aria-label="Graph of the rational function"></svg>
+        <div class="legend"><span><i class="sw" style="color:var(--curve)"></i>function</span><span><i class="sw dash" style="color:var(--asym)"></i>asymptotes</span><span>● crosses the oblique asymptote</span></div>
+        <p class="hint" style="text-align:center">The graph appears after you check or show the solution.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const ri=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+const near=(u,v,t)=>Math.abs(u-v)<(t||1e-6);
+const isInt=v=>Math.abs(v-Math.round(v))<1e-9;
+const X='<i>x</i>';
+
+const VUL={'1/2':'½','1/3':'⅓','2/3':'⅔','1/4':'¼','3/4':'¾'};
+const UNVUL={'½':'1/2','⅓':'1/3','⅔':'2/3','¼':'1/4','¾':'3/4'};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function fracParts(v){ for(let d=1;d<=2000;d++){ const N=v*d,R=Math.round(N); if(Math.abs(N-R)<1e-7*Math.max(1,Math.abs(N))){ const g=gcd(Math.abs(R),d)||1; return [R/g,d/g]; } } return null; }
+function fmt(n){
+  if(n===Infinity) return '∞'; if(n===-Infinity) return '−∞';
+  if(!isFinite(n)) return '?';
+  if(Math.abs(n)<1e-12) return '0';
+  const neg=n<0, f=fracParts(Math.abs(n));
+  let s; if(f){ s=f[1]===1?String(f[0]):(VUL[f[0]+'/'+f[1]]||(f[0]+'/'+f[1])); } else s=String(+Math.abs(n).toFixed(3));
+  return (neg?'−':'')+s;
+}
+function plusStr(v){ if(near(v,0)) return ''; return v>0?' + '+fmt(v):' − '+fmt(-v); }
+const fracHTML=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+function coef(c){ if(near(c,1)) return ''; if(near(c,-1)) return '−'; return fmt(c); }
+function lin(b,c){ if(near(b,0)) return fmt(c); return coef(b)+X+plusStr(c); }
+
+function normTxt(s){ return String(s).replace(/[−–—]/g,'-').replace(/[½⅓⅔¼¾]/g,m=>UNVUL[m]); }
+function compile(src){
+  let s=normTxt(src).toLowerCase().replace(/[×·∙⋅]/g,'*').replace(/÷/g,'/').replace(/²/g,'^2').replace(/³/g,'^3').replace(/\s+/g,'');
+  s=s.replace(/^[a-z]\([^)]*\)=/,'').replace(/^y=/,'');
+  if(!s) throw new Error('It is empty.');
+  const toks=[]; let i=0;
+  while(i<s.length){
+    const ch=s[i];
+    if(/[0-9.]/.test(ch)){ let j=i; while(j<s.length&&/[0-9.]/.test(s[j])) j++; const v=parseFloat(s.slice(i,j)); if(!isFinite(v)) throw new Error('"'+s.slice(i,j)+'" is not a number.'); toks.push({t:'num',v}); i=j; continue; }
+    if(ch==='x'){ toks.push({t:'x'}); i++; continue; }
+    if(/[a-z]/.test(ch)) throw new Error('Use x as the only letter.');
+    if(ch==='['||ch==='{'){toks.push({t:'('});i++;continue;}
+    if(ch===']'||ch==='}'){toks.push({t:')'});i++;continue;}
+    if('+-*/^()'.includes(ch)){toks.push({t:ch});i++;continue;}
+    throw new Error('I can’t read "'+ch+'".');
+  }
+  let p=0; const peek=()=>toks[p];
+  function expr(){ let l=term(); while(peek()&&(peek().t==='+'||peek().t==='-')){ const op=toks[p++].t, r=term(), L=l; l=op==='+'?(x=>L(x)+r(x)):(x=>L(x)-r(x)); } return l; }
+  function starts(k){ return !!k&&(k.t==='num'||k.t==='x'||k.t==='('); }
+  function term(){ let l=unary(); for(;;){ const k=peek(); if(k&&(k.t==='*'||k.t==='/')){ p++; const r=unary(), L=l; l=k.t==='*'?(x=>L(x)*r(x)):(x=>L(x)/r(x)); } else if(starts(k)){ const r=power(), L=l; l=x=>L(x)*r(x); } else break; } return l; }
+  function unary(){ const k=peek(); if(k&&k.t==='-'){ p++; const r=unary(); return x=>-r(x); } if(k&&k.t==='+'){ p++; return unary(); } return power(); }
+  function power(){ const b=primary(); if(peek()&&peek().t==='^'){ p++; const e=unary(); return x=>Math.pow(b(x),e(x)); } return b; }
+  function primary(){ const k=toks[p++]; if(!k) throw new Error('It ends too early.'); if(k.t==='num'){ const v=k.v; return ()=>v; } if(k.t==='x') return x=>x; if(k.t==='('){ const e=expr(); if(!peek()||peek().t!==')') throw new Error('A bracket is missing its ).'); p++; return e; } throw new Error('Something is out of place near "'+k.t+'".'); }
+  const f=expr(); if(p<toks.length) throw new Error('Something is out of place near "'+toks[p].t+'".');
+  return f;
+}
+const SAMPLE=[-13.7,-11.3,-9.4,-7.9,-6.6,-5.3,-4.7,-3.3,-2.6,-1.9,-1.15,-0.55,-0.2,0.15,0.45,0.85,1.3,1.75,2.35,2.9,3.45,4.2,5.1,5.7,6.3,7.4,8.6,10.4,12.8];
+const fin=v=>isFinite(v)&&Math.abs(v)<1e12;
+function sameFn(f,g){ let n=0; for(const x of SAMPLE){ const a=f(x), b=g(x), fa=fin(a), fb=fin(b); if(!fa&&!fb) continue; if(fa!==fb) return false; if(Math.abs(a-b)>1e-6*Math.max(1,Math.abs(a),Math.abs(b))) return false; n++; } return n>=6; }
+function parseNum(s){ s=normTxt(s).trim(); if(!s||/x/i.test(s)) return NaN; try{ const v=compile(s)(0); return isFinite(v)?v:NaN; }catch(e){ return NaN; } }
+const isNone=s=>/^(none|no|n\/a|nothing|dne|never|ø|∅)$/i.test(normTxt(s).trim());
+function numEq(raw,v){ const u=parseNum(raw); return isFinite(u)&&Math.abs(u-v)<=1e-4*Math.max(1,Math.abs(v)); }
+function parseList(s){ s=normTxt(s).trim().toLowerCase().replace(/x\s*=/g,'').replace(/\band\b/g,','); if(!s) return null; if(isNone(s)) return []; const out=[]; for(const part of s.split(',')){ if(!part.trim()) continue; const v=parseNum(part); if(!isFinite(v)) return null; out.push(v); } return out; }
+function sameList(A,B){ if(!A||A.length!==B.length) return false; const a=[...A].sort((u,v)=>u-v), b=[...B].sort((u,v)=>u-v); return a.every((v,i)=>near(v,b[i],1e-4)); }
+function mark(el,ok){ el.classList.remove('good','bad'); el.classList.add(ok?'good':'bad'); return ok; }
+function fb(id,cls,msg){ const e=$(id); e.className='fb '+cls; e.innerHTML=msg; }
+function clearFb(id){ const e=$(id); e.className='fb'; e.innerHTML=''; }
+
+let STATS={}; try{ STATS=JSON.parse(localStorage.getItem('sdl-stats')||'{}')||{}; }catch(e){ STATS={}; }
+function record(m,ok){ const s=STATS[m]||(STATS[m]={r:0,t:0}); s.t++; if(ok) s.r++; try{ localStorage.setItem('sdl-stats',JSON.stringify(STATS)); }catch(e){} paintStats(); }
+function paintStats(){ ['in','pf'].forEach(m=>{ const s=STATS[m]; $('ct-'+m).textContent=s&&s.t?s.r+'/'+s.t:''; $('ct-'+m).title=s&&s.t?'Right on the first try: '+s.r+' of '+s.t:''; }); }
+
+const pmul=(a,b)=>{ const r=new Array(a.length+b.length-1).fill(0); a.forEach((x,i)=>b.forEach((y,j)=>r[i+j]+=x*y)); return r; };
+const padd=(a,b)=>{ const n=Math.max(a.length,b.length), r=[]; for(let i=0;i<n;i++) r.push((a[i]||0)+(b[i]||0)); return r; };
+const pscale=(a,k)=>a.map(v=>v*k);
+const peval=(a,x)=>a.reduceRight((s,c)=>s*x+c,0);
+const pdeg=a=>{ let d=a.length-1; while(d>0&&Math.abs(a[d])<1e-12) d--; return d; };
+const clean=a=>a.map(v=>Math.abs(v)<1e-10?0:v);
+function pdiv(n,d){
+  n=n.slice(); const dd=pdeg(d), nd=pdeg(n), q=new Array(Math.max(nd-dd+1,1)).fill(0), steps=[];
+  for(let i=nd;i>=dd;i--){ const c=n[i]/d[dd]; if(Math.abs(c)<1e-12) continue; q[i-dd]=c; const sub=new Array(n.length).fill(0); for(let j=0;j<=dd;j++) sub[i-dd+j]=c*d[j]; const before=n.slice(); for(let j=0;j<n.length;j++) n[j]-=sub[j]; n[i]=0; steps.push({c,pw:i-dd,sub:clean(sub),before:clean(before),rem:clean(n.slice())}); }
+  return {q:clean(q),r:clean(n),steps};
+}
+function polyHTML(a){
+  const d=pdeg(a); let s='';
+  for(let i=d;i>=0;i--){ const c=a[i]; if(Math.abs(c)<1e-12) continue; const first=s===''; const sign=c<0?(first?'−':' − '):(first?'':' + '); const v=Math.abs(c); const body=i===0?fmt(v):(near(v,1)?'':fmt(v))+X+(i>1?'<sup>'+i+'</sup>':''); s+=sign+body; }
+  return s||'0';
+}
+const termHTML=(c,pw)=>{ const a=new Array(pw+1).fill(0); a[pw]=c; return polyHTML(a); };
+const root=f=>f.q/f.p;
+function factorHTML(f){
+  let body;
+  if(f.p===1&&f.q===0) body=X;
+  else if(f.p===-1) body='('+fmt(-f.q)+' − '+X+')';
+  else body='('+(f.p===1?'':fmt(f.p))+X+plusStr(-f.q)+')';
+  return body+((f.pow||1)>1?'<sup>'+f.pow+'</sup>':'');
+}
+function prodHTML(k,fs){ if(!fs.length) return fmt(k); const kk=near(k,1)?'':(near(k,-1)?'−':fmt(k)); return kk+fs.map(factorHTML).join(''); }
+function polyOf(k,fs){ let P=[k]; fs.forEach(f=>{ for(let i=0;i<(f.pow||1);i++) P=pmul(P,[-f.q,f.p]); }); return P; }
+const opHTML={'<':'&lt;','>':'&gt;','≤':'≤','≥':'≥'};
+
+function Plot(svg){ this.svg=svg; const vb=svg.getAttribute('viewBox').split(' ').map(Number); this.W=vb[2]; this.H=vb[3]; this.w={x0:-10,x1:10,y0:-10,y1:10}; }
+Plot.prototype.sx=function(x){ const w=this.w; return (x-w.x0)/(w.x1-w.x0)*this.W; };
+Plot.prototype.sy=function(y){ const w=this.w; return (w.y1-y)/(w.y1-w.y0)*this.H; };
+Plot.prototype.el=function(tag,a){ const e=document.createElementNS(NS,tag); for(const k in a) e.setAttribute(k,a[k]); this.svg.appendChild(e); return e; };
+Plot.prototype.clear=function(){ this.svg.innerHTML=''; };
+function niceStep(span,target){ const raw=span/target, p=Math.pow(10,Math.floor(Math.log10(raw))); for(const m of [1,2,5,10]) if(m*p>=raw-1e-12) return m*p; return 10*p; }
+const tick=v=>{ const r=+v.toFixed(6); return (r<0?'−':'')+Math.abs(r); };
+Plot.prototype.grid=function(xs,ys){
+  const w=this.w, W=this.W, H=this.H, xi=[], yi=[];
+  for(let i=Math.ceil(w.x0/xs-1e-9);i*xs<=w.x1+1e-9;i++) xi.push(i*xs);
+  for(let i=Math.ceil(w.y0/ys-1e-9);i*ys<=w.y1+1e-9;i++) yi.push(i*ys);
+  xi.forEach(x=>{ if(!near(x,0)) this.el('line',{x1:this.sx(x),x2:this.sx(x),y1:0,y2:H,class:'gl'}); });
+  yi.forEach(y=>{ if(!near(y,0)) this.el('line',{y1:this.sy(y),y2:this.sy(y),x1:0,x2:W,class:'gl'}); });
+  const ax=this.sx(0), ay=this.sy(0);
+  this.el('line',{x1:ax,x2:ax,y1:0,y2:H,class:'ga'}); this.el('line',{y1:ay,y2:ay,x1:0,x2:W,class:'ga'});
+  const xe=xi.length>12?2:1, ye=yi.length>12?2:1, ly=Math.min(Math.max(ay+18,14),H-4), left=ax<44, lx=left?ax+6:ax-6;
+  xi.forEach(x=>{ const k=Math.round(x/xs); if(near(x,0)||k%xe) return; const s=this.sx(x); if(s<10||s>W-10) return; this.el('text',{x:s,y:ly,'text-anchor':'middle'}).textContent=tick(x); });
+  yi.forEach(y=>{ const k=Math.round(y/ys); if(near(y,0)||k%ye) return; const s=this.sy(y); if(s<8||s>H-6) return; this.el('text',{x:lx,y:s+4,'text-anchor':left?'start':'end'}).textContent=tick(y); });
+  this.el('text',{x:W-10,y:Math.max(ay-8,14),class:'lbl'}).textContent='x';
+};
+Plot.prototype.curve=function(fn,cls,breaks){
+  const w=this.w, N=1400, span=w.y1-w.y0, lim=4*span; breaks=breaks||[];
+  let d='', pen=false;
+  for(let i=0;i<=N;i++){
+    const x=w.x0+(w.x1-w.x0)*i/N;
+    if(i>0){ const xp=w.x0+(w.x1-w.x0)*(i-1)/N; if(breaks.some(b=>(b-xp)*(b-x)<=0)) pen=false; }
+    const y=fn(x), ok=isFinite(y)&&y>w.y0-lim&&y<w.y1+lim;
+    if(ok){ d+=(pen?'L':'M')+this.sx(x).toFixed(1)+' '+this.sy(y).toFixed(1); pen=true; } else pen=false;
+  }
+  return this.el('path',{d,class:cls});
+};
+Plot.prototype.vline=function(x,cls){ return this.el('line',{x1:this.sx(x),x2:this.sx(x),y1:0,y2:this.H,class:cls}); };
+
+const IPL=new Plot($('iSvg'));
+let IN=null;
+const OPS=['<','>','≤','≥'];
+function cval(C,x){ let v=C.k; C.num.forEach(f=>{ v*=Math.pow(f.p*x-f.q,f.pow||1); }); C.den.forEach(f=>{ v/=Math.pow(f.p*x-f.q,f.pow||1); }); return v; }
+function pickRoot(used,lo,hi){ for(let t=0;t<100;t++){ const r=ri(lo,hi); if(!used.has(r)){ used.add(r); return r; } } return null; }
+function genIneq(){
+  const sel=$('iKind').value;
+  for(let t=0;t<5000;t++){
+    const type=sel==='mixed'?rnd(['fact','fact','compare','compare','plusk','sum','sum','xplus']):sel;
+    const op=rnd(OPS);
+    let C, disp, lhsFn;
+    const used=new Set();
+    if(type==='fact'){
+      const nN=rnd([1,2,2]), nD=rnd([1,1,2]); if(nN+nD>3&&Math.random()<0.6) continue;
+      const num=[], den=[];
+      for(let i=0;i<nN;i++){ const r=pickRoot(used,-6,6); if(r===null) break; const flip=Math.random()<0.15&&r!==0; num.push(flip?{p:-1,q:-r,pow:1}:{p:1,q:r,pow:1}); }
+      for(let i=0;i<nD;i++){ const r=pickRoot(used,-6,6); if(r===null) break; den.push({p:1,q:r,pow:1}); }
+      if(num.length!==nN||den.length!==nD) continue;
+      if(Math.random()<0.45){ const all=[...num,...den].filter(f=>f.p===1); rnd(all).pow=2; }
+      const k=rnd([1,1,1,1,-1,2,-2,3]);
+      C={k,num,den};
+      disp=fracHTML(prodHTML(k,num),prodHTML(1,den))+' '+opHTML[op]+' 0';
+      lhsFn=x=>cval(C,x);
+    } else if(type==='compare'){
+      const c=pickRoot(used,-5,5), k=rnd([1,2,3,-1,-2,-3]), m=rnd([1,2,3,-1,-2,-3]); const a=m+k; if(a===0) continue;
+      const r=pickRoot(used,-8,14); if(r===null) continue;
+      const b=-m*r-k*c; if(Math.abs(b)>30) continue;
+      C={k:m,num:[{p:1,q:r,pow:1}],den:[{p:1,q:c,pow:1}]};
+      disp=fracHTML(lin(a,b),factorHTML({p:1,q:c}))+' '+opHTML[op]+' '+fmt(k);
+      lhsFn=x=>(a*x+b)/(x-c)-k;
+    } else if(type==='plusk'){
+      const c=pickRoot(used,-5,5), k=rnd([1,2,3,-1,-2,-1]), r=pickRoot(used,-8,8); if(r===null) continue;
+      const B=k*(c-r); if(B===0||Math.abs(B)>20) continue;
+      C={k,num:[{p:1,q:r,pow:1}],den:[{p:1,q:c,pow:1}]};
+      disp=fracHTML(fmt(B),factorHTML({p:1,q:c}))+plusStr(k)+' '+opHTML[op]+' 0';
+      lhsFn=x=>B/(x-c)+k;
+    } else if(type==='sum'){
+      const p=pickRoot(used,-5,5), q=pickRoot(used,-5,5); if(q===null) continue;
+      const A=rnd([1,2,3,4,5,-1,-2,-3]), B=rnd([1,2,3,4,-1,-2,-3,-4]); if(A+B===0) continue;
+      const r=(A*q+B*p)/(A+B); if(!isInt(r*2)||Math.abs(r)>12) continue;
+      if([...used].some(u=>near(u,r))) continue;
+      const moved=Math.random()<0.45;
+      let rf; if(isInt(r)) rf={p:1,q:r,pow:1}; else rf={p:2,q:2*r,pow:1};
+      const kk=rf.p===1?(A+B):(A+B)/2;
+      C={k:kk,num:[rf],den:[{p:1,q:p,pow:1},{p:1,q:q,pow:1}]};
+      if(moved) disp=fracHTML(fmt(A),factorHTML({p:1,q:p}))+' '+opHTML[op]+' '+fracHTML(fmt(-B),factorHTML({p:1,q:q}));
+      else disp=fracHTML(fmt(A),factorHTML({p:1,q:p}))+(B>0?' + ':' − ')+fracHTML(fmt(Math.abs(B)),factorHTML({p:1,q:q}))+' '+opHTML[op]+' 0';
+      lhsFn=x=>A/(x-p)+B/(x-q);
+    } else {
+      used.add(0); const r1=pickRoot(used,-6,6), r2=pickRoot(used,-6,6); if(r2===null) continue;
+      const c=-(r1+r2), k=-r1*r2;
+      C={k:1,num:[{p:1,q:r1,pow:1},{p:1,q:r2,pow:1}],den:[{p:1,q:0,pow:1}]};
+      disp=X+plusStr(c)+' '+opHTML[op]+' '+fracHTML(fmt(k),X);
+      lhsFn=x=>x+c-k/x;
+    }
+    const zeros=[...new Set(C.num.map(root))], poles=[...new Set(C.den.map(root))];
+    if(zeros.some(z=>poles.some(p=>near(p,z)))) continue;
+    const crit=[...zeros,...poles].sort((a,b)=>a-b);
+    if(crit.length<2) continue;
+    IN={type,op,C,disp,lhsFn,zeros,poles,crit,signs:null,attempted:false,done:false,revealed:false,sdShown:false,sdUser:{},showGraph:false};
+    break;
+  }
+  $('iPrompt').innerHTML=IN.disp;
+  $('iStep1').hidden=IN.type==='fact';
+  const off=IN.type==='fact'?1:0;
+  $('iN2').textContent=2-off; $('iN3').textContent=3-off; $('iN4').textContent=4-off;
+  $('iS1lab').innerHTML='<span>one fraction =</span>';
+  ['iComb','iCrit','iAns'].forEach(id=>{ $(id).value=''; $(id).classList.remove('good','bad'); });
+  clearFb('iFb'); $('iWork').innerHTML='';
+  IN.solution=solveSet(IN);
+  renderSD(false); renderIneqGraph();
+}
+const sat=(v,op)=>op==='<'?v<0:op==='>'?v>0:op==='≤'?v<=0:v>=0;
+function signOf(IN,x){ return cval(IN.C,x)>0?'+':'−'; }
+function intervalTests(crit){ const t=[]; const n=crit.length; for(let i=0;i<=n;i++){ if(i===0) t.push(crit[0]-1); else if(i===n) t.push(crit[n-1]+1); else t.push((crit[i-1]+crit[i])/2); } return t; }
+function solveSet(IN){
+  const cs=IN.crit, n=cs.length, tests=intervalTests(cs), pieces=[];
+  for(let i=0;i<=n;i++){
+    pieces.push({kind:'I',lo:i?cs[i-1]:-Infinity,hi:i<n?cs[i]:Infinity,inc:sat(cval(IN.C,tests[i]),IN.op)});
+    if(i<n){ const isPole=IN.poles.some(p=>near(p,cs[i])); pieces.push({kind:'P',x:cs[i],inc:!isPole&&(IN.op==='≤'||IN.op==='≥')}); }
+  }
+  const runs=[]; let cur=null;
+  pieces.forEach(pc=>{
+    if(pc.inc){ if(!cur){ cur={lo:pc.kind==='I'?pc.lo:pc.x, lc:pc.kind==='P', hi:null, rc:false}; } cur.hi=pc.kind==='I'?pc.hi:pc.x; cur.rc=pc.kind==='P'; }
+    else if(cur){ runs.push(cur); cur=null; }
+  });
+  if(cur) runs.push(cur);
+  return runs;
+}
+function runsHTML(runs){
+  if(!runs.length) return '∅ (no solution)';
+  return runs.map(r=>{ if(near(r.lo,r.hi)) return '{'+fmt(r.lo)+'}'; return (r.lc?'[':'(')+fmt(r.lo)+', '+fmt(r.hi)+(r.rc?']':')'); }).join(' ∪ ');
+}
+function inRuns(runs,x){ return runs.some(r=>{ if(x<r.lo||x>r.hi) return false; if(x===r.lo&&!r.lc) return false; if(x===r.hi&&!r.rc) return false; return true; }); }
+function parseIntervals(s){
+  s=normTxt(s).toLowerCase().trim(); if(!s) return null;
+  if(/^(none|no solution|empty|∅|ø|\{\s*\})$/.test(s)) return [];
+  if(/^(r|ℝ|all real( numbers)?|reals|\(-inf(inity)?,\s*\+?inf(inity)?\))$/.test(s.replace(/∞/g,'inf'))) return [{lo:-Infinity,hi:Infinity,lc:false,rc:false}];
+  s=s.replace(/∞/g,'inf').replace(/\+inf/g,'inf');
+  const val=t=>{ t=t.trim(); if(/^-\s*inf(inity)?$/.test(t)) return -Infinity; if(/^inf(inity)?$/.test(t)) return Infinity; return parseNum(t); };
+  const out=[]; let rest=s;
+  const re=/([\(\[])\s*([^,\[\]\(\)\{\}]+?)\s*,\s*([^,\[\]\(\)\{\}]+?)\s*([\)\]])|\{\s*([^\}]+)\s*\}/g; let m;
+  while((m=re.exec(s))){
+    if(m[5]!==undefined){ for(const part of m[5].split(',')){ const v=val(part); if(!isFinite(v)) return null; out.push({lo:v,hi:v,lc:true,rc:true}); } }
+    else { const lo=val(m[2]), hi=val(m[3]); if(isNaN(lo)||isNaN(hi)||lo>hi) return null; out.push({lo,hi,lc:m[1]==='['&&isFinite(lo),rc:m[4]===']'&&isFinite(hi)}); }
+    rest=rest.replace(m[0],' ');
+  }
+  if(rest.replace(/[\s,]|u|∪|or|and/g,'').length) return null;
+  return out.length?out:null;
+}
+function sameSet(user,truth,crit){
+  const pts=new Set();
+  crit.forEach(c=>{ [0,1e-6,-1e-6,0.3,-0.3,0.7,-0.7,0.05,-0.05].forEach(d=>pts.add(c+d)); });
+  for(let i=0;i<crit.length-1;i++){ for(const f of [0.1,0.25,0.5,0.75,0.9]) pts.add(crit[i]+(crit[i+1]-crit[i])*f); }
+  [-1e6,-1000,-50,50,1000,1e6].forEach(v=>pts.add(v)); [1,2,5,10,25].forEach(d=>{ pts.add(crit[0]-d); pts.add(crit[crit.length-1]+d); });
+  user.forEach(r=>{ [r.lo,r.hi].forEach(v=>{ if(isFinite(v)) [0,1e-6,-1e-6].forEach(d=>pts.add(v+d)); }); });
+  for(const x of pts) if(inRuns(user,x)!==inRuns(truth,x)) return false;
+  return true;
+}
+function renderSD(show){
+  const box=$('iSDbox');
+  if(!show&&!IN.sdShown){ box.innerHTML='<p class="hint">Get the critical values right, then the number line appears here.</p>'; $('iSDkey').hidden=true; return; }
+  IN.sdShown=true; $('iSDkey').hidden=false;
+  const cs=IN.crit; let h='<div class="sdwrap"><div class="sd">';
+  for(let i=0;i<=cs.length;i++){
+    const s=IN.sdUser['i'+i]||''; h+='<div class="sdi"><button type="button" data-k="i'+i+'" class="'+(s==='+'?'p':s==='−'?'m':'')+'" aria-label="sign of interval '+(i+1)+'">'+(s||'?')+'</button><span class="v"></span></div>';
+    if(i<cs.length){ const c=IN.sdUser['c'+i]||''; h+='<div class="sdc"><button type="button" data-k="c'+i+'" aria-label="critical value '+fmt(cs[i])+'">'+(c==='0'?'0':c==='u'?'✕':'?')+'</button><span class="v">'+fmt(cs[i])+'</span></div>'; }
+  }
+  h+='</div></div>';
+  box.innerHTML=h;
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.k, cur=IN.sdUser[k]||'';
+    if(k[0]==='i') IN.sdUser[k]=cur===''?'+':cur==='+'?'−':'';
+    else IN.sdUser[k]=cur===''?'0':cur==='0'?'u':'';
+    renderSD(true);
+  });
+}
+function sdTruth(){ const cs=IN.crit, t=intervalTests(cs), out={}; t.forEach((x,i)=>out['i'+i]=signOf(IN,x)); cs.forEach((c,i)=>out['c'+i]=IN.poles.some(p=>near(p,c))?'u':'0'); return out; }
+function renderIneqGraph(){
+  const P=IPL; P.clear();
+  const cs=IN.crit; let x0=Math.min(...cs,0)-3, x1=Math.max(...cs,0)+3; if(x1-x0<14){ const c=(x0+x1)/2; x0=c-7; x1=c+7; }
+  P.w={x0,x1,y0:-8,y1:8};
+  P.grid(niceStep(x1-x0,14),2);
+  $('iGHint').hidden=IN.showGraph;
+  if(!IN.showGraph) return;
+  IN.poles.forEach(v=>P.vline(v,'as'));
+  P.curve(x=>cval(IN.C,x),'curve',IN.poles);
+  const y0=P.sy(0);
+  IN.solution.forEach(r=>{
+    const a=Math.max(r.lo,x0), b=Math.min(r.hi,x1);
+    if(b>=a) P.el('line',{x1:P.sx(a),x2:P.sx(b),y1:y0,y2:y0,class:'shade'});
+    if(isFinite(r.lo)&&r.lo>=x0) P.el('circle',{cx:P.sx(r.lo),cy:y0,r:6,class:r.lc?'dotc':'doto'});
+    if(isFinite(r.hi)&&r.hi<=x1&&!near(r.hi,r.lo)) P.el('circle',{cx:P.sx(r.hi),cy:y0,r:6,class:r.rc?'dotc':'doto'});
+  });
+}
+function combinedHTML(IN){ return fracHTML(prodHTML(IN.C.k,IN.C.num),prodHTML(1,IN.C.den)); }
+function ineqWork(){
+  const I=IN, C=I.C; let h='';
+  let s=1;
+  if(I.type!=='fact'){
+    h+='<h4>'+(s++)+'. Get 0 on one side and combine</h4>';
+    if(I.type==='compare'||I.type==='plusk'){ h+='<p>Subtract the number, then write it over the common denominator '+factorHTML(C.den[0])+'.</p>'; }
+    else if(I.type==='sum'){ h+='<p>'+(I.disp.indexOf(' 0')<0?'Move the right fraction to the left side (subtract it). ':'')+'Common denominator '+factorHTML(C.den[0])+factorHTML(C.den[1])+': multiply each top by the factor it’s missing, then add the tops.</p>'; }
+    else h+='<p>Subtract the fraction and use the common denominator '+X+'. Don’t multiply both sides by '+X+': it could be negative.</p>';
+    h+='<div class="mrow"><span>'+combinedHTML(I)+'</span><span>'+opHTML[I.op]+' 0</span></div>';
+    if(C.k<0&&I.type!=='fact') h+='<p class="hint">A negative number in front is fine. It just flips every sign in the diagram.</p>';
+  }
+  h+='<h4>'+(s++)+'. Critical values</h4><p>Top = 0: <b>'+(I.zeros.map(v=>'x = '+fmt(v)).join(', '))+'</b> (the fraction is 0 there). Bottom = 0: <b>'+(I.poles.map(v=>'x = '+fmt(v)).join(', '))+'</b> (undefined, never included).</p>';
+  const cs=I.crit, tests=intervalTests(cs), T=sdTruth();
+  h+='<h4>'+(s++)+'. Sign diagram</h4><div class="tw"><table><tr><th>Interval</th><th>Test x</th><th>Sign</th></tr>';
+  for(let i=0;i<=cs.length;i++){ const lo=i?fmt(cs[i-1]):'−∞', hi=i<cs.length?fmt(cs[i]):'∞'; h+='<tr><td class="math">('+lo+', '+hi+')</td><td class="math">'+fmt(tests[i])+'</td><td class="math" style="color:'+(T['i'+i]==='+'?'var(--plus)':'var(--minus)')+';font-weight:700">'+T['i'+i]+'</td></tr>'; }
+  h+='</table></div>';
+  const sq=[...C.num,...C.den].filter(f=>(f.pow||1)%2===0);
+  if(sq.length) h+='<p class="note">'+sq.map(f=>factorHTML({...f,pow:1})).join(', ')+' is squared, so it’s never negative. The sign does NOT change at x = '+sq.map(f=>fmt(root(f))).join(', ')+'. Odd powers flip the sign; even powers don’t.</p>';
+  h+='<h4>'+(s++)+'. Pick the intervals</h4><p>We want '+(I.op==='<'||I.op==='≤'?'negative':'positive')+(I.op.length&&(I.op==='≤'||I.op==='≥')?' or zero':'')+'. '+((I.op==='≤'||I.op==='≥')?'Include the zeros of the top with [ ]. ':'Strict inequality, so no endpoints are included. ')+'Undefined points always get ( ).</p>';
+  h+='<p><b>Answer: '+runsHTML(I.solution)+'</b></p>';
+  $('iWork').innerHTML=h;
+}
+['iComb','iCrit','iAns'].forEach(id=>$(id).addEventListener('input',()=>$(id).classList.remove('good','bad')));
+$('iCheck').onclick=()=>{
+  const I=IN, res=[]; let msgs=[];
+  if(I.type!=='fact'){
+    const raw=$('iComb').value.trim(); let ok=false;
+    if(raw){ try{ const u=compile(raw), g=x=>cval(I.C,x); const r=SAMPLE.map(x=>u(x)/g(x)).filter(v=>fin(v)); ok=r.length>5&&r[0]>0&&r.every(v=>near(v,r[0],1e-6*Math.max(1,r[0]))); if(!ok&&sameFn(x=>-u(x),g)) msgs.push('Step 1 has the opposite sign: subtract the right side from the left, not the other way round.'); else if(!ok) msgs.push('Step 1 doesn’t match yet. Check the common denominator.'); }catch(e){ msgs.push('Step 1: '+e.message); } }
+    else msgs.push('Fill in step 1.');
+    res.push(mark($('iComb'),ok));
+  }
+  const critOK=mark($('iCrit'),sameList(parseList($('iCrit').value),I.crit)); res.push(critOK);
+  if(critOK&&!I.sdShown){ renderSD(true); msgs.push('Critical values are right. Now fill in the sign diagram.'); res.push(false); }
+  else if(I.sdShown){
+    const T=sdTruth(); let all=true;
+    $('iSDbox').querySelectorAll('button').forEach(b=>{ const ok=(I.sdUser[b.dataset.k]||'')===T[b.dataset.k]; b.classList.remove('good','bad'); b.classList.add(ok?'good':'bad'); if(!ok) all=false; });
+    res.push(all); if(!all) msgs.push('Some of the sign diagram is off (red rings).');
+  } else res.push(false);
+  const raw=$('iAns').value.trim(); let ansOK=false;
+  if(raw){ const u=parseIntervals(raw); if(!u) msgs.push('I couldn’t read the interval notation. Try a form like (-inf, 4) U [2, 13).'); else ansOK=sameSet(u,I.solution,I.crit); }
+  res.push(mark($('iAns'),ansOK));
+  const ok=res.every(Boolean);
+  if(!I.attempted&&raw){ I.attempted=true; record('in',ok); }
+  if(ok){ I.done=true; I.showGraph=true; fb('iFb','good','Correct. The graph shows the solution set in green.'); ineqWork(); renderIneqGraph(); }
+  else fb('iFb','bad',msgs.length?msgs.join(' '):'Not yet. Red boxes need another look.');
+};
+$('iShow').onclick=()=>{ if(!IN.attempted){ IN.attempted=true; record('in',false); } IN.showGraph=true; IN.sdUser=sdTruth(); renderSD(true); ineqWork(); renderIneqGraph(); };
+$('iNext').onclick=genIneq; $('iKind').onchange=genIneq;
+
+const PPL=new Plot($('pSvg'));
+let PF=null;
+function genPF(){
+  const sel=$('pKind').value;
+  for(let t=0;t<5000;t++){
+    const proper=sel==='proper'?true:(sel==='div'?false:Math.random()<0.3);
+    const half=Math.random()<0.3;
+    const f1=half?{p:2,q:rnd([1,-1,3,-3,5])}:{p:1,q:ri(-5,5)};
+    const f2={p:1,q:ri(-5,5)};
+    if(near(root(f1),root(f2))) continue;
+    const D=pmul([-f1.q,f1.p],[-f2.q,f2.p]);
+    const A=rnd([1,2,3,4,5,-1,-2,-3,-4]), B=rnd([1,2,3,4,-1,-2,-3,-5]);
+    const R=padd(pscale([-f2.q,f2.p],A),pscale([-f1.q,f1.p],B));
+    const Q=proper?[0]:[ri(-4,4),rnd([1,2,-1,3,2])];
+    const N=padd(pmul(Q,D),R);
+    if(!N.every(isInt)) continue;
+    if(N.some(v=>Math.abs(v)>40)) continue;
+    const cross=pdeg(R)===1&&!near(R[1],0)?-R[0]/R[1]:null;
+    PF={proper,f1,f2,D,A,B,R,Q,N,cross,attempted:false,done:false,showGraph:false};
+    break;
+  }
+  const F=PF;
+  const tmpl=(F.proper?'':'<span style="white-space:nowrap">(<i>a</i>'+X+' + <i>b</i>) +</span>')+fracHTML('<i>A</i>',factorHTML(F.f1))+'<span>+</span>'+fracHTML('<i>B</i>',factorHTML(F.f2));
+  $('pPrompt').innerHTML=fracHTML(polyHTML(F.N),polyHTML(F.D))+'<span>=</span>'+tmpl;
+  $('pStepQ').hidden=F.proper; $('pStepX').hidden=F.proper;
+  $('pN2').textContent=F.proper?'1':'2'; $('pN3').textContent='3';
+  ['pQ','pA','pB','pX'].forEach(id=>{ $(id).value=''; $(id).classList.remove('good','bad'); });
+  clearFb('pFb'); $('pWork').innerHTML='';
+  renderPF();
+}
+function renderPF(){
+  const P=PPL, F=PF; P.clear();
+  const rs=[root(F.f1),root(F.f2)]; if(F.cross!==null) rs.push(F.cross);
+  let x0=Math.min(...rs,0)-4, x1=Math.max(...rs,0)+4; if(x1-x0<14){ const c=(x0+x1)/2; x0=c-7; x1=c+7; }
+  let M=10; if(!F.proper){ const ends=[x0,x1].map(x=>Math.abs(peval(F.Q,x))); M=Math.max(10,...ends)*1.1; } M=Math.min(M,40);
+  P.w={x0,x1,y0:-M,y1:M}; P.grid(niceStep(x1-x0,14),niceStep(2*M,10));
+  if(!F.showGraph) return;
+  [root(F.f1),root(F.f2)].forEach(v=>P.vline(v,'as'));
+  if(F.proper) P.el('line',{x1:0,x2:P.W,y1:P.sy(0),y2:P.sy(0),class:'as'});
+  else P.curve(x=>peval(F.Q,x),'as');
+  P.curve(x=>peval(F.N,x)/peval(F.D,x),'curve',[root(F.f1),root(F.f2)]);
+  if(F.cross!==null&&!F.proper){ const y=peval(F.Q,F.cross); P.el('circle',{cx:P.sx(F.cross),cy:P.sy(y),r:6,class:'dot'}); const t=P.el('text',{x:P.sx(F.cross)+8,y:P.sy(y)-10,class:'ptl'}); t.textContent='x = '+fmt(F.cross); }
+}
+function divisionHTML(Nr,Dr,div){
+  let h='<div class="tw"><table><tr><th>Step</th><th>Work</th></tr>';
+  div.steps.forEach((s,i)=>{
+    const cur=s.before, ld=pdeg(cur);
+    h+='<tr><td>'+(i+1)+'</td><td class="math">'+termHTML(cur[ld],ld)+' ÷ '+termHTML(Dr[pdeg(Dr)],pdeg(Dr))+' = <b>'+termHTML(s.c,s.pw)+'</b><br>multiply: '+termHTML(s.c,s.pw)+' · ('+polyHTML(Dr)+') = '+polyHTML(s.sub)+'<br>subtract: ('+polyHTML(cur)+') − ('+polyHTML(s.sub)+') = '+polyHTML(s.rem)+'</td></tr>';
+  });
+  return h+'</table></div>';
+}
+function pfWork(){
+  const F=PF; let h=''; let s=1;
+  const r1=root(F.f1), r2=root(F.f2);
+  const f1v=x=>F.f1.p*x-F.f1.q, f2v=x=>F.f2.p*x-F.f2.q;
+  if(!F.proper){
+    const div=pdiv(F.N,F.D);
+    h+='<h4>'+(s++)+'. Long division</h4><p>Divide ('+polyHTML(F.N)+') by ('+polyHTML(F.D)+'). Write in a 0 for any missing power.</p>'+divisionHTML(F.N,F.D,div);
+    h+='<p>Quotient <b>'+polyHTML(div.q)+'</b>, remainder <b>'+polyHTML(div.r)+'</b>:</p><div class="mrow"><span>'+fracHTML(polyHTML(F.N),polyHTML(F.D))+'</span><span>= '+polyHTML(F.Q)+' +</span><span>'+fracHTML(polyHTML(F.R),polyHTML(F.D))+'</span></div>';
+  }
+  h+='<h4>'+(s++)+'. Factor the denominator</h4><p class="math">'+polyHTML(F.D)+' = '+factorHTML(F.f1)+factorHTML(F.f2)+'</p>';
+  h+='<h4>'+(s++)+'. Set up</h4><div class="mrow"><span>'+fracHTML(polyHTML(F.R),factorHTML(F.f1)+factorHTML(F.f2))+'</span><span>=</span><span>'+fracHTML('<i>A</i>',factorHTML(F.f1))+'</span><span>+</span><span>'+fracHTML('<i>B</i>',factorHTML(F.f2))+'</span></div>';
+  h+='<p>Multiply through by the denominator:</p><p class="math">'+polyHTML(F.R)+' = <i>A</i>'+factorHTML(F.f2)+' + <i>B</i>'+factorHTML(F.f1)+'</p>';
+  h+='<h4>'+(s++)+'. Find A and B</h4>';
+  h+='<p>Let <b>x = '+fmt(r1)+'</b> (makes '+factorHTML(F.f1)+' = 0, so the B term vanishes): <span class="math">'+fmt(peval(F.R,r1))+' = <i>A</i>('+fmt(f2v(r1))+')</span> → <b>A = '+fmt(F.A)+'</b></p>';
+  h+='<p>Let <b>x = '+fmt(r2)+'</b> (makes '+factorHTML(F.f2)+' = 0, so the A term vanishes): <span class="math">'+fmt(peval(F.R,r2))+' = <i>B</i>('+fmt(f1v(r2))+')</span> → <b>B = '+fmt(F.B)+'</b></p>';
+  const sgn=v=>v<0?' − ':' + ';
+  h+='<h4>'+(s++)+'. Answer</h4><div class="mrow"><span>'+fracHTML(polyHTML(F.N),polyHTML(F.D))+'</span><span>=</span>'+(F.proper?'':'<span>('+polyHTML(F.Q)+')'+sgn(F.A)+'</span>')+'<span>'+(F.proper&&F.A<0?'−':'')+fracHTML(fmt(Math.abs(F.A)),factorHTML(F.f1))+'</span><span>'+sgn(F.B)+'</span><span>'+fracHTML(fmt(Math.abs(F.B)),factorHTML(F.f2))+'</span></div>';
+  h+='<h4>'+(s++)+'. Check by recombining</h4><p class="math">'+fmt(F.A)+factorHTML(F.f2)+' '+(F.B<0?'−':'+')+' '+fmt(Math.abs(F.B))+factorHTML(F.f1)+' = '+polyHTML(F.R)+' ✓'+(F.proper?'':' (the remainder), and ('+polyHTML(F.Q)+')('+polyHTML(F.D)+') + ('+polyHTML(F.R)+') = '+polyHTML(F.N)+' ✓')+'</p>';
+  if(!F.proper){
+    h+='<h4>'+(s++)+'. Asymptotes and crossing</h4><p>Vertical asymptotes x = '+fmt(r1)+' and x = '+fmt(r2)+'. Oblique asymptote <b>y = '+polyHTML(F.Q)+'</b>, the quotient, so no extra division is needed.</p>';
+    h+=F.cross!==null?'<p>The graph is on the asymptote when the fraction part is 0, so the remainder must be 0: <span class="math">'+polyHTML(F.R)+' = 0</span> → <b>x = '+fmt(F.cross)+'</b>.</p>':'<p>The remainder is a nonzero constant, so the fraction part is never 0. The graph <b>never</b> crosses its oblique asymptote.</p>';
+  }
+  $('pWork').innerHTML=h;
+}
+['pQ','pA','pB','pX'].forEach(id=>$(id).addEventListener('input',()=>$(id).classList.remove('good','bad')));
+$('pCheck').onclick=()=>{
+  const F=PF, res=[], msgs=[];
+  if(!F.proper){ let ok=false; const raw=$('pQ').value.trim(); if(raw){ try{ ok=sameFn(compile(raw),x=>peval(F.Q,x)); }catch(e){ msgs.push('Quotient: '+e.message); } } res.push(mark($('pQ'),ok)); }
+  const aOK=mark($('pA'),numEq($('pA').value,F.A)), bOK=mark($('pB'),numEq($('pB').value,F.B)); res.push(aOK,bOK);
+  if(!aOK&&!bOK&&numEq($('pA').value,F.B)&&numEq($('pB').value,F.A)) msgs.push('A and B are swapped. A goes with '+factorHTML(F.f1)+'.');
+  let bonus='';
+  if(!F.proper&&$('pX').value.trim()){ const v=$('pX').value; const ok=F.cross===null?isNone(v):numEq(v,F.cross); mark($('pX'),ok); bonus=ok?' Bonus correct too.':' The bonus isn’t right yet.'; }
+  const ok=res.every(Boolean);
+  if(!F.attempted){ F.attempted=true; record('pf',ok); }
+  if(ok){ F.done=true; F.showGraph=true; fb('pFb','good','Correct.'+bonus); pfWork(); renderPF(); }
+  else fb('pFb','bad',res.filter(Boolean).length+' of '+res.length+' right. '+msgs.join(' ')+bonus);
+};
+$('pShow').onclick=()=>{ if(!PF.attempted){ PF.attempted=true; record('pf',false); } PF.showGraph=true; pfWork(); renderPF(); };
+$('pNext').onclick=genPF; $('pKind').onchange=genPF;
+
+const HASH={in:'inequalities',pf:'partial-fractions'};
+function setMod(m,push){ if(!HASH[m]) m='in'; document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mod===m?'true':'false')); document.querySelectorAll('.mod').forEach(s=>s.hidden=s.id!=='m-'+m); if(push){ try{ history.replaceState(null,'','#'+HASH[m]); }catch(e){} } }
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setMod(b.dataset.mod,true));
+function fromHash(){ const h=location.hash.replace('#',''); setMod(Object.keys(HASH).find(k=>HASH[k]===h)||'in',false); }
+window.addEventListener('hashchange',fromHash);
+
+genIneq(); genPF(); paintStats(); fromHash();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Fun with FBDs — Answer Key",
+  "subject": "physics",
+  "unit": "Forces · Free-body diagrams",
+  "kind": "answer key",
+  "blurb": "Worked answers for the cartoon-character FBD worksheet: which forces cancel and what the net force is.",
+  "file": "physics/fbd-answer-key.html",
+  "unit_order": 40
+ },
+ {
+  "title": "Kinematics Study Guide",
+  "subject": "physics",
+  "unit": "Unit 2B · Kinematics",
+  "kind": "notes",
+  "blurb": "Motion graphs, picking the right kinematic equation, free fall and cliff problems, plus a 14-question practice test with a key.",
+  "file": "physics/kinematics-study-guide.html",
+  "unit_order": 20
+ },
+ {
+  "title": "Vectors & Projectile Motion Study Guide",
+  "subject": "physics",
+  "unit": "Unit 3 · Vectors & projectiles",
+  "kind": "notes",
+  "blurb": "Splitting vectors into parts, the horizontal/vertical table for projectiles, two worked examples and a practice test.",
+  "file": "physics/vectors-projectiles-study-guide.html",
+  "unit_order": 30
+ },
+ {
+  "title": "Atomic Structure Study Guide",
+  "subject": "chemistry",
+  "unit": "Module 3 · Atomic structure",
+  "kind": "notes",
+  "blurb": "Atomic models from Dalton to the electron cloud, the experiments behind them, isotopes and average atomic mass, with practice questions.",
+  "file": "chemistry/atomic-structure-study-guide.html",
+  "unit_order": 3
+ }
+]

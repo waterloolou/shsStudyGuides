@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unit 1 Study Guide: Metrics, Measurement &amp; Uncertainty</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<style>
+  :root {
+    --bg: var(--paper);
+    --bg-card: var(--card);
+    --text: var(--ink);
+    --text-soft: var(--muted);
+    --accent: var(--blue);
+    --accent-soft: var(--blue-soft);
+    --border: var(--line);
+    --code-bg: var(--paper-2);
+    --answer-bg: var(--card);
+    --answer-border: var(--line);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--f-body);
+    font-size: 17px;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 max(1.1rem, env(safe-area-inset-right, 0px)) 4rem max(1.1rem, env(safe-area-inset-left, 0px)); }
+
+  header.top {
+    padding: 2rem 0 1.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 4px; }
+  header.top h1 { font-family: var(--f-head); font-weight: 600; font-size: clamp(30px, 6vw, 40px); line-height: 1.15; margin: 0 0 0.4rem; }
+  header.top p.lede { color: var(--text-soft); margin: 0; font-size: 1rem; }
+
+  nav.jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0; }
+  nav.jump a {
+    font-size: 0.85rem; color: var(--ink); text-decoration: none;
+    background: var(--card); border: 1px solid var(--line);
+    padding: 0.3rem 0.7rem; border-radius: 3px; white-space: nowrap;
+  }
+  nav.jump a:hover { border-color: var(--blue); color: var(--blue); }
+
+  section { margin: 2.5rem 0; }
+  h2 { font-family: var(--f-head); font-weight: 600; font-size: 25px; margin-bottom: 0.9rem; padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
+  h3 { font-family: var(--f-head); font-weight: 600; font-size: 19px; margin: 1.4rem 0 0.5rem; color: var(--text); }
+  p { margin: 0.6rem 0; }
+  .soft { color: var(--text-soft); }
+
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 3px; padding: 1rem 1.2rem; margin: 0.9rem 0; }
+
+  table { border-collapse: collapse; width: 100%; margin: 0.8rem 0; font-size: 0.95rem; background: var(--card); }
+  th, td { border: 1px solid var(--border); padding: 0.5rem 0.7rem; text-align: left; }
+  th { background: var(--paper-2); }
+  .tablewrap { overflow-x: auto; }
+
+  code, .eq { background: var(--code-bg); padding: 0.1rem 0.4rem; border-radius: 3px; font-family: var(--f-mono); font-size: 0.9em; }
+  .eqblock { background: var(--code-bg); padding: 0.8rem 1rem; border-radius: 3px; font-family: var(--f-mono); font-size: 0.92em; overflow-x: auto; margin: 0.7rem 0; }
+
+  ol.steps > li, ul.tight > li { margin: 0.35rem 0; }
+  .divider { border: none; border-top: 1px dashed var(--border); margin: 3rem 0; }
+
+  .qlist { margin: 0; padding-left: 1.3rem; }
+  .qlist > li { margin: 1.1rem 0; }
+  .sub { margin: 0.4rem 0 0.4rem 1.2rem; padding-left: 1rem; }
+  .sub > li { margin: 0.3rem 0; }
+
+  details.answer { margin-top: 0.5rem; background: var(--answer-bg); border: 1px solid var(--answer-border); border-left: 3px solid var(--blue); border-radius: 0; padding: 0.5rem 0.9rem; }
+  details.answer summary { cursor: pointer; font-weight: 600; font-size: 0.9rem; color: var(--blue); }
+  details.answer[open] summary { margin-bottom: 0.5rem; }
+  details.answer .work { font-size: 0.95rem; }
+
+  .backtotop { display: inline-block; margin-top: 2.5rem; font-size: 0.85rem; color: var(--accent); text-decoration: none; }
+
+  @media print {
+    details.answer { break-inside: avoid; }
+    nav.jump, .backtotop, .site-bar { display: none; }
+  }
+</style>
+</head>
+<body>
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Physics</a></nav>
+<div class="wrap">
+
+<header class="top">
+  <p class="meta">Physics · Unit 1</p>
+  <h1>Unit 1 Study Guide</h1>
+  <p class="lede">Metrics, measurement, significant figures and uncertainty</p>
+  <nav class="jump">
+    <a href="#units">Units</a>
+    <a href="#notation">Sci. notation</a>
+    <a href="#sigfigs">Sig figs</a>
+    <a href="#conversions">Conversions</a>
+    <a href="#uncertainty">Uncertainty</a>
+    <a href="#test">Practice test</a>
+  </nav>
+</header>
+
+<section id="units">
+  <h2>1. Fundamental &amp; derived units</h2>
+  <p>A <strong>base (fundamental) unit</strong> measures one physical quantity directly and isn't defined in terms of any other unit. In Physics we mainly use three:</p>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Quantity</th><th>Unit name</th><th>Abbreviation</th></tr>
+    <tr><td>Length</td><td>meter</td><td>m</td></tr>
+    <tr><td>Time</td><td>second</td><td>s</td></tr>
+    <tr><td>Mass</td><td>kilogram</td><td>kg</td></tr>
+  </table>
+  </div>
+  <p>A <strong>derived unit</strong> is built by combining base units through multiplication or division. Since it's made <em>from</em> base units, its value depends entirely on them.</p>
+  <div class="card">
+    <p class="soft" style="margin-top:0;">Examples of derived units</p>
+    <ul class="tight">
+      <li>Speed: <code>m/s</code> (length ÷ time)</li>
+      <li>Acceleration: <code>m/s²</code> (speed ÷ time)</li>
+      <li>Volume: <code>m³</code> (length × length × length)</li>
+      <li>Force (Newton): <code>N = kg·m/s²</code></li>
+    </ul>
+  </div>
+</section>
+
+<section id="notation">
+  <h2>2. Scientific &amp; standard notation</h2>
+  <p><strong>Scientific notation</strong> writes a number as a value between 1 and 10, multiplied by a power of 10: <code class="eq">a × 10ⁿ</code>.</p>
+  <ul class="tight">
+    <li>Moving the decimal <strong>left</strong> to get the leading digit between 1–10 → exponent is <strong>positive</strong> (large numbers).</li>
+    <li>Moving the decimal <strong>right</strong> → exponent is <strong>negative</strong> (small numbers).</li>
+  </ul>
+  <div class="card">
+    <p class="soft" style="margin-top:0;">Worked examples</p>
+    <p><code>1.75 × 10⁴ g</code> → standard notation: move decimal 4 places right → <strong>17,500 g</strong></p>
+    <p><code>4.68 × 10⁻⁶ m</code> → move decimal 6 places left → <strong>0.00000468 m</strong></p>
+    <p><code>197,400 m</code> → scientific notation → <strong>1.974 × 10⁵ m</strong></p>
+    <p><code>0.00000520 kg</code> → scientific notation → <strong>5.20 × 10⁻⁶ kg</strong></p>
+  </div>
+</section>
+
+<section id="sigfigs">
+  <h2>3. Significant figures</h2>
+  <h3>Counting rules</h3>
+  <ul class="tight">
+    <li>All non-zero digits are significant.</li>
+    <li>Zeros <em>between</em> non-zero digits are significant (e.g., <code>1000.01</code> → 6 sig figs).</li>
+    <li>Leading zeros are never significant (e.g., <code>0.00200</code> → 3 sig figs, just the 2, 0, 0).</li>
+    <li>Trailing zeros are only significant if there's a decimal point (e.g., <code>100.</code> → 3 sig figs, but <code>100</code> → 1 sig fig, and <code>100.0</code> → 4 sig figs).</li>
+  </ul>
+  <h3>Arithmetic rules</h3>
+  <div class="card">
+    <p class="soft" style="margin-top:0;">Addition &amp; subtraction</p>
+    <p>Round your answer to the <strong>least number of decimal places</strong> among the values used.</p>
+    <p class="eqblock">263.36 cm + 236 cm = 499.36 → <strong>499 cm</strong> (236 has 0 decimal places)</p>
+  </div>
+  <div class="card">
+    <p class="soft" style="margin-top:0;">Multiplication &amp; division</p>
+    <p>Round your answer to the <strong>least number of significant figures</strong> among the values used.</p>
+    <p class="eqblock">50.5 mm × 0.15 mm = 7.575 → <strong>7.6 mm²</strong> (0.15 has 2 sig figs)</p>
+  </div>
+  <p class="soft">This is the same rounding logic behind <strong>absolute uncertainty</strong> below: precision can only ever be as good as your least-precise piece of information.</p>
+</section>
+
+<section id="conversions">
+  <h2>4. Metric conversions &amp; the factor-label method</h2>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Prefix</th><th>Symbol</th><th>Multiplier</th></tr>
+    <tr><td>kilo</td><td>k</td><td>× 1000</td></tr>
+    <tr><td>(base unit)</td><td>m, s, g, W, V…</td><td>× 1</td></tr>
+    <tr><td>centi</td><td>c</td><td>× 0.01</td></tr>
+    <tr><td>milli</td><td>m</td><td>× 0.001</td></tr>
+  </table>
+  </div>
+  <p><strong>Factor-label method:</strong> multiply your starting value by conversion fractions arranged so unwanted units cancel diagonally, leaving only the units you want.</p>
+  <div class="card">
+    <p class="soft" style="margin-top:0;">Worked example: speed conversion</p>
+    <p class="eqblock">10.44 m/s × (1 mi / 1609 m) × (3600 s / 1 hr) = 23.4 mi/hr</p>
+    <p>Check: m cancels with m, s cancels with s → left with mi/hr. ✓</p>
+  </div>
+  <h3>Squared &amp; cubed units (the tricky part)</h3>
+  <p>When a unit is squared or cubed (like mi/hr² or cm³), the <em>conversion factor itself</em> must be squared or cubed too, not just applied once.</p>
+  <div class="card">
+    <p class="eqblock">43,200 mi/hr² × (1609 m/1 mi) × (1 hr/3600 s)² ≈ 5.36 m/s²</p>
+    <p class="soft" style="margin-top:0.5rem;">The time conversion is squared, since hr² needs to become s². A single conversion factor only cancels one power of the unit.</p>
+  </div>
+</section>
+
+<section id="uncertainty">
+  <h2>5. Absolute uncertainty</h2>
+  <p>When reading any analog instrument (ruler, graduated cylinder, thermometer…), record <strong>every digit you're certain of, plus one estimated digit</strong> past the smallest marked division.</p>
+  <div class="card">
+    <p class="soft" style="margin-top:0;">Rule</p>
+    <p class="eqblock">Absolute uncertainty = ± ½ the smallest division on the instrument</p>
+  </div>
+  <div class="card">
+    <p class="soft" style="margin-top:0;">Worked example</p>
+    <ol class="steps">
+      <li>Certain digits: 2.3 cm</li>
+      <li>Estimated digit: 2/10ths of the way to the next mark → 2.32 cm</li>
+      <li>Smallest division = 0.1 cm → half of that = 0.05 cm</li>
+      <li>Recorded measurement: <strong>2.32 ± 0.05 cm</strong></li>
+    </ol>
+  </div>
+  <h3>Rounding the uncertainty</h3>
+  <ul class="tight">
+    <li>Round the uncertainty itself to <strong>1 significant figure</strong> (it's an estimate of doubt, not a precise value).</li>
+    <li>Then round your measurement to <strong>match the same decimal place</strong> as the rounded uncertainty.</li>
+  </ul>
+  <p class="soft">Example: uncertainty 0.0473 → rounds to 0.05; a measurement of 2.3184 then rounds to 2.32, giving 2.32 ± 0.05.</p>
+</section>
+
+<hr class="divider" id="test">
+
+<section>
+  <h2>Practice test</h2>
+  <p class="soft">Try each question, then click "Show answer" to check your work.</p>
+
+  <ol class="qlist">
+    <li>
+      Name the fundamental unit (name <em>and</em> abbreviation) for: (a) length, (b) time, (c) mass.
+      <details class="answer"><summary>Show answer</summary>
+        <div class="work">(a) meter, m &nbsp; (b) second, s &nbsp; (c) kilogram, kg</div>
+      </details>
+    </li>
+    <li>
+      In your own words, how are base units and derived units related?
+      <details class="answer"><summary>Show answer</summary>
+        <div class="work">Derived units are built by combining (multiplying/dividing) base units, e.g., speed (m/s) is length divided by time.</div>
+      </details>
+    </li>
+    <li>
+      Rewrite in standard notation:
+      <ol class="sub" type="a">
+        <li><code>2.03 × 10³ mL</code></li>
+        <li><code>6.15 × 10⁻⁵ g</code></li>
+      </ol>
+      <details class="answer"><summary>Show answer</summary>
+        <div class="work">(a) 2030 mL &nbsp; (b) 0.0000615 g</div>
+      </details>
+    </li>
+    <li>
+      Rewrite in scientific notation:
+      <ol class="sub" type="a">
+        <li>84,200 m</li>
+        <li>0.000406 kg</li>
+      </ol>
+      <details class="answer"><summary>Show answer</summary>
+        <div class="work">(a) 8.42 × 10⁴ m &nbsp; (b) 4.06 × 10⁻⁴ kg</div>
+      </details>
+    </li>
+    <li>
+      How many significant figures are in each?
+      <ol class="sub" type="a">
+        <li>30.070</li>
+        <li>0.00450</li>
+        <li>2000</li>
+        <li>200.</li>
+      </ol>
+      <details class="answer"><summary>Show answer</summary>
+        <div class="work">(a) 5 &nbsp; (b) 3 &nbsp; (c) 1 &nbsp; (d) 3</div>
+      </details>
+    </li>
+    <li>
+      Solve, using correct sig fig rules:
+      <ol class="sub" type="a">
+        <li>145.20 cm + 12.4 cm =</li>
+        <li>892 mL − 15.35 mL =</li>
+        <li>62.5 mm × 1.2 mm =</li>
+        <li>18.00 m³ ÷ 3.00 m =</li>
+      </ol>
+      <details class="answer"><summary>Show answer</summary>
+        <div class="work">
+          (a) 157.6 cm (least decimal places: 1) <br>
+          (b) 877 mL (least decimal places: 0) <br>
+          (c) 75 mm² (least sig figs: 2) <br>
+          (d) 6.00 m² (least sig figs: 3)
+        </div>
+      </details>
+    </li>
+    <li>
+      Record the conversion factors:
+      <ol class="sub" type="a">
+        <li>1 km = ___ m</li>
+        <li>1 g = ___ mg</li>
+        <li>1 kW = ___ W</li>
+        <li>1 MV = ___ V</li>
+      </ol>
+      <details class="answer"><summary>Show answer</summary>
+        <div class="work">(a) 1000 m &nbsp; (b) 1000 mg &nbsp; (c) 1000 W &nbsp; (d) 1,000,000 V</div>
+      </details>
+    </li>
+    <li>
+      A moving truck is loaded with 8,150 lb of furniture. What is this mass in kilograms? (Use 2.2 lb = 1 kg)
+      <details class="answer"><summary>Show answer</summary>
+        <div class="work">8150 lb × (1 kg / 2.2 lb) ≈ <strong>3705 kg</strong></div>
+      </details>
+    </li>
+    <li>
+      A commercial airliner cruises at an altitude of 11.0 km. What is this altitude in miles? (Use 1 mi = 1609 m)
+      <details class="answer"><summary>Show answer</summary>
+        <div class="work">11.0 km = 11,000 m → 11,000 m × (1 mi / 1609 m) ≈ <strong>6.84 mi</strong></div>
+      </details>
+    </li>
+    <li>
+      Lake Tahoe covers a surface area of 191 mi². What is this area in square kilometers? (Use 1 mi = 1.609 km)
+      <details class="answer"><summary>Show answer</summary>
+        <div class="work">191 mi² × (1.609 km / 1 mi)² = 191 × 2.589 ≈ <strong>494 km²</strong> (remember to square the conversion factor)</div>
+      </details>
+    </li>
+    <li>
+      A go-kart is said to accelerate at 21,600 mi/hr². Convert this to m/s². (Use 1 mi = 1609 m)
+      <details class="answer"><summary>Show answer</summary>
+        <div class="work">21,600 mi/hr² × (1609 m/1 mi) × (1 hr/3600 s)² ≈ <strong>2.68 m/s²</strong></div>
+      </details>
+    </li>
+    <li>
+      You're told a cyclist was riding at a "highway speed" of 2.0 m/s. Use the factor-label method to convert this to mi/hr, and state whether the claim is reasonable.
+      <details class="answer"><summary>Show answer</summary>
+        <div class="work">2.0 m/s × (1 mi/1609 m) × (3600 s/1 hr) ≈ <strong>4.5 mi/hr</strong>. That's walking pace, not highway speed, so the claim is <strong>not</strong> reasonable.</div>
+      </details>
+    </li>
+    <li>
+      You measure the length of a pencil with a ruler marked in mm (smallest division = 0.1 cm). You're certain of 12.6 cm and estimate the next digit as 4. Write the fully recorded measurement including absolute uncertainty.
+      <details class="answer"><summary>Show answer</summary>
+        <div class="work">
+          Measurement: 12.64 cm <br>
+          Absolute uncertainty = ½ × 0.1 cm = 0.05 cm <br>
+          Recorded as: <strong>12.64 ± 0.05 cm</strong>
+        </div>
+      </details>
+    </li>
+    <li>
+      A calculation gives an absolute uncertainty of 0.0368 with a measured value of 5.1742. Round both correctly and write the final answer.
+      <details class="answer"><summary>Show answer</summary>
+        <div class="work">Uncertainty rounds to 1 sig fig: 0.04. Measurement rounds to match (hundredths place): 5.17. Final: <strong>5.17 ± 0.04</strong></div>
+      </details>
+    </li>
+  </ol>
+
+  <a class="backtotop" href="#units">↑ Back to top</a>
+</section>
+
+</div>
+</body>
+</html>

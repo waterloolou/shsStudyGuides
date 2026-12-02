@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Unit 1 Study Guide: Metrics, Measurement & Uncertainty",
+  "subject": "physics",
+  "unit": "Unit 1 · Measurement",
+  "kind": "notes",
+  "blurb": "Base and derived units, scientific notation, sig figs, unit conversions and reading uncertainty, with a 14-question practice test.",
+  "file": "physics/unit-1-measurement-uncertainty.html",
+  "unit_order": 1
+ },
+ {
+  "title": "Measurement & Uncertainty",
+  "subject": "chemistry",
+  "unit": "Measurement & uncertainty",
+  "kind": "practice",
+  "blurb": "SI units, sig figs, random vs. systematic error, propagating uncertainty and percent error, plus a self-checking test.",
+  "file": "chemistry/measurement-uncertainty.html",
+  "unit_order": 1
+ },
+ {
+  "title": "Atomic Structure Quiz",
+  "subject": "chemistry",
+  "unit": "Module 3 · Atomic structure",
+  "kind": "quiz",
+  "blurb": "Adaptive quiz on atomic models, subatomic particles, isotopes, average atomic mass and decay that keeps steering you toward your weak sections.",
+  "file": "chemistry/atomic-structure-quiz.html",
+  "unit_order": 3
+ },
+ {
+  "title": "Atoms & Graphs Mixer",
+  "subject": "chemistry",
+  "unit": "Module 3 · Atomic structure",
+  "kind": "practice",
+  "blurb": "Interleaved practice that flips between atomic structure and math graph transformations, and repeats a skill right after you miss it.",
+  "file": "chemistry/atoms-graphs-mixer.html",
+  "unit_order": 3
+ }
+]

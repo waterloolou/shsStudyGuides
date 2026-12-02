@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Topic 4 Rational Functions</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+:root {
+  --bg: var(--paper); --grid: #ebe4d6; --surface: var(--card);
+  --accent: var(--blue); --accent-soft: var(--blue-soft); --asym: var(--red);
+  --ok: var(--green); --ok-soft: var(--green-soft); --bad: var(--red); --bad-soft: var(--red-soft);
+  --f-display: var(--f-head);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--f-body); }
+.wrap {
+  max-width: 820px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+header.top { padding-block: 28px 8px; }
+.eyebrow { font: 600 14px/1.4 var(--f-body); color: var(--muted); }
+h1 { font: 600 clamp(30px, 6vw, 42px)/1.15 var(--f-display); margin: 6px 0 10px; text-wrap: balance; }
+h2 { font: 600 26px/1.25 var(--f-display); margin: 0 0 6px; text-wrap: balance; }
+h3 { font: 600 18px/1.35 var(--f-display); margin: 0; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 62ch; }
+nav.chips {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 10px;
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+}
+nav.chips a {
+  flex: none; font: 600 14px/1 var(--f-body); color: var(--ink); text-decoration: none;
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; background: var(--card);
+}
+nav.chips a:hover, nav.chips a:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+section.topic { padding-block: 40px 8px; scroll-margin-top: 60px; display: flex; flex-direction: column; gap: 16px; }
+.topic > p.why { color: var(--muted); max-width: 62ch; }
+.notes { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.notes ul, .notes ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.label { font: 600 13px/1.3 var(--f-body); letter-spacing: .04em; text-transform: uppercase; color: var(--red); }
+.example { border-left: 3px solid var(--red); padding: 4px 0 4px 16px; display: flex; flex-direction: column; gap: 10px; }
+.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.prob { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.prob .q { display: flex; gap: 10px; align-items: baseline; }
+.prob .num { font: 500 13px/1.6 var(--f-mono); color: var(--muted); flex: none; min-width: 2.4em; }
+.prob .qtext { min-width: 0; }
+details { border-top: 1px dashed var(--line); padding-top: 10px; }
+summary {
+  cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px;
+  font: 600 15px/1 var(--f-body); color: var(--accent); padding: 8px 12px; border-radius: var(--radius);
+  background: var(--accent-soft); user-select: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; font-family: var(--f-mono); }
+details[open] summary::before { content: "−"; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sol { padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.ans { font-weight: 700; }
+.plot { width: 100%; max-width: 460px; aspect-ratio: 4 / 3; display: block; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.legend { font: 13px/1.4 var(--f-mono); color: var(--muted); }
+.sign { overflow-x: auto; }
+.sign table { border-collapse: collapse; font: 14px/1.3 var(--f-mono); background: var(--card); }
+.sign th, .sign td { border: 1px solid var(--line); padding: 6px 10px; text-align: center; white-space: nowrap; }
+.sign th { font-weight: 500; color: var(--muted); }
+.sign .pos { color: var(--ok); font-weight: 600; }
+.sign .neg { color: var(--bad); font-weight: 600; }
+.sign .pick { background: var(--hl); }
+.traps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px; }
+.trap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; font-size: 16px; min-width: 0; }
+.trap b { display: block; font-family: var(--f-display); font-weight: 600; font-size: 18px; margin-bottom: 2px; }
+.score {
+  position: sticky; top: 56px; z-index: 4;
+  display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px;
+}
+.score .tally { font: 600 20px/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.score .tally small { font: 400 14px/1 var(--f-body); color: var(--muted); margin-left: 6px; }
+.btn { font: 600 14px/1 var(--f-body); border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: var(--radius); padding: 9px 12px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mark { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+.mark .btn[aria-pressed="true"].got { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.mark .btn[aria-pressed="true"].miss { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.topic-tag { font: 600 13px/1 var(--f-body); color: var(--muted); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 8px; align-self: flex-start; }
+footer { padding-top: 40px; color: var(--muted); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Math</a></nav>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Pre-IB HL Math · Topic 4 test</div>
+    <h1>Topic 4: Rational Functions</h1>
+    <p class="lede">Asymptotes and end behavior, graph to function, partial fractions (with long division), and rational equations and inequalities. Read the notes, try each problem before opening its solution, then take the mixed test at the end.</p>
+  </header>
+
+  <nav class="chips" aria-label="Topics">
+    <a href="#asymptotes">Asymptotes</a>
+    <a href="#graphs">Graph to function</a>
+    <a href="#partial">Partial fractions</a>
+    <a href="#equations">Equations</a>
+    <a href="#inequalities">Inequalities</a>
+    <a href="#traps">Common traps</a>
+    <a href="#test">Practice test</a>
+  </nav>
+
+  <section class="topic" id="asymptotes">
+    <h2>Asymptotes, holes and end behavior</h2>
+    <p class="why">Factor first. Almost every mark on this topic comes from factoring the top and bottom completely before deciding anything.</p>
+
+    <div class="notes">
+      <div class="label">Notes</div>
+      <p>For \( f(x) = \dfrac{p(x)}{q(x)} \) with \( \deg p = n \) and \( \deg q = m \):</p>
+      <ul>
+        <li><b>Hole:</b> a factor \( (x-a) \) that cancels from top and bottom. The hole's \(y\)-value comes from plugging \(a\) into the <i>reduced</i> function.</li>
+        <li><b>Vertical asymptote:</b> \( x = a \) for each zero of the denominator that is left after cancelling.</li>
+        <li><b>Horizontal asymptote:</b>
+          \( n \lt m \Rightarrow y = 0 \); \( n = m \Rightarrow y = \dfrac{\text{leading coeff of } p}{\text{leading coeff of } q} \); \( n \gt m \Rightarrow \) none.</li>
+        <li><b>Oblique (slant) asymptote:</b> when \( n = m + 1 \). Divide; the quotient (ignore the remainder) is the line \( y = mx + b \).</li>
+        <li><b>Intercepts:</b> \(x\)-intercepts are zeros of the reduced numerator; \(y\)-intercept is \( f(0) \).</li>
+        <li><b>Near a VA:</b> an odd-power factor \( (x-a)^1 \) makes the graph go to opposite infinities on the two sides; an even power \( (x-a)^2 \) sends both sides the same way.</li>
+        <li><b>Crossing:</b> a graph can cross a horizontal or oblique asymptote (solve \( f(x) = L \)). It never crosses a vertical one.</li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <div class="label">Worked example 1</div>
+      <p>Analyze \( f(x) = \dfrac{x^2 - x - 6}{x^2 - 4} \).</p>
+      <ol class="steps">
+        <li>Factor: \( f(x) = \dfrac{(x-3)(x+2)}{(x-2)(x+2)} \).</li>
+        <li>\( (x+2) \) cancels, so there is a hole at \( x = -2 \). Reduced: \( \dfrac{x-3}{x-2} \), so \( y = \dfrac{-5}{-4} = \dfrac54 \). <b>Hole at \( \left(-2, \tfrac54\right) \).</b></li>
+        <li>VA: \( x = 2 \). HA: degrees equal, \( y = \tfrac11 = 1 \).</li>
+        <li>\(x\)-intercept \( (3, 0) \); \(y\)-intercept \( f(0) = \tfrac{-6}{-4} = \tfrac32 \).</li>
+        <li>End behavior: as \( x \to \pm\infty \), \( f(x) \to 1 \). Near \( x = 2 \): left side \( \to +\infty \), right side \( \to -\infty \).</li>
+      </ol>
+      <canvas class="plot" data-plot="ex1" aria-label="Graph of (x−3)/(x−2) with a hole at (−2, 5/4), vertical asymptote x = 2 and horizontal asymptote y = 1"></canvas>
+      <div class="legend">Dashed: asymptotes · open circle: hole · grid = 1 unit</div>
+    </div>
+
+    <div class="example">
+      <div class="label">Worked example 2: oblique asymptote</div>
+      <p>Find all asymptotes of \( g(x) = \dfrac{x^2 + 3x + 1}{x - 1} \).</p>
+      <ol class="steps">
+        <li>Top degree is one more than bottom, so expect a slant asymptote.</li>
+        <li>Divide: \( x^2 + 3x + 1 = (x-1)(x+4) + 5 \), so \( g(x) = x + 4 + \dfrac{5}{x-1} \).</li>
+        <li><b>Oblique asymptote \( y = x + 4 \)</b>, <b>VA \( x = 1 \)</b>. No horizontal asymptote.</li>
+      </ol>
+      <canvas class="plot" data-plot="ex2" aria-label="Graph of (x²+3x+1)/(x−1) with vertical asymptote x = 1 and slant asymptote y = x + 4"></canvas>
+      <div class="legend">Grid = 2 units vertically, 1 unit horizontally</div>
+    </div>
+
+    <div class="label">Practice</div>
+
+    <div class="prob">
+      <div class="q"><span class="num">A1</span><div class="qtext">Find the hole, asymptotes and intercepts of \( f(x) = \dfrac{2x^2 - 8}{x^2 - x - 6} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Factor: \( \dfrac{2(x-2)(x+2)}{(x-3)(x+2)} \). Reduced: \( \dfrac{2(x-2)}{x-3} \).</p>
+        <p>Hole at \( x = -2 \): \( \dfrac{2(-4)}{-5} = \dfrac85 \), so \( \left(-2, \tfrac85\right) \).</p>
+        <p>VA \( x = 3 \). HA \( y = \tfrac21 = 2 \).</p>
+        <p>\(x\)-intercept \( (2, 0) \). \(y\)-intercept \( f(0) = \tfrac{-8}{-6} = \tfrac43 \).</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">A2</span><div class="qtext">Find every asymptote of \( f(x) = \dfrac{x^3 - 1}{x^2 + 1} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( x^2 + 1 \) is never zero, so there is <b>no vertical asymptote</b>.</p>
+        <p>Degree 3 over degree 2, so divide: \( x^3 - 1 = x(x^2+1) - x - 1 \), giving \( f(x) = x + \dfrac{-x-1}{x^2+1} \).</p>
+        <p class="ans">Oblique asymptote \( y = x \). No HA, no VA.</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">A3</span><div class="qtext">For \( f(x) = \dfrac{3x}{x^2 - 9} \), give the asymptotes and describe the behavior on each side of each VA.</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>VA \( x = 3 \) and \( x = -3 \). HA \( y = 0 \) (bottom degree is bigger). Intercept \( (0,0) \).</p>
+        <p>Test points: \( f(2.9) = \tfrac{8.7}{-0.59} \lt 0 \), \( f(3.1) = \tfrac{9.3}{0.61} \gt 0 \). So as \( x \to 3^- \), \( f \to -\infty \); as \( x \to 3^+ \), \( f \to +\infty \).</p>
+        <p>\( f(-3.1) = \tfrac{-9.3}{0.61} \lt 0 \), \( f(-2.9) = \tfrac{-8.7}{-0.59} \gt 0 \). So as \( x \to -3^- \), \( f \to -\infty \); as \( x \to -3^+ \), \( f \to +\infty \).</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">A4</span><div class="qtext">Where does \( f(x) = \dfrac{x^2 - 4x}{x^2 - 4} \) cross its horizontal asymptote?</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Degrees are equal, so HA \( y = 1 \). Set \( f(x) = 1 \):</p>
+        <p>\( x^2 - 4x = x^2 - 4 \Rightarrow -4x = -4 \Rightarrow x = 1 \).</p>
+        <p class="ans">It crosses at \( (1, 1) \). (Check: \( \tfrac{1 - 4}{1 - 4} = 1 \).)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">A5</span><div class="qtext">Describe the behavior of \( f(x) = \dfrac{x+1}{(x-2)^2} \) near \( x = 2 \) and as \( x \to \pm\infty \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Near \( x = 2 \), the top is about \( 3 \gt 0 \) and \( (x-2)^2 \) is a tiny positive number on both sides.</p>
+        <p class="ans">\( f(x) \to +\infty \) as \( x \to 2^- \) and as \( x \to 2^+ \) (even power, same direction).</p>
+        <p>HA \( y = 0 \): as \( x \to \pm\infty \), \( f(x) \to 0 \).</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="topic" id="graphs">
+    <h2>Graph to function</h2>
+    <p class="why">Read the features off the graph, turn each into a factor, then use one known point to find the stretch \(a\).</p>
+
+    <div class="notes">
+      <div class="label">Recipe</div>
+      <ol>
+        <li>\(x\)-intercept at \( x = r \) → factor \( (x - r) \) on top. If the graph touches and turns back, use \( (x-r)^2 \).</li>
+        <li>VA at \( x = a \) → factor \( (x - a) \) on bottom. Same direction on both sides → \( (x-a)^2 \).</li>
+        <li>Hole at \( x = h \) → put \( (x - h) \) on top <i>and</i> bottom.</li>
+        <li>Write \( f(x) = a \cdot \dfrac{\text{top factors}}{\text{bottom factors}} \).</li>
+        <li>Use the HA (ratio of leading coefficients) or a known point like the \(y\)-intercept to solve for \(a\).</li>
+        <li>Check: does your function give the right HA, intercepts and hole height?</li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <div class="label">Worked example</div>
+      <p>Write an equation for the graph below: VAs at \( x = -1 \) and \( x = 3 \), \(x\)-intercepts at \( 0 \) and \( 1 \), HA \( y = 2 \).</p>
+      <canvas class="plot" data-plot="exG" aria-label="Graph with vertical asymptotes x = −1 and x = 3, horizontal asymptote y = 2, crossing the x-axis at 0 and 1"></canvas>
+      <ol class="steps">
+        <li>Top: \( x(x-1) \). Bottom: \( (x+1)(x-3) \).</li>
+        <li>\( f(x) = a \cdot \dfrac{x(x-1)}{(x+1)(x-3)} \). Degrees match, so HA is \( y = a \). The graph shows \( y = 2 \), so \( a = 2 \).</li>
+        <li class="ans">\( f(x) = \dfrac{2x(x-1)}{(x+1)(x-3)} \)</li>
+      </ol>
+    </div>
+
+    <div class="label">Practice</div>
+
+    <div class="prob">
+      <div class="q"><span class="num">G1</span><div class="qtext">Write an equation for this graph. The open circle is a hole at \( (1, -3) \).</div></div>
+      <canvas class="plot" data-plot="p21" aria-label="Graph with vertical asymptote x = −2, horizontal asymptote y = 3, x-intercept 4, y-intercept −6, hole at (1, −3)"></canvas>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>VA \( x = -2 \) → \( (x+2) \) on bottom. \(x\)-intercept 4 → \( (x-4) \) on top. Hole at \( x = 1 \) → \( (x-1) \) top and bottom.</p>
+        <p>\( f(x) = a \cdot \dfrac{(x-4)(x-1)}{(x+2)(x-1)} \). HA is \( y = 3 \), so \( a = 3 \).</p>
+        <p class="ans">\( f(x) = \dfrac{3(x-4)(x-1)}{(x+2)(x-1)} \)</p>
+        <p>Check the hole: reduced \( \tfrac{3(x-4)}{x+2} \) at \( x = 1 \) is \( \tfrac{3(-3)}{3} = -3 \). ✓ \(y\)-intercept: \( \tfrac{3(-4)}{2} = -6 \). ✓</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">G2</span><div class="qtext">Write an equation for this graph. It passes through \( (1, 2) \) and \( (-1, 2) \).</div></div>
+      <canvas class="plot" data-plot="p22" aria-label="Graph above the x-axis on both sides of the vertical asymptote x = 0, approaching y = 0, through (1, 2) and (−1, 2)"></canvas>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>VA \( x = 0 \) with both sides going to \( +\infty \) → even power: \( x^2 \) on bottom. No \(x\)-intercepts, HA \( y = 0 \).</p>
+        <p>\( f(x) = \dfrac{a}{x^2} \). Using \( (1,2) \): \( a = 2 \).</p>
+        <p class="ans">\( f(x) = \dfrac{2}{x^2} \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">G3</span><div class="qtext">The graph has VA \( x = 1 \), slant asymptote \( y = x + 2 \), and passes through the origin. Find \( f(x) \).</div></div>
+      <canvas class="plot" data-plot="p23" aria-label="Graph with vertical asymptote x = 1 and slant asymptote y = x + 2, crossing the x-axis at 0 and −1"></canvas>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>A slant asymptote \( y = x + 2 \) with VA \( x = 1 \) means \( f(x) = x + 2 + \dfrac{k}{x-1} \).</p>
+        <p>Through \( (0,0) \): \( 0 = 2 + \dfrac{k}{-1} \Rightarrow k = 2 \).</p>
+        <p>Combine: \( \dfrac{(x+2)(x-1) + 2}{x-1} = \dfrac{x^2 + x}{x-1} \).</p>
+        <p class="ans">\( f(x) = \dfrac{x(x+1)}{x-1} \)</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="topic" id="partial">
+    <h2>Partial fraction decomposition</h2>
+    <p class="why">Splitting one fraction into a sum of simpler ones. Step zero is always the same: is it proper?</p>
+
+    <div class="notes">
+      <div class="label">The four cases</div>
+      <ul>
+        <li><b>Improper</b> (\( \deg \text{top} \ge \deg \text{bottom} \)): long-divide first. Decompose only the remainder fraction.</li>
+        <li><b>Distinct linear factors:</b> \( \dfrac{\cdots}{(x-a)(x-b)} = \dfrac{A}{x-a} + \dfrac{B}{x-b} \).</li>
+        <li><b>Repeated linear factor:</b> \( (x-a)^2 \) needs <i>both</i> \( \dfrac{A}{x-a} + \dfrac{B}{(x-a)^2} \).</li>
+        <li><b>Irreducible quadratic</b> (like \( x^2 + 1 \)): use a linear top, \( \dfrac{Bx + C}{x^2 + 1} \).</li>
+      </ul>
+      <p><b>Finding constants:</b> multiply through by the denominator, then plug in the roots (the cover-up shortcut). For anything left, compare coefficients of \( x^2 \) or the constant term.</p>
+    </div>
+
+    <div class="example">
+      <div class="label">Example A: distinct linear</div>
+      <p>\( \dfrac{5x - 1}{(x+1)(x-2)} = \dfrac{A}{x+1} + \dfrac{B}{x-2} \)</p>
+      <ol class="steps">
+        <li>Multiply out: \( 5x - 1 = A(x-2) + B(x+1) \).</li>
+        <li>\( x = -1 \): \( -6 = -3A \Rightarrow A = 2 \). \( x = 2 \): \( 9 = 3B \Rightarrow B = 3 \).</li>
+        <li class="ans">\( \dfrac{2}{x+1} + \dfrac{3}{x-2} \)</li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <div class="label">Example B: repeated factor</div>
+      <p>\( \dfrac{x^2 + 5x + 2}{x(x+1)^2} = \dfrac{A}{x} + \dfrac{B}{x+1} + \dfrac{C}{(x+1)^2} \)</p>
+      <ol class="steps">
+        <li>\( x^2 + 5x + 2 = A(x+1)^2 + Bx(x+1) + Cx \).</li>
+        <li>\( x = 0 \): \( 2 = A \). \( x = -1 \): \( 1 - 5 + 2 = -C \Rightarrow C = 2 \).</li>
+        <li>Compare \( x^2 \) coefficients: \( 1 = A + B \Rightarrow B = -1 \).</li>
+        <li class="ans">\( \dfrac{2}{x} - \dfrac{1}{x+1} + \dfrac{2}{(x+1)^2} \)</li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <div class="label">Example C: irreducible quadratic</div>
+      <p>\( \dfrac{2x^2 + x + 3}{(x-1)(x^2+1)} = \dfrac{A}{x-1} + \dfrac{Bx + C}{x^2 + 1} \)</p>
+      <ol class="steps">
+        <li>\( 2x^2 + x + 3 = A(x^2+1) + (Bx + C)(x-1) \).</li>
+        <li>\( x = 1 \): \( 6 = 2A \Rightarrow A = 3 \).</li>
+        <li>\( x^2 \): \( 2 = A + B \Rightarrow B = -1 \). Constant: \( 3 = A - C \Rightarrow C = 0 \).</li>
+        <li class="ans">\( \dfrac{3}{x-1} - \dfrac{x}{x^2 + 1} \)</li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <div class="label">Example D: long division first</div>
+      <p>\( \dfrac{x^3 + 2x^2 - x + 3}{x^2 - 1} \)</p>
+      <ol class="steps">
+        <li>Degree 3 over degree 2 → divide. \( x^3 + 2x^2 - x + 3 = (x^2 - 1)(x + 2) + 5 \).</li>
+        <li>So the expression is \( x + 2 + \dfrac{5}{(x-1)(x+1)} \).</li>
+        <li>\( \dfrac{5}{(x-1)(x+1)} = \dfrac{A}{x-1} + \dfrac{B}{x+1} \): \( x = 1 \Rightarrow A = \tfrac52 \); \( x = -1 \Rightarrow B = -\tfrac52 \).</li>
+        <li class="ans">\( x + 2 + \dfrac{5/2}{x-1} - \dfrac{5/2}{x+1} \)</li>
+      </ol>
+    </div>
+
+    <div class="label">Practice</div>
+
+    <div class="prob">
+      <div class="q"><span class="num">P1</span><div class="qtext">Decompose \( \dfrac{4x + 5}{x^2 + x - 2} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( x^2 + x - 2 = (x+2)(x-1) \). Set \( 4x + 5 = A(x-1) + B(x+2) \).</p>
+        <p>\( x = -2 \): \( -3 = -3A \Rightarrow A = 1 \). \( x = 1 \): \( 9 = 3B \Rightarrow B = 3 \).</p>
+        <p class="ans">\( \dfrac{1}{x+2} + \dfrac{3}{x-1} \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">P2</span><div class="qtext">Decompose \( \dfrac{8x - 2}{x^3 + x^2 - 2x} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Factor: \( x^3 + x^2 - 2x = x(x-1)(x+2) \). Set \( 8x - 2 = A(x-1)(x+2) + Bx(x+2) + Cx(x-1) \).</p>
+        <p>\( x = 0 \): \( -2 = -2A \Rightarrow A = 1 \). \( x = 1 \): \( 6 = 3B \Rightarrow B = 2 \). \( x = -2 \): \( -18 = 6C \Rightarrow C = -3 \).</p>
+        <p class="ans">\( \dfrac{1}{x} + \dfrac{2}{x-1} - \dfrac{3}{x+2} \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">P3</span><div class="qtext">Decompose \( \dfrac{3x^2 - x + 4}{x(x-1)^2} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Form: \( \dfrac{A}{x} + \dfrac{B}{x-1} + \dfrac{C}{(x-1)^2} \), so \( 3x^2 - x + 4 = A(x-1)^2 + Bx(x-1) + Cx \).</p>
+        <p>\( x = 0 \): \( A = 4 \). \( x = 1 \): \( 6 = C \). \( x^2 \): \( 3 = A + B \Rightarrow B = -1 \).</p>
+        <p class="ans">\( \dfrac{4}{x} - \dfrac{1}{x-1} + \dfrac{6}{(x-1)^2} \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">P4</span><div class="qtext">Decompose \( \dfrac{5x^2 + 5x + 4}{(x+2)(x^2+3)} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Form: \( \dfrac{A}{x+2} + \dfrac{Bx + C}{x^2+3} \), so \( 5x^2 + 5x + 4 = A(x^2 + 3) + (Bx + C)(x + 2) \).</p>
+        <p>\( x = -2 \): \( 20 - 10 + 4 = 7A \Rightarrow A = 2 \).</p>
+        <p>\( x^2 \): \( 5 = A + B \Rightarrow B = 3 \). Constant: \( 4 = 3A + 2C \Rightarrow C = -1 \).</p>
+        <p class="ans">\( \dfrac{2}{x+2} + \dfrac{3x - 1}{x^2 + 3} \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">P5</span><div class="qtext">Decompose \( \dfrac{2x^3 - x^2 + 3}{x^2 - x} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Improper, so divide: \( 2x^3 - x^2 + 3 = (x^2 - x)(2x + 1) + (x + 3) \).</p>
+        <p>Remainder fraction: \( \dfrac{x + 3}{x(x-1)} = \dfrac{A}{x} + \dfrac{B}{x-1} \). \( x = 0 \): \( 3 = -A \Rightarrow A = -3 \). \( x = 1 \): \( B = 4 \).</p>
+        <p class="ans">\( 2x + 1 - \dfrac{3}{x} + \dfrac{4}{x-1} \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">P6</span><div class="qtext">Decompose \( \dfrac{x^2 + 1}{x^2 - 4} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Same degree, so divide: \( \dfrac{x^2 + 1}{x^2 - 4} = 1 + \dfrac{5}{x^2 - 4} \).</p>
+        <p>\( \dfrac{5}{(x-2)(x+2)} \): \( x = 2 \Rightarrow A = \tfrac54 \); \( x = -2 \Rightarrow B = -\tfrac54 \).</p>
+        <p class="ans">\( 1 + \dfrac{5/4}{x-2} - \dfrac{5/4}{x+2} \)</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="topic" id="equations">
+    <h2>Solving rational equations</h2>
+    <p class="why">Clear the denominators, solve the polynomial, then throw out anything that makes an original denominator zero.</p>
+
+    <div class="notes">
+      <div class="label">Steps</div>
+      <ol>
+        <li>Factor every denominator and write down the excluded values first.</li>
+        <li>Multiply every term by the LCD.</li>
+        <li>Solve the resulting polynomial equation.</li>
+        <li>Reject <b>extraneous solutions</b>: any answer equal to an excluded value.</li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <div class="label">Worked example 1</div>
+      <p>Solve \( \dfrac{x}{x-3} + 2 = \dfrac{3}{x-3} \).</p>
+      <ol class="steps">
+        <li>Excluded: \( x \ne 3 \). LCD \( x - 3 \).</li>
+        <li>\( x + 2(x-3) = 3 \Rightarrow 3x - 6 = 3 \Rightarrow x = 3 \).</li>
+        <li class="ans">\( x = 3 \) is excluded, so there is <b>no solution</b>.</li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <div class="label">Worked example 2</div>
+      <p>Solve \( \dfrac{2}{x+1} + \dfrac{1}{x-1} = \dfrac{4}{x^2-1} \).</p>
+      <ol class="steps">
+        <li>Excluded: \( x \ne \pm 1 \). LCD \( (x+1)(x-1) \).</li>
+        <li>\( 2(x-1) + (x+1) = 4 \Rightarrow 3x - 1 = 4 \Rightarrow x = \tfrac53 \).</li>
+        <li class="ans">\( x = \tfrac53 \) (allowed).</li>
+      </ol>
+    </div>
+
+    <div class="label">Practice</div>
+
+    <div class="prob">
+      <div class="q"><span class="num">E1</span><div class="qtext">Solve \( \dfrac{x}{x-1} - \dfrac{2}{x+1} = \dfrac{4}{x^2-1} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Excluded: \( x \ne \pm1 \). Multiply by \( (x-1)(x+1) \): \( x(x+1) - 2(x-1) = 4 \).</p>
+        <p>\( x^2 - x + 2 = 4 \Rightarrow x^2 - x - 2 = 0 \Rightarrow (x-2)(x+1) = 0 \).</p>
+        <p class="ans">\( x = 2 \). (\( x = -1 \) is extraneous.)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">E2</span><div class="qtext">Solve \( \dfrac{1}{x} + \dfrac{1}{x+3} = \dfrac12 \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Excluded: \( x \ne 0, -3 \). Multiply by \( 2x(x+3) \): \( 2(x+3) + 2x = x(x+3) \).</p>
+        <p>\( 4x + 6 = x^2 + 3x \Rightarrow x^2 - x - 6 = 0 \Rightarrow (x-3)(x+2) = 0 \).</p>
+        <p class="ans">\( x = 3 \) or \( x = -2 \). Both are allowed.</p>
+        <p>Check: \( \tfrac13 + \tfrac16 = \tfrac12 \) ✓ and \( -\tfrac12 + 1 = \tfrac12 \) ✓.</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">E3</span><div class="qtext">Pipe A fills a tank in 6 hours. Pipes A and B together fill it in 4 hours. How long does pipe B take alone?</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Rates add: \( \dfrac16 + \dfrac1t = \dfrac14 \).</p>
+        <p>\( \dfrac1t = \dfrac14 - \dfrac16 = \dfrac{1}{12} \).</p>
+        <p class="ans">Pipe B alone takes 12 hours.</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="topic" id="inequalities">
+    <h2>Solving rational inequalities</h2>
+    <p class="why">Never multiply both sides by something with \(x\) in it; you don't know its sign. Get zero on one side and use a sign chart.</p>
+
+    <div class="notes">
+      <div class="label">Steps</div>
+      <ol>
+        <li>Move everything to one side: \( \dfrac{P(x)}{Q(x)} \;\square\; 0 \). Combine into one fraction.</li>
+        <li>Factor. Critical values are zeros of the top and zeros of the bottom.</li>
+        <li>Mark them on a number line and test one value in each interval (or count sign changes).</li>
+        <li>Endpoints: zeros of the top are included for \( \le, \ge \). Zeros of the bottom are <b>never</b> included.</li>
+        <li>An even-power factor like \( (x-1)^2 \) does not change the sign as you pass it.</li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <div class="label">Worked example 1</div>
+      <p>Solve \( \dfrac{x-3}{x+2} \ge 0 \).</p>
+      <div class="sign"><table>
+        <tr><th>interval</th><th>\( x \lt -2 \)</th><th>\( -2 \lt x \lt 3 \)</th><th>\( x \gt 3 \)</th></tr>
+        <tr><th>\( x - 3 \)</th><td class="neg">−</td><td class="neg">−</td><td class="pos">+</td></tr>
+        <tr><th>\( x + 2 \)</th><td class="neg">−</td><td class="pos">+</td><td class="pos">+</td></tr>
+        <tr><th>quotient</th><td class="pos pick">+</td><td class="neg">−</td><td class="pos pick">+</td></tr>
+      </table></div>
+      <p class="ans">\( x \in (-\infty, -2) \cup [3, \infty) \). \(-2\) is open (denominator), \(3\) is closed (\( \ge \)).</p>
+    </div>
+
+    <div class="example">
+      <div class="label">Worked example 2</div>
+      <p>Solve \( \dfrac{2x}{x-1} \lt 1 \).</p>
+      <ol class="steps">
+        <li>\( \dfrac{2x}{x-1} - 1 \lt 0 \Rightarrow \dfrac{2x - (x-1)}{x-1} \lt 0 \Rightarrow \dfrac{x+1}{x-1} \lt 0 \).</li>
+        <li>Critical values \( -1, 1 \). Negative only between them.</li>
+        <li class="ans">\( x \in (-1, 1) \)</li>
+      </ol>
+    </div>
+
+    <div class="label">Practice</div>
+
+    <div class="prob">
+      <div class="q"><span class="num">I1</span><div class="qtext">Solve \( \dfrac{x^2 - 4}{x - 1} \le 0 \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( \dfrac{(x-2)(x+2)}{x-1} \le 0 \). Critical values \( -2, 1, 2 \).</p>
+        <div class="sign"><table>
+          <tr><th>interval</th><th>\( \lt -2 \)</th><th>\( (-2, 1) \)</th><th>\( (1, 2) \)</th><th>\( \gt 2 \)</th></tr>
+          <tr><th>sign</th><td class="neg pick">−</td><td class="pos">+</td><td class="neg pick">−</td><td class="pos">+</td></tr>
+        </table></div>
+        <p class="ans">\( x \in (-\infty, -2] \cup (1, 2] \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">I2</span><div class="qtext">Solve \( \dfrac{3}{x - 2} \ge 1 \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( \dfrac{3}{x-2} - 1 \ge 0 \Rightarrow \dfrac{3 - (x-2)}{x-2} \ge 0 \Rightarrow \dfrac{5 - x}{x - 2} \ge 0 \).</p>
+        <p>Critical values \( 2 \) (open) and \( 5 \) (closed). Test \( x = 3 \): \( \tfrac{2}{1} \gt 0 \) ✓. Test \( x = 0 \): \( \tfrac{5}{-2} \lt 0 \). Test \( x = 6 \): \( \tfrac{-1}{4} \lt 0 \).</p>
+        <p class="ans">\( x \in (2, 5] \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">I3</span><div class="qtext">Solve \( \dfrac{(x-1)^2(x+3)}{x-4} \gt 0 \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Critical values \( -3, 1, 4 \). The \( (x-1)^2 \) factor is never negative, so the sign does not flip at \( x = 1 \).</p>
+        <div class="sign"><table>
+          <tr><th>interval</th><th>\( \lt -3 \)</th><th>\( (-3, 1) \)</th><th>\( (1, 4) \)</th><th>\( \gt 4 \)</th></tr>
+          <tr><th>sign</th><td class="pos pick">+</td><td class="neg">−</td><td class="neg">−</td><td class="pos pick">+</td></tr>
+        </table></div>
+        <p class="ans">\( x \in (-\infty, -3) \cup (4, \infty) \)</p>
+        <p>(\( x = 1 \) gives \( 0 \), which is not \( \gt 0 \), so it would be excluded anyway.)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">I4</span><div class="qtext">Solve \( \dfrac{2}{x+1} \le \dfrac{1}{x-2} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Don't cross-multiply. \( \dfrac{2}{x+1} - \dfrac{1}{x-2} \le 0 \Rightarrow \dfrac{2(x-2) - (x+1)}{(x+1)(x-2)} \le 0 \Rightarrow \dfrac{x - 5}{(x+1)(x-2)} \le 0 \).</p>
+        <div class="sign"><table>
+          <tr><th>interval</th><th>\( \lt -1 \)</th><th>\( (-1, 2) \)</th><th>\( (2, 5) \)</th><th>\( \gt 5 \)</th></tr>
+          <tr><th>sign</th><td class="neg pick">−</td><td class="pos">+</td><td class="neg pick">−</td><td class="pos">+</td></tr>
+        </table></div>
+        <p class="ans">\( x \in (-\infty, -1) \cup (2, 5] \)</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="topic" id="traps">
+    <h2>Common traps</h2>
+    <div class="traps">
+      <div class="trap"><b>Hole vs. asymptote</b>A factor that cancels is a hole, not a VA. Cancel before you list VAs.</div>
+      <div class="trap"><b>Hole height</b>Find the hole's \(y\)-value from the reduced function, not the original.</div>
+      <div class="trap"><b>Divide first</b>Partial fractions only works on proper fractions. Check degrees before anything else.</div>
+      <div class="trap"><b>Repeated factors</b>\( (x-a)^2 \) needs two terms: \( \tfrac{A}{x-a} \) and \( \tfrac{B}{(x-a)^2} \).</div>
+      <div class="trap"><b>Quadratic factors</b>Over an irreducible quadratic the top is \( Bx + C \), not just a constant.</div>
+      <div class="trap"><b>Extraneous roots</b>Check every solution against the excluded values.</div>
+      <div class="trap"><b>Cross-multiplying</b>In an inequality, multiplying by \( x - 2 \) can flip the sign. Use a sign chart.</div>
+      <div class="trap"><b>Open endpoints</b>Zeros of the denominator always get round brackets.</div>
+    </div>
+  </section>
+
+  <section class="topic" id="test">
+    <h2>Mixed practice test</h2>
+    <p class="why">Ten questions in no particular order, like the real test. Do them on paper first, then reveal each answer and mark yourself.</p>
+
+    <div class="score" aria-live="polite">
+      <div class="tally"><span id="got">0</span> / 10 <small id="marked">0 marked</small></div>
+      <button class="btn" id="reset" type="button">Clear marks</button>
+    </div>
+
+    <div class="prob test" data-q="t1">
+      <span class="topic-tag">Asymptotes</span>
+      <div class="q"><span class="num">1</span><div class="qtext">Find the hole, asymptotes and intercepts of \( f(x) = \dfrac{x^2 + 2x - 3}{x^2 - x - 12} \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>\( \dfrac{(x+3)(x-1)}{(x-4)(x+3)} \), reduced \( \dfrac{x-1}{x-4} \).</p>
+        <p>Hole at \( x = -3 \): \( \tfrac{-4}{-7} = \tfrac47 \), so \( \left(-3, \tfrac47\right) \). VA \( x = 4 \). HA \( y = 1 \).</p>
+        <p>\(x\)-intercept \( (1, 0) \). \(y\)-intercept \( \tfrac{-3}{-12} = \tfrac14 \).</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t2">
+      <span class="topic-tag">Asymptotes</span>
+      <div class="q"><span class="num">2</span><div class="qtext">Find all asymptotes of \( f(x) = \dfrac{2x^3 + x - 1}{x^2 - 1} \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>Divide: \( 2x^3 + x - 1 = (x^2-1)(2x) + (3x - 1) \).</p>
+        <p class="ans">Oblique asymptote \( y = 2x \). VAs \( x = 1 \) and \( x = -1 \) (top is \( 2 \) and \( -4 \) there, so nothing cancels).</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t3">
+      <span class="topic-tag">Graph to function</span>
+      <div class="q"><span class="num">3</span><div class="qtext">Write an equation for this graph. It crosses the \(x\)-axis at \( -2 \) and the \(y\)-axis at \( -2 \).</div></div>
+      <canvas class="plot" data-plot="t3" aria-label="Graph with vertical asymptote x = 1 where both sides go down, horizontal asymptote y = 0, through (−2, 0) and (0, −2)"></canvas>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>Both sides of \( x = 1 \) go to \( -\infty \) → \( (x-1)^2 \) on the bottom. Intercept \( -2 \) → \( (x+2) \) on top. HA \( y = 0 \).</p>
+        <p>\( f(x) = \dfrac{a(x+2)}{(x-1)^2} \). \( f(0) = 2a = -2 \Rightarrow a = -1 \).</p>
+        <p class="ans">\( f(x) = -\dfrac{x+2}{(x-1)^2} \)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t4">
+      <span class="topic-tag">Partial fractions</span>
+      <div class="q"><span class="num">4</span><div class="qtext">Decompose \( \dfrac{4x^2 - 7x - 3}{(x-1)^2(x+2)} \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>\( 4x^2 - 7x - 3 = A(x-1)(x+2) + B(x+2) + C(x-1)^2 \), with \( \tfrac{A}{x-1} + \tfrac{B}{(x-1)^2} + \tfrac{C}{x+2} \).</p>
+        <p>\( x = 1 \): \( -6 = 3B \Rightarrow B = -2 \). \( x = -2 \): \( 27 = 9C \Rightarrow C = 3 \). \( x^2 \): \( 4 = A + C \Rightarrow A = 1 \).</p>
+        <p class="ans">\( \dfrac{1}{x-1} - \dfrac{2}{(x-1)^2} + \dfrac{3}{x+2} \)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t5">
+      <span class="topic-tag">Partial fractions</span>
+      <div class="q"><span class="num">5</span><div class="qtext">Decompose \( \dfrac{x^3 + x^2 + 2}{x^2 + x} \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>Divide: \( x^3 + x^2 + 2 = x(x^2 + x) + 2 \), so \( x + \dfrac{2}{x(x+1)} \).</p>
+        <p>\( \dfrac{2}{x(x+1)} \): \( x = 0 \Rightarrow A = 2 \); \( x = -1 \Rightarrow B = -2 \).</p>
+        <p class="ans">\( x + \dfrac{2}{x} - \dfrac{2}{x+1} \)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t6">
+      <span class="topic-tag">Equations</span>
+      <div class="q"><span class="num">6</span><div class="qtext">Solve \( \dfrac{x}{x+2} + \dfrac{3}{x-2} = \dfrac{12}{x^2 - 4} \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>Excluded \( x \ne \pm 2 \). Multiply by \( (x+2)(x-2) \): \( x(x-2) + 3(x+2) = 12 \).</p>
+        <p>\( x^2 + x - 6 = 0 \Rightarrow (x+3)(x-2) = 0 \).</p>
+        <p class="ans">\( x = -3 \). (\( x = 2 \) is extraneous.)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t7">
+      <span class="topic-tag">Inequalities</span>
+      <div class="q"><span class="num">7</span><div class="qtext">Solve \( \dfrac{x+1}{x^2 - 4x + 3} \ge 0 \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>\( \dfrac{x+1}{(x-1)(x-3)} \ge 0 \). Critical values \( -1 \) (closed), \( 1, 3 \) (open).</p>
+        <div class="sign"><table>
+          <tr><th>interval</th><th>\( \lt -1 \)</th><th>\( (-1, 1) \)</th><th>\( (1, 3) \)</th><th>\( \gt 3 \)</th></tr>
+          <tr><th>sign</th><td class="neg">−</td><td class="pos pick">+</td><td class="neg">−</td><td class="pos pick">+</td></tr>
+        </table></div>
+        <p class="ans">\( x \in [-1, 1) \cup (3, \infty) \)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t8">
+      <span class="topic-tag">Inequalities</span>
+      <div class="q"><span class="num">8</span><div class="qtext">Solve \( \dfrac{x}{x+3} \gt 2 \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>\( \dfrac{x - 2(x+3)}{x+3} \gt 0 \Rightarrow \dfrac{-x - 6}{x+3} \gt 0 \Rightarrow \dfrac{x+6}{x+3} \lt 0 \).</p>
+        <p class="ans">\( x \in (-6, -3) \)</p>
+        <p>Check \( x = -4 \): \( \tfrac{-4}{-1} = 4 \gt 2 \) ✓.</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t9">
+      <span class="topic-tag">Asymptotes</span>
+      <div class="q"><span class="num">9</span><div class="qtext">Show that \( f(x) = \dfrac{2x^2 + x - 1}{x^2 + x + 1} \) crosses its horizontal asymptote, and find the point.</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>HA \( y = 2 \). Set \( 2x^2 + x - 1 = 2(x^2 + x + 1) \Rightarrow x - 1 = 2x + 2 \Rightarrow x = -3 \).</p>
+        <p class="ans">Crosses at \( (-3, 2) \). Check: \( \tfrac{18 - 3 - 1}{9 - 3 + 1} = \tfrac{14}{7} = 2 \) ✓.</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t10">
+      <span class="topic-tag">Graph to function</span>
+      <div class="q"><span class="num">10</span><div class="qtext">Write a rational function with VAs \( x = \pm 2 \), HA \( y = 0 \), an \(x\)-intercept at \( x = 1 \), and \( f(0) = \tfrac12 \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>\( f(x) = \dfrac{a(x-1)}{(x-2)(x+2)} \). Bottom degree is bigger, so HA \( y = 0 \) ✓.</p>
+        <p>\( f(0) = \dfrac{-a}{-4} = \dfrac{a}{4} = \dfrac12 \Rightarrow a = 2 \).</p>
+        <p class="ans">\( f(x) = \dfrac{2(x-1)}{x^2 - 4} \)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+  </section>
+
+  <footer>Found a mistake? Let me know and I'll fix it.</footer>
+</div>
+
+<script>
+(function () {
+  var PLOTS = {
+    ex1: { f: function (x) { return (x - 3) / (x - 2); }, x: [-6, 6], y: [-5, 6], va: [2], ha: [1], holes: [[-2, 1.25]], pts: [[3, 0], [0, 1.5]] },
+    ex2: { f: function (x) { return (x * x + 3 * x + 1) / (x - 1); }, x: [-7, 8], y: [-8, 16], yStep: 2, va: [1], oa: [[1, 4]], pts: [] },
+    exG: { f: function (x) { return 2 * x * (x - 1) / ((x + 1) * (x - 3)); }, x: [-6, 7], y: [-7, 9], va: [-1, 3], ha: [2], pts: [[0, 0], [1, 0]] },
+    p21: { f: function (x) { return 3 * (x - 4) / (x + 2); }, x: [-10, 8], y: [-10, 14], yStep: 2, va: [-2], ha: [3], holes: [[1, -3]], pts: [[4, 0], [0, -6]] },
+    p22: { f: function (x) { return 2 / (x * x); }, x: [-5, 5], y: [-2, 7], va: [0], ha: [0], pts: [[1, 2], [-1, 2]] },
+    p23: { f: function (x) { return x * (x + 1) / (x - 1); }, x: [-6, 7], y: [-8, 14], yStep: 2, va: [1], oa: [[1, 2]], pts: [[0, 0], [-1, 0]] },
+    t3:  { f: function (x) { return -(x + 2) / ((x - 1) * (x - 1)); }, x: [-6, 6], y: [-8, 3], va: [1], ha: [0], pts: [[-2, 0], [0, -2]] }
+  };
+
+  function tok(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  function draw(cv) {
+    var spec = PLOTS[cv.dataset.plot];
+    if (!spec) return;
+    var r = cv.getBoundingClientRect();
+    if (!r.width) return;
+    var dpr = window.devicePixelRatio || 1;
+    var W = r.width, H = r.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var c = cv.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var x0 = spec.x[0], x1 = spec.x[1], y0 = spec.y[0], y1 = spec.y[1];
+    var X = function (x) { return (x - x0) / (x1 - x0) * W; };
+    var Y = function (y) { return H - (y - y0) / (y1 - y0) * H; };
+    var col = { bg: tok('--card'), grid: tok('--grid'), line: tok('--muted'), ink: tok('--blue'), asym: tok('--red'), txt: tok('--muted') };
+    c.fillStyle = col.bg; c.fillRect(0, 0, W, H);
+    c.strokeStyle = col.grid; c.lineWidth = 1;
+    var ys = spec.yStep || 1;
+    for (var gx = Math.ceil(x0); gx <= x1; gx++) { c.beginPath(); c.moveTo(X(gx) + .5, 0); c.lineTo(X(gx) + .5, H); c.stroke(); }
+    for (var gy = Math.ceil(y0 / ys) * ys; gy <= y1; gy += ys) { c.beginPath(); c.moveTo(0, Y(gy) + .5); c.lineTo(W, Y(gy) + .5); c.stroke(); }
+    c.strokeStyle = col.line; c.lineWidth = 1.25;
+    c.beginPath(); c.moveTo(0, Y(0)); c.lineTo(W, Y(0)); c.stroke();
+    c.beginPath(); c.moveTo(X(0), 0); c.lineTo(X(0), H); c.stroke();
+    c.fillStyle = col.txt; c.font = '10px "IBM Plex Mono", monospace'; c.textAlign = 'center'; c.textBaseline = 'top';
+    for (var tx = Math.ceil(x0 / 2) * 2; tx <= x1; tx += 2) { if (tx !== 0 && tx > x0 && tx < x1) c.fillText(String(tx), X(tx), Math.min(Math.max(Y(0) + 3, 2), H - 12)); }
+    c.textAlign = 'right'; c.textBaseline = 'middle';
+    for (var ty = Math.ceil(y0 / (2 * ys)) * 2 * ys; ty <= y1; ty += 2 * ys) { if (ty !== 0 && ty > y0 && ty < y1) c.fillText(String(ty), Math.min(Math.max(X(0) - 4, 18), W - 2), Y(ty)); }
+    c.save(); c.strokeStyle = col.asym; c.lineWidth = 1.5; c.setLineDash([6, 5]);
+    (spec.va || []).forEach(function (a) { c.beginPath(); c.moveTo(X(a), 0); c.lineTo(X(a), H); c.stroke(); });
+    (spec.ha || []).forEach(function (b) { c.beginPath(); c.moveTo(0, Y(b)); c.lineTo(W, Y(b)); c.stroke(); });
+    (spec.oa || []).forEach(function (mb) { c.beginPath(); c.moveTo(X(x0), Y(mb[0] * x0 + mb[1])); c.lineTo(X(x1), Y(mb[0] * x1 + mb[1])); c.stroke(); });
+    c.restore();
+    c.strokeStyle = col.ink; c.lineWidth = 2.25; c.lineJoin = 'round';
+    var N = 1400, prev = null, started = false;
+    c.beginPath();
+    for (var i = 0; i <= N; i++) {
+      var x = x0 + (x1 - x0) * i / N;
+      var y = spec.f(x);
+      var ok = isFinite(y);
+      if (ok && prev !== null) {
+        var crosses = (spec.va || []).some(function (a) { return (prev - a) * (x - a) <= 0; });
+        if (crosses) started = false;
+      }
+      if (!ok) { started = false; prev = null; continue; }
+      var py = Math.max(-4000, Math.min(4000, Y(y)));
+      if (!started) { c.moveTo(X(x), py); started = true; } else { c.lineTo(X(x), py); }
+      prev = x;
+    }
+    c.stroke();
+    c.fillStyle = col.ink;
+    (spec.pts || []).forEach(function (p) { c.beginPath(); c.arc(X(p[0]), Y(p[1]), 3.5, 0, Math.PI * 2); c.fill(); });
+    (spec.holes || []).forEach(function (p) {
+      c.beginPath(); c.arc(X(p[0]), Y(p[1]), 5, 0, Math.PI * 2);
+      c.fillStyle = col.bg; c.fill(); c.lineWidth = 2; c.strokeStyle = col.ink; c.stroke();
+    });
+  }
+
+  var canvases = [].slice.call(document.querySelectorAll('canvas[data-plot]'));
+  function drawAll() { canvases.forEach(draw); }
+  drawAll();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll);
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(drawAll); canvases.forEach(function (cv) { ro.observe(cv); }); }
+  else window.addEventListener('resize', drawAll);
+
+  var KEY = 'topic4-marks-v1';
+  var marks = {};
+  try { marks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { marks = {}; }
+  var tests = [].slice.call(document.querySelectorAll('.prob.test'));
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {} }
+  function render() {
+    var got = 0, n = 0;
+    tests.forEach(function (t) {
+      var m = marks[t.dataset.q];
+      t.querySelector('.got').setAttribute('aria-pressed', m === 'got' ? 'true' : 'false');
+      t.querySelector('.miss').setAttribute('aria-pressed', m === 'miss' ? 'true' : 'false');
+      if (m) n++; if (m === 'got') got++;
+    });
+    document.getElementById('got').textContent = got;
+    document.getElementById('marked').textContent = n + ' marked';
+  }
+  tests.forEach(function (t) {
+    t.querySelector('.got').addEventListener('click', function () { marks[t.dataset.q] = marks[t.dataset.q] === 'got' ? undefined : 'got'; save(); render(); });
+    t.querySelector('.miss').addEventListener('click', function () { marks[t.dataset.q] = marks[t.dataset.q] === 'miss' ? undefined : 'miss'; save(); render(); });
+  });
+  document.getElementById('reset').addEventListener('click', function () { marks = {}; save(); render(); });
+  render();
+})();
+</script>
+</body>
+</html>

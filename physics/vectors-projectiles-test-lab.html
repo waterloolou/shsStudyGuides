@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vectors &amp; Projectile Motion Test Lab</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<style>
+:root{
+  --bg:var(--paper); --surface:var(--card); --grid:var(--rule); --axis:var(--muted);
+  --accent:var(--blue); --accent-ink:var(--paper); --accent-soft:var(--blue-soft);
+  --base:#8a8170; --good:var(--green); --bad:var(--red); --good-bg:var(--green-soft); --bad-bg:var(--red-soft); --field:var(--paper);
+  --display:var(--f-head); --body:var(--f-body); --math:"STIX Two Text","Cambria Math","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:1120px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);max-width:68ch}
+.tabs{display:flex;gap:2px;margin:18px 0 18px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.tabs button{appearance:none;border:0;background:none;font:inherit;font-weight:600;color:var(--muted);padding:10px 12px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.ct{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.main{grid-template-columns:1fr}.main>.board{order:2}}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.board svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;user-select:none;-webkit-user-select:none;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;font-size:13px;color:var(--muted)}
+.sw{display:inline-block;width:20px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.sw.dash{border-top-style:dashed}
+.pane{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kicker{font-size:13px;font-weight:600;color:var(--muted);margin:0}
+.prompt{font-size:16px;line-height:1.55;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;overflow-x:auto}
+.prompt ul{margin:8px 0 0;padding-left:1.3em;display:grid;gap:4px}
+.hint{margin:0;color:var(--muted);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row label{font-weight:600;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.b{font:inherit;font-weight:600;font-size:14px;padding:9px 14px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:40px}
+.b.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fb{padding:10px 12px;font-weight:600;border-left:3px solid transparent}
+.fb:empty{display:none}
+.fb.good{background:var(--good-bg);color:var(--good);border-color:var(--good)}
+.fb.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.fb.info{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.work{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.work:empty{display:none}
+.work p{margin:0}
+.math{font-family:var(--math);font-size:17px}
+.tw{overflow-x:auto}
+.tw table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}
+.tw td,.tw th{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;white-space:nowrap;vertical-align:top}
+.tw tr:last-child td{border-bottom:0}
+.tw th{font-size:13px;color:var(--muted)}
+input.n{font-family:var(--math);font-size:18px;padding:3px 7px;border:1px solid var(--line);border-radius:var(--radius);background:var(--field);color:var(--ink);width:6em;text-align:center}
+input.good,select.good{border-color:var(--good);background:var(--good-bg)}
+input.bad,select.bad{border-color:var(--bad);background:var(--bad-bg)}
+select{font:inherit;font-size:14px;padding:6px 8px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.fields{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.field{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
+.field .l{font-weight:600;min-width:12em}
+details.tips{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px}
+details.tips summary{cursor:pointer;font-weight:600;color:var(--blue)}
+details.tips ul{margin:8px 0 2px;padding-left:1.2em;display:grid;gap:4px}
+#svg text, svg text{font-family:var(--body);font-size:12px;fill:var(--muted)}
+svg .lbl{font-family:var(--math);font-style:italic;font-size:15px;fill:var(--muted)}
+.gl{stroke:var(--grid);stroke-width:1}
+.ga{stroke:var(--axis);stroke-width:1.6}
+.vA{fill:none;stroke:var(--base);stroke-width:3;stroke-linecap:round}
+.vAh{fill:var(--base)}
+.vB{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+.vBh{fill:var(--accent)}
+.vR{fill:none;stroke:var(--good);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:7 5}
+.vRh{fill:var(--good)}
+.vRsolid{fill:none;stroke:var(--good);stroke-width:3;stroke-linecap:round}
+.vRsolidh{fill:var(--good)}
+.traj{fill:none;stroke:var(--base);stroke-width:3;stroke-linecap:round}
+.dotA{fill:var(--accent)}
+</style>
+</head>
+<body>
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Physics</a></nav>
+<div class="wrap">
+  <header>
+    <h1>Vectors &amp; Projectile Motion Test Lab</h1>
+    <p class="sub">One station per question type. Every problem is new each time you press Next, gets checked when you press Check, and has a full worked solution. East is right, north is up, and all angles are measured counterclockwise from east unless a station says otherwise.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Topics">
+    <button role="tab" id="tab-comp" data-mod="comp" aria-selected="true">Components <span class="ct" id="ct-comp"></span></button>
+    <button role="tab" id="tab-magdir" data-mod="magdir" aria-selected="false">Magnitude &amp; direction <span class="ct" id="ct-magdir"></span></button>
+    <button role="tab" id="tab-wind" data-mod="wind" aria-selected="false">Vectors &amp; wind <span class="ct" id="ct-wind"></span></button>
+    <button role="tab" id="tab-proj" data-mod="proj" aria-selected="false">Projectile motion <span class="ct" id="ct-proj"></span></button>
+  </nav>
+
+  <section class="mod" id="m-comp">
+    <div class="main">
+      <div class="board">
+        <svg id="cSvg" viewBox="0 0 480 480" aria-label="Vector on a grid"></svg>
+        <div class="legend"><span><i class="sw" style="color:var(--base)"></i>given vector</span></div>
+      </div>
+      <div class="pane">
+        <div class="row"><label for="cKind">Questions</label>
+          <select id="cKind"><option value="mixed">Mixed</option><option value="angle">Magnitude &amp; standard angle</option><option value="cardinal">Magnitude &amp; cardinal direction</option></select>
+        </div>
+        <p class="kicker">Break the vector into horizontal and vertical parts</p>
+        <div class="prompt" id="cPrompt"></div>
+        <div class="fields">
+          <div class="field"><span class="l">Horizontal part</span><input class="n" id="cH" autocomplete="off"></div>
+          <div class="field"><span class="l">Vertical part</span><input class="n" id="cV" autocomplete="off"></div>
+        </div>
+        <p class="hint">Positive horizontal points east, positive vertical points north. Round to one decimal.</p>
+        <div class="btns">
+          <button class="b primary" id="cCheck">Check</button>
+          <button class="b" id="cShow">Show solution</button>
+          <button class="b" id="cNext">Next problem</button>
+        </div>
+        <div class="fb" id="cFb" role="status"></div>
+        <div class="work" id="cWork"></div>
+        <details class="tips"><summary>The rules</summary>
+          <ul>
+            <li>Horizontal part = magnitude × cos(angle), where the angle is measured from east.</li>
+            <li>Vertical part = magnitude × sin(angle).</li>
+            <li>A cardinal phrase like "30° north of east" means: start facing east, then turn 30° toward north. "20° west of north" means: start facing north, then turn 20° toward west.</li>
+            <li>To turn a cardinal phrase into a standard angle, figure out which axis you start on and add or subtract the given degrees.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="mod" id="m-magdir" hidden>
+    <div class="main">
+      <div class="board">
+        <svg id="mSvg" viewBox="0 0 480 480" aria-label="Vector on a grid"></svg>
+        <div class="legend"><span><i class="sw" style="color:var(--base)"></i>given vector</span></div>
+      </div>
+      <div class="pane">
+        <p class="kicker">Rebuild the vector from its parts</p>
+        <div class="prompt" id="mPrompt"></div>
+        <div class="fields">
+          <div class="field"><span class="l">Magnitude</span><input class="n" id="mM" autocomplete="off"></div>
+          <div class="field"><span class="l">Direction (standard angle, 0&deg;&ndash;360&deg;)</span><input class="n" id="mT" autocomplete="off">&deg;</div>
+        </div>
+        <p class="hint">Positive horizontal = east, negative = west. Positive vertical = north, negative = south.</p>
+        <div class="btns">
+          <button class="b primary" id="mCheck">Check</button>
+          <button class="b" id="mShow">Show solution</button>
+          <button class="b" id="mNext">Next problem</button>
+        </div>
+        <div class="fb" id="mFb" role="status"></div>
+        <div class="work" id="mWork"></div>
+        <details class="tips"><summary>The rules</summary>
+          <ul>
+            <li>Magnitude = √(horizontal part² + vertical part²).</li>
+            <li>Angle = tan⁻¹(vertical part ÷ horizontal part), then adjust for the quadrant the vector is actually in.</li>
+            <li>A calculator's tan⁻¹ only gives angles between −90° and 90°. If the horizontal part is negative, add 180° to what the calculator gives you.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="mod" id="m-wind" hidden>
+    <div class="main">
+      <div class="board">
+        <svg id="wSvg" viewBox="0 0 480 480" aria-label="Vector addition on a grid"></svg>
+        <div class="legend"><span><i class="sw" style="color:var(--base)"></i>first vector</span><span><i class="sw" style="color:var(--accent)"></i>second vector</span><span><i class="sw dash" style="color:var(--good)"></i>resultant</span></div>
+      </div>
+      <div class="pane">
+        <div class="row"><label for="wKind">Questions</label>
+          <select id="wKind"><option value="mixed">Mixed</option><option value="add">Add two vectors</option><option value="headtail">Headwind / tailwind</option><option value="cross">Crosswind (sideways wind)</option><option value="general">Cardinal-direction wording</option></select>
+        </div>
+        <p class="kicker">Find the resultant: speed and direction</p>
+        <div class="prompt" id="wPrompt"></div>
+        <div class="fields">
+          <div class="field"><span class="l">Resultant magnitude</span><input class="n" id="wM" autocomplete="off"></div>
+          <div class="field"><span class="l">Resultant direction (standard angle)</span><input class="n" id="wT" autocomplete="off">&deg;</div>
+        </div>
+        <p class="hint">Give the direction as a standard angle, 0&ndash;360&deg;, measured counterclockwise from east.</p>
+        <div class="btns">
+          <button class="b primary" id="wCheck">Check</button>
+          <button class="b" id="wShow">Show solution</button>
+          <button class="b" id="wNext">Next problem</button>
+        </div>
+        <div class="fb" id="wFb" role="status"></div>
+        <div class="work" id="wWork"></div>
+        <details class="tips"><summary>The rules</summary>
+          <ul>
+            <li>To add vectors: split each one into horizontal and vertical parts, add the horizontal parts together, add the vertical parts together, then rebuild.</li>
+            <li>A tailwind adds to the speed; a headwind subtracts from it. Either way the direction over the ground stays the same as the heading.</li>
+            <li>A crosswind is perpendicular to the direction of travel, so ground speed and heading form a right triangle: ground speed = √(speed² + wind²), and the push off-course is tan⁻¹(wind ÷ speed).</li>
+            <li>Wind is named for the direction it blows <i>from</i>: a "wind from the north" blows toward the south.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="mod" id="m-proj" hidden>
+    <div class="main">
+      <div class="board">
+        <svg id="pSvg" viewBox="0 0 480 360" aria-label="Trajectory"></svg>
+        <div class="legend"><span><i class="sw" style="color:var(--base)"></i>path</span><span><i class="sw" style="color:var(--accent)"></i>position at t</span></div>
+      </div>
+      <div class="pane">
+        <div class="row"><label for="pKind">Questions</label>
+          <select id="pKind"><option value="mixed">Mixed</option><option value="ground">Launched from the ground</option><option value="height">Launched off a height, horizontally</option><option value="velt">Velocity at a given time</option></select>
+        </div>
+        <p class="kicker">Find the missing quantities</p>
+        <div class="prompt" id="pPrompt"></div>
+        <div class="fields" id="pF-ground" hidden>
+          <div class="field"><span class="l">Time of flight</span><input class="n" id="pGT" autocomplete="off"> s</div>
+          <div class="field"><span class="l">Maximum height</span><input class="n" id="pGH" autocomplete="off"> m</div>
+          <div class="field"><span class="l">Range</span><input class="n" id="pGR" autocomplete="off"> m</div>
+        </div>
+        <div class="fields" id="pF-height" hidden>
+          <div class="field"><span class="l">Time to land</span><input class="n" id="pHT" autocomplete="off"> s</div>
+          <div class="field"><span class="l">Horizontal distance</span><input class="n" id="pHR" autocomplete="off"> m</div>
+          <div class="field"><span class="l">Landing speed</span><input class="n" id="pHS" autocomplete="off"> m/s</div>
+        </div>
+        <div class="fields" id="pF-velt" hidden>
+          <div class="field"><span class="l">Speed</span><input class="n" id="pVS" autocomplete="off"> m/s</div>
+          <div class="field"><span class="l">Direction from horizontal (+ above, &minus; below)</span><input class="n" id="pVA" autocomplete="off">&deg;</div>
+        </div>
+        <p class="hint">Use gravity = 9.8 m/s&sup2; and ignore air resistance.</p>
+        <div class="btns">
+          <button class="b primary" id="pCheck">Check</button>
+          <button class="b" id="pShow">Show solution</button>
+          <button class="b" id="pNext">Next problem</button>
+        </div>
+        <div class="fb" id="pFb" role="status"></div>
+        <div class="work" id="pWork"></div>
+        <details class="tips"><summary>The rules</summary>
+          <ul>
+            <li>The horizontal velocity never changes during the flight. Only the vertical velocity is affected by gravity.</li>
+            <li>Launched and landed at the same height: time of flight = 2 × (starting vertical velocity) ÷ gravity.</li>
+            <li>Maximum height = (starting vertical velocity)² ÷ (2 × gravity).</li>
+            <li>Range = horizontal velocity × time of flight.</li>
+            <li>Launched horizontally off a height h: time to land = √(2h ÷ gravity). The object falls the same way whether or not it's moving sideways.</li>
+            <li>At any time t, vertical velocity = starting vertical velocity &minus; gravity × t. A negative value means it's already past the top and heading down.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const ri=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const near=(a,b,t)=>Math.abs(a-b)<(t||1e-6);
+const D2R=Math.PI/180, R2D=180/Math.PI;
+const norm360=a=>((a%360)+360)%360;
+const G=9.8;
+
+function fmt1(n){ if(!isFinite(n)) return '?'; let v=Math.round(n*10)/10; if(Object.is(v,-0)) v=0; return (Math.abs(v%1)<1e-9)?String(Math.round(v)):v.toFixed(1); }
+function parseNum(s){ if(s==null) return NaN; s=String(s).trim().replace(/[−–—]/g,'-'); if(!s) return NaN; const v=parseFloat(s); return isFinite(v)?v:NaN; }
+function numEq(raw,target,tolAbs,tolRel){ const v=parseNum(raw); if(!isFinite(v)) return false; const tol=Math.max(tolAbs==null?0.3:tolAbs,(tolRel==null?0.02:tolRel)*Math.abs(target)); return Math.abs(v-target)<=tol; }
+function angleEq(raw,target,tolDeg){ const v=parseNum(raw); if(!isFinite(v)) return false; const a=norm360(v), b=norm360(target); let d=Math.abs(a-b); d=Math.min(d,360-d); return d<=(tolDeg==null?1.5:tolDeg); }
+function signedAngleEq(raw,target,tolDeg){ const v=parseNum(raw); if(!isFinite(v)) return false; return Math.abs(v-target)<=(tolDeg==null?1.5:tolDeg); }
+function mark(el,ok){ el.classList.remove('good','bad'); el.classList.add(ok?'good':'bad'); return ok; }
+function unmark(el){ el.classList.remove('good','bad'); }
+function fb(id,cls,msg){ const e=$(id); e.className='fb '+cls; e.innerHTML=msg; }
+function clearFb(id){ const e=$(id); e.className='fb'; e.innerHTML=''; }
+
+const AXIS={E:0,N:90,W:180,S:270};
+const CYCLE=['E','N','W','S'];
+const WORD={E:'east',N:'north',W:'west',S:'south'};
+function dirWord(d){ return WORD[d]; }
+function cardAngle(prim,deg,sec){ const idx=CYCLE.indexOf(prim); const nxt=CYCLE[(idx+1)%4]; const sign=(sec===nxt)?1:-1; return norm360(AXIS[prim]+sign*deg); }
+function mult15(){ return ri(0,23)*15; }
+function genCardVec(){
+  const useEW=Math.random()<0.5;
+  const prim=useEW?rnd(['E','W']):rnd(['N','S']);
+  const secOpts=useEW?['N','S']:['E','W'];
+  const sec=rnd(secOpts);
+  const deg=ri(2,16)*5;
+  const th=cardAngle(prim,deg,sec);
+  const M=ri(4,12)*5;
+  return {M,th,phrase:deg+'° '+dirWord(sec)+' of '+dirWord(prim)};
+}
+
+let STATS={};
+try{ STATS=JSON.parse(localStorage.getItem('vtl-stats')||'{}')||{}; }catch(e){ STATS={}; }
+function record(mod,ok){ const s=STATS[mod]||(STATS[mod]={r:0,t:0}); s.t++; if(ok) s.r++; try{ localStorage.setItem('vtl-stats',JSON.stringify(STATS)); }catch(e){} paintStats(); }
+function paintStats(){ ['comp','magdir','wind','proj'].forEach(m=>{ const s=STATS[m]; $('ct-'+m).textContent=s&&s.t?s.r+'/'+s.t:''; $('ct-'+m).title=s&&s.t?'Right on the first try: '+s.r+' of '+s.t:''; }); }
+
+function Plot(svg){ this.svg=svg; const vb=svg.getAttribute('viewBox').split(' ').map(Number); this.W=vb[2]; this.H=vb[3]; this.w={x0:-10,x1:10,y0:-10,y1:10}; }
+Plot.prototype.sx=function(x){ const w=this.w; return (x-w.x0)/(w.x1-w.x0)*this.W; };
+Plot.prototype.sy=function(y){ const w=this.w; return (w.y1-y)/(w.y1-w.y0)*this.H; };
+Plot.prototype.el=function(tag,a,parent){ const e=document.createElementNS(NS,tag); for(const k in a) e.setAttribute(k,a[k]); (parent||this.svg).appendChild(e); return e; };
+Plot.prototype.clear=function(){ this.svg.innerHTML=''; };
+function niceStep(span,target){ const raw=span/target, p=Math.pow(10,Math.floor(Math.log10(raw||1))); for(const m of [1,2,5,10]) if(m*p>=raw-1e-12) return m*p; return 10*p; }
+function tickTxt(v){ const r=+v.toFixed(6); return (r<0?'−':'')+Math.abs(r); }
+Plot.prototype.grid=function(step,compass){
+  const w=this.w,W=this.W,H=this.H;
+  const xi=[],yi=[];
+  for(let i=Math.ceil(w.x0/step-1e-9);i*step<=w.x1+1e-9;i++) xi.push(i*step);
+  for(let i=Math.ceil(w.y0/step-1e-9);i*step<=w.y1+1e-9;i++) yi.push(i*step);
+  xi.forEach(x=>{ if(!near(x,0)) this.el('line',{x1:this.sx(x),x2:this.sx(x),y1:0,y2:H,class:'gl'}); });
+  yi.forEach(y=>{ if(!near(y,0)) this.el('line',{y1:this.sy(y),y2:this.sy(y),x1:0,x2:W,class:'gl'}); });
+  const ax=this.sx(0),ay=this.sy(0);
+  this.el('line',{x1:ax,x2:ax,y1:0,y2:H,class:'ga'});
+  this.el('line',{y1:ay,y2:ay,x1:0,x2:W,class:'ga'});
+  if(compass){
+    this.el('text',{x:W-6,y:Math.max(ay-8,14),class:'lbl','text-anchor':'end'}).textContent='E';
+    this.el('text',{x:Math.min(ax+8,W-14),y:16,class:'lbl'}).textContent='N';
+    this.el('text',{x:6,y:Math.max(ay-8,14),class:'lbl'}).textContent='W';
+    this.el('text',{x:Math.min(ax+8,W-14),y:H-6,class:'lbl'}).textContent='S';
+  } else {
+    this.el('text',{x:W-10,y:Math.max(ay-8,14),class:'lbl'}).textContent='x';
+    this.el('text',{x:Math.min(ax+8,W-14),y:16,class:'lbl'}).textContent='y';
+  }
+};
+Plot.prototype.vector=function(x,y,cls,fx,fy){
+  fx=fx||0; fy=fy||0;
+  const x1=this.sx(fx),y1=this.sy(fy),x2=this.sx(x),y2=this.sy(y);
+  this.el('line',{x1,y1,x2,y2,class:cls});
+  const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1;
+  const ux=dx/len,uy=dy/len,px=-uy,py=ux,ah=11,aw=5.5;
+  const bx=x2-ah*ux,by=y2-ah*uy;
+  const pts=[[x2,y2],[bx+aw*px,by+aw*py],[bx-aw*px,by-aw*py]];
+  this.el('polygon',{points:pts.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' '),class:cls+'h'});
+};
+Plot.prototype.dot=function(x,y,cls,r){ this.el('circle',{cx:this.sx(x),cy:this.sy(y),r:r||4.5,class:cls}); };
+Plot.prototype.text=function(x,y,str,cls,anchor,dx,dy){ const t=this.el('text',{x:this.sx(x)+(dx||0),y:this.sy(y)+(dy||0),class:cls||'','text-anchor':anchor||'start'}); t.textContent=str; return t; };
+Plot.prototype.curve=function(fn,cls,x0,x1){ const N=160; let d=''; for(let i=0;i<=N;i++){ const x=x0+(x1-x0)*i/N; const y=fn(x); d+=(i?'L':'M')+this.sx(x).toFixed(1)+' '+this.sy(y).toFixed(1); } this.el('path',{d,class:cls}); };
+function winFor(maxAbs){ const R=Math.max(10,Math.ceil((maxAbs+6)/10)*10); return {x0:-R,x1:R,y0:-R,y1:R}; }
+
+/* 1. COMPONENTS */
+const CP=new Plot($('cSvg'));
+let COMP=null;
+function genComp(){
+  const sel=$('cKind').value;
+  const kind=sel==='mixed'?(Math.random()<0.5?'angle':'cardinal'):sel;
+  const M=ri(4,12)*5;
+  let theta, promptHTML;
+  if(kind==='angle'){
+    do{ theta=ri(1,71)*5; }while(theta%90===0);
+    promptHTML='A vector has a magnitude of <b>'+M+'</b> and points at <b>'+theta+'°</b>, measured counterclockwise from east (the positive x-axis).';
+  } else {
+    const useEW=Math.random()<0.5;
+    const prim=useEW?rnd(['E','W']):rnd(['N','S']);
+    const secOpts=useEW?['N','S']:['E','W'];
+    const sec=rnd(secOpts);
+    const deg=ri(2,16)*5;
+    theta=cardAngle(prim,deg,sec);
+    promptHTML='A vector has a magnitude of <b>'+M+'</b> and points <b>'+deg+'° '+dirWord(sec)+' of '+dirWord(prim)+'</b>.';
+  }
+  const h=M*Math.cos(theta*D2R), v=M*Math.sin(theta*D2R);
+  COMP={M,theta,h,v,kind,attempted:false,done:false};
+  $('cPrompt').innerHTML=promptHTML;
+  $('cH').value=''; $('cV').value=''; unmark($('cH')); unmark($('cV'));
+  clearFb('cFb'); $('cWork').innerHTML='';
+  renderComp();
+}
+function renderComp(){
+  CP.w=winFor(COMP.M);
+  CP.clear();
+  CP.grid(niceStep(2*CP.w.x1,10),true);
+  CP.vector(COMP.h,COMP.v,'vA');
+  CP.text(COMP.h*0.42,COMP.v*0.42,fmt1(COMP.theta)+'°','lbl','middle',0,-6);
+}
+function compWork(){
+  let h='';
+  if(COMP.kind==='cardinal') h+='<p>First change the compass phrase into a standard angle (measured counterclockwise from east): θ = '+fmt1(COMP.theta)+'°.</p>';
+  h+='<p class="math">Horizontal = '+COMP.M+' × cos('+fmt1(COMP.theta)+'°) = '+fmt1(COMP.h)+'</p>';
+  h+='<p class="math">Vertical = '+COMP.M+' × sin('+fmt1(COMP.theta)+'°) = '+fmt1(COMP.v)+'</p>';
+  $('cWork').innerHTML=h;
+}
+$('cCheck').onclick=()=>{
+  if(!COMP||COMP.done) return;
+  const hOK=mark($('cH'),numEq($('cH').value,COMP.h));
+  const vOK=mark($('cV'),numEq($('cV').value,COMP.v));
+  const ok=hOK&&vOK;
+  if(!COMP.attempted){COMP.attempted=true;record('comp',ok);}
+  if(ok){COMP.done=true;fb('cFb','good','Correct.');compWork();}
+  else fb('cFb','bad',(hOK?'Horizontal is right. ':'Horizontal is off. ')+(vOK?'Vertical is right.':'Vertical is off.'));
+};
+$('cShow').onclick=()=>{ if(!COMP) return; if(!COMP.attempted){COMP.attempted=true;record('comp',false);} compWork(); };
+$('cNext').onclick=genComp; $('cKind').onchange=genComp;
+
+/* 2. MAGNITUDE & DIRECTION */
+const MP=new Plot($('mSvg'));
+let MD=null;
+function genMD(){
+  let h,v,M;
+  do{
+    h=ri(-9,9)*5; v=ri(-9,9)*5;
+    M=Math.hypot(h,v);
+  }while(M<15||(h===0&&v===0));
+  const theta=norm360(Math.atan2(v,h)*R2D);
+  MD={h,v,M,theta,attempted:false,done:false};
+  $('mPrompt').innerHTML='A vector has a horizontal part of <b>'+h+'</b> and a vertical part of <b>'+v+'</b>. Find its magnitude and its direction.';
+  $('mM').value=''; $('mT').value=''; unmark($('mM')); unmark($('mT'));
+  clearFb('mFb'); $('mWork').innerHTML='';
+  renderMD();
+}
+function renderMD(){
+  MP.w=winFor(Math.max(Math.abs(MD.h),Math.abs(MD.v)));
+  MP.clear();
+  MP.grid(niceStep(2*MP.w.x1,10),true);
+  MP.vector(MD.h,MD.v,'vA');
+  MP.text(MD.h*0.42,MD.v*0.42,fmt1(MD.theta)+'°','lbl','middle',0,-6);
+}
+function mdWork(){
+  let h='<p class="math">Magnitude = √('+MD.h+'² + '+MD.v+'²) = '+fmt1(MD.M)+'</p>';
+  h+='<p class="math">Direction = tan⁻¹('+MD.v+' ÷ '+MD.h+'), placed in the correct quadrant = '+fmt1(MD.theta)+'°</p>';
+  $('mWork').innerHTML=h;
+}
+$('mCheck').onclick=()=>{
+  if(!MD||MD.done) return;
+  const mOK=mark($('mM'),numEq($('mM').value,MD.M));
+  const tOK=mark($('mT'),angleEq($('mT').value,MD.theta));
+  const ok=mOK&&tOK;
+  if(!MD.attempted){MD.attempted=true;record('magdir',ok);}
+  if(ok){MD.done=true;fb('mFb','good','Correct.');mdWork();}
+  else fb('mFb','bad',(mOK?'Magnitude is right. ':'Magnitude is off. ')+(tOK?'Direction is right.':'Direction is off.'));
+};
+$('mShow').onclick=()=>{ if(!MD) return; if(!MD.attempted){MD.attempted=true;record('magdir',false);} mdWork(); };
+$('mNext').onclick=genMD;
+
+/* 3. VECTORS & WIND */
+const WP=new Plot($('wSvg'));
+let WIND=null;
+function genWindVectors(kind){
+  if(kind==='add'){
+    let A,B;
+    do{ A={M:ri(4,12)*5,th:mult15()}; B={M:ri(4,12)*5,th:mult15()}; }while(A.th===B.th);
+    return {A,B,narrative:'add'};
+  }
+  if(kind==='headtail'){
+    const dir=rnd(['E','N','W','S']);
+    const Vo=ri(8,20)*5;
+    let Vw=rnd([5,10,15,20,25,30]);
+    if(Vw>=Vo) Vw=Math.max(5,Math.floor(Vo/2/5)*5);
+    const tail=Math.random()<0.5;
+    const th=AXIS[dir];
+    return {A:{M:Vo,th}, B:{M:Vw,th:tail?th:norm360(th+180)}, narrative:'headtail', meta:{dir,tail,Vo,Vw}};
+  }
+  if(kind==='cross'){
+    const dir1=rnd(['E','N','W','S']);
+    const idx1=CYCLE.indexOf(dir1);
+    const dir2=rnd([CYCLE[(idx1+1)%4],CYCLE[(idx1+3)%4]]);
+    const Vo=ri(8,20)*5, Vw=ri(3,14)*5;
+    return {A:{M:Vo,th:AXIS[dir1]}, B:{M:Vw,th:AXIS[dir2]}, narrative:'cross', meta:{dir1,dir2,Vo,Vw}};
+  }
+  const A=genCardVec(), B=genCardVec();
+  return {A,B,narrative:'general', meta:{scenario:rnd(['ship','plane'])}};
+}
+function windPrompt(W){
+  const A=W.A,B=W.B;
+  if(W.narrative==='add') return 'Add these two vectors. Find the magnitude and direction of the resultant.<ul><li>Vector A: magnitude '+A.M+' at '+fmt1(A.th)+'°</li><li>Vector B: magnitude '+B.M+' at '+fmt1(B.th)+'°</li></ul>';
+  if(W.narrative==='headtail'){ const m=W.meta; return 'A plane flies due '+dirWord(m.dir)+' at an airspeed of '+m.Vo+' km/h. A '+(m.tail?'tailwind':'headwind')+' blows at '+m.Vw+' km/h, '+(m.tail?'in the same direction the plane is heading':'directly opposite the plane’s heading')+'. Find the plane’s speed and direction over the ground.'; }
+  if(W.narrative==='cross'){ const m=W.meta; return 'A plane flies due '+dirWord(m.dir1)+' at '+m.Vo+' km/h. A crosswind blows due '+dirWord(m.dir2)+' at '+m.Vw+' km/h. Find the plane’s speed and direction over the ground.'; }
+  const m=W.meta, noun=m.scenario==='ship'?'ship':'plane', med=m.scenario==='ship'?'current':'wind';
+  return 'A '+noun+' heads at '+A.M+' km/h, '+A.phrase+'. The '+med+' moves at '+B.M+' km/h, '+B.phrase+'. Find the resultant velocity: speed and direction.';
+}
+function genWind(){
+  const sel=$('wKind').value;
+  const kind=sel==='mixed'?rnd(['add','headtail','cross','general']):sel;
+  const W=genWindVectors(kind);
+  const Ax=W.A.M*Math.cos(W.A.th*D2R), Ay=W.A.M*Math.sin(W.A.th*D2R);
+  const Bx=W.B.M*Math.cos(W.B.th*D2R), By=W.B.M*Math.sin(W.B.th*D2R);
+  const Rx=Ax+Bx, Ry=Ay+By, RM=Math.hypot(Rx,Ry), RT=norm360(Math.atan2(Ry,Rx)*R2D);
+  WIND={...W,Ax,Ay,Bx,By,Rx,Ry,RM,RT,attempted:false,done:false,revealed:false};
+  $('wPrompt').innerHTML=windPrompt(W);
+  $('wM').value=''; $('wT').value=''; unmark($('wM')); unmark($('wT'));
+  clearFb('wFb'); $('wWork').innerHTML='';
+  renderWind();
+}
+function renderWind(){
+  const w=WIND;
+  const maxAbs=Math.max(Math.abs(w.Ax),Math.abs(w.Ay),Math.abs(w.Bx),Math.abs(w.By),Math.abs(w.Rx),Math.abs(w.Ry),Math.abs(w.Ax+w.Bx),Math.abs(w.Ay+w.By));
+  WP.w=winFor(maxAbs);
+  WP.clear();
+  WP.grid(niceStep(2*WP.w.x1,10),true);
+  WP.vector(w.Ax,w.Ay,'vA');
+  WP.vector(w.Ax+w.Bx,w.Ay+w.By,'vB',w.Ax,w.Ay);
+  if(w.done||w.revealed) WP.vector(w.Rx,w.Ry,'vR');
+}
+function windWork(){
+  const w=WIND; let h='';
+  if(w.narrative==='general') h+='<p>Convert each cardinal phrase to a standard angle first: A → '+fmt1(w.A.th)+'°, B → '+fmt1(w.B.th)+'°.</p>';
+  if(w.narrative==='cross') h+='<p>The two velocities are perpendicular, so this is a right triangle: ground speed = √(speed² + wind²), and the push off the original heading is tan⁻¹(wind ÷ speed).</p>';
+  if(w.narrative==='headtail') h+='<p>Head/tailwinds act along the same line as the heading, so the speeds simply add (tailwind) or subtract (headwind), and the direction over the ground matches the heading.</p>';
+  h+='<div class="tw"><table><tr><th></th><th>Horizontal (east/west)</th><th>Vertical (north/south)</th></tr>';
+  h+='<tr><td>First vector</td><td class="math">'+w.A.M+' cos('+fmt1(w.A.th)+'°) = '+fmt1(w.Ax)+'</td><td class="math">'+w.A.M+' sin('+fmt1(w.A.th)+'°) = '+fmt1(w.Ay)+'</td></tr>';
+  h+='<tr><td>Second vector</td><td class="math">'+w.B.M+' cos('+fmt1(w.B.th)+'°) = '+fmt1(w.Bx)+'</td><td class="math">'+w.B.M+' sin('+fmt1(w.B.th)+'°) = '+fmt1(w.By)+'</td></tr>';
+  h+='<tr><td><b>Sum</b></td><td class="math"><b>'+fmt1(w.Rx)+'</b></td><td class="math"><b>'+fmt1(w.Ry)+'</b></td></tr></table></div>';
+  h+='<p class="math">Magnitude = √('+fmt1(w.Rx)+'² + '+fmt1(w.Ry)+'²) = '+fmt1(w.RM)+'</p>';
+  h+='<p class="math">Direction = tan⁻¹('+fmt1(w.Ry)+' ÷ '+fmt1(w.Rx)+'), placed in the correct quadrant = '+fmt1(w.RT)+'°</p>';
+  $('wWork').innerHTML=h;
+}
+$('wCheck').onclick=()=>{
+  if(!WIND||WIND.done) return;
+  const mOK=mark($('wM'),numEq($('wM').value,WIND.RM));
+  const tOK=mark($('wT'),angleEq($('wT').value,WIND.RT));
+  const ok=mOK&&tOK;
+  if(!WIND.attempted){WIND.attempted=true;record('wind',ok);}
+  if(ok){WIND.done=true;fb('wFb','good','Correct.');windWork();renderWind();}
+  else fb('wFb','bad',(mOK?'Magnitude is right. ':'Magnitude is off. ')+(tOK?'Direction is right.':'Direction is off.'));
+};
+$('wShow').onclick=()=>{ if(!WIND) return; if(!WIND.attempted){WIND.attempted=true;record('wind',false);} WIND.revealed=true; windWork(); renderWind(); };
+$('wNext').onclick=genWind; $('wKind').onchange=genWind;
+
+/* 4. PROJECTILE MOTION */
+const PP=new Plot($('pSvg'));
+let PROJ=null;
+function showProjFields(kind){
+  ['ground','height','velt'].forEach(k=>{ $('pF-'+k).hidden=(k!==kind); });
+}
+function genProj(){
+  const sel=$('pKind').value;
+  const kind=sel==='mixed'?rnd(['ground','height','velt']):sel;
+  showProjFields(kind);
+  ['pGT','pGH','pGR','pHT','pHR','pHS','pVS','pVA'].forEach(id=>{ $(id).value=''; unmark($(id)); });
+  clearFb('pFb'); $('pWork').innerHTML='';
+  if(kind==='ground'){
+    const V0=ri(4,10)*5, theta=ri(3,17)*5;
+    const v0x=V0*Math.cos(theta*D2R), v0y=V0*Math.sin(theta*D2R);
+    const t=2*v0y/G, H=(v0y*v0y)/(2*G), R=v0x*t;
+    PROJ={kind,V0,theta,v0x,v0y,t,H,R,attempted:false,done:false};
+    $('pPrompt').innerHTML='A ball is launched from the ground at <b>'+V0+' m/s</b>, <b>'+theta+'°</b> above the horizontal. It lands at the same height it was launched from. Find the time of flight, the maximum height, and the range.';
+    renderProjGround();
+  } else if(kind==='height'){
+    const V0=ri(3,10)*5, h0=ri(1,8)*5;
+    const t=Math.sqrt(2*h0/G), R=V0*t, vyLand=G*t, S=Math.hypot(V0,vyLand);
+    PROJ={kind,V0,h0,t,R,S,vyLand,attempted:false,done:false};
+    $('pPrompt').innerHTML='A ball rolls off a table <b>'+h0+' m</b> high, moving horizontally at <b>'+V0+' m/s</b>. Find the time to land, the horizontal distance it travels, and its speed just before landing.';
+    renderProjHeight();
+  } else {
+    const V0=ri(4,10)*5, theta=ri(3,17)*5;
+    const v0x=V0*Math.cos(theta*D2R), v0y=V0*Math.sin(theta*D2R);
+    const flight=2*v0y/G;
+    let t=Math.round(flight*(0.15+0.7*Math.random())*10)/10;
+    if(t<=0) t=0.1;
+    const vx=v0x, vy=v0y-G*t;
+    const S=Math.hypot(vx,vy), ang=Math.atan2(vy,vx)*R2D;
+    PROJ={kind,V0,theta,v0x,v0y,t,vx,vy,S,ang,attempted:false,done:false};
+    $('pPrompt').innerHTML='A ball is launched at <b>'+V0+' m/s</b>, <b>'+theta+'°</b> above the horizontal. Find its speed and direction at <b>t = '+fmt1(t)+' s</b> after launch.';
+    renderProjVelt();
+  }
+}
+function renderProjGround(){
+  const p=PROJ, x1=p.R+4;
+  PP.w={x0:-2,x1,y0:-2,y1:p.H+4};
+  PP.clear();
+  PP.grid(niceStep(x1+2,10));
+  PP.curve(x=>{ const t=x/p.v0x; return p.v0y*t-0.5*G*t*t; },'traj',0,p.R);
+}
+function renderProjHeight(){
+  const p=PROJ, x1=p.R+4;
+  PP.w={x0:-2,x1,y0:-2,y1:p.h0+4};
+  PP.clear();
+  PP.grid(niceStep(x1+2,10));
+  PP.curve(x=>{ const t=x/p.V0; return p.h0-0.5*G*t*t; },'traj',0,p.R);
+}
+function renderProjVelt(){
+  const p=PROJ, flight=2*p.v0y/G, R=p.v0x*flight, H=(p.v0y*p.v0y)/(2*G);
+  PP.w={x0:-2,x1:R+4,y0:-2,y1:H+4};
+  PP.clear();
+  PP.grid(niceStep(R+6,10));
+  PP.curve(x=>{ const t=x/p.v0x; return p.v0y*t-0.5*G*t*t; },'traj',0,R);
+  const px=p.v0x*p.t, py=p.v0y*p.t-0.5*G*p.t*p.t;
+  PP.dot(px,py,'dotA',5.5);
+  const k=0.4;
+  PP.vector(px+p.vx*k,py+p.vy*k,'vB',px,py);
+}
+function projWork(){
+  const p=PROJ; let h='';
+  if(p.kind==='ground'){
+    h+='<p class="math">Horizontal velocity = '+p.V0+' cos('+p.theta+'°) = '+fmt1(p.v0x)+' m/s</p>';
+    h+='<p class="math">Starting vertical velocity = '+p.V0+' sin('+p.theta+'°) = '+fmt1(p.v0y)+' m/s</p>';
+    h+='<p class="math">Time of flight = 2 × '+fmt1(p.v0y)+' ÷ 9.8 = '+fmt1(p.t)+' s</p>';
+    h+='<p class="math">Maximum height = '+fmt1(p.v0y)+'² ÷ (2 × 9.8) = '+fmt1(p.H)+' m</p>';
+    h+='<p class="math">Range = '+fmt1(p.v0x)+' × '+fmt1(p.t)+' = '+fmt1(p.R)+' m</p>';
+  } else if(p.kind==='height'){
+    h+='<p>Gravity pulls it down the same way whether or not it moves sideways, so the fall time only depends on the height.</p>';
+    h+='<p class="math">Time to land = √(2 × '+p.h0+' ÷ 9.8) = '+fmt1(p.t)+' s</p>';
+    h+='<p class="math">Horizontal distance = '+p.V0+' × '+fmt1(p.t)+' = '+fmt1(p.R)+' m</p>';
+    h+='<p class="math">Vertical velocity at landing = 9.8 × '+fmt1(p.t)+' = '+fmt1(p.vyLand)+' m/s</p>';
+    h+='<p class="math">Landing speed = √('+p.V0+'² + '+fmt1(p.vyLand)+'²) = '+fmt1(p.S)+' m/s</p>';
+  } else {
+    h+='<p class="math">Horizontal velocity (constant) = '+p.V0+' cos('+p.theta+'°) = '+fmt1(p.vx)+' m/s</p>';
+    h+='<p class="math">Starting vertical velocity = '+p.V0+' sin('+p.theta+'°) = '+fmt1(p.v0y)+' m/s</p>';
+    h+='<p class="math">Vertical velocity at t = '+fmt1(p.t)+' s: '+fmt1(p.v0y)+' − 9.8 × '+fmt1(p.t)+' = '+fmt1(p.vy)+' m/s'+(p.vy<0?' (negative means it’s past the top, heading down)':'')+'</p>';
+    h+='<p class="math">Speed = √('+fmt1(p.vx)+'² + '+fmt1(p.vy)+'²) = '+fmt1(p.S)+' m/s</p>';
+    h+='<p class="math">Direction = tan⁻¹('+fmt1(p.vy)+' ÷ '+fmt1(p.vx)+') = '+fmt1(p.ang)+'° from the horizontal</p>';
+  }
+  $('pWork').innerHTML=h;
+}
+$('pCheck').onclick=()=>{
+  if(!PROJ||PROJ.done) return;
+  let ok;
+  if(PROJ.kind==='ground'){
+    const a=mark($('pGT'),numEq($('pGT').value,PROJ.t));
+    const b=mark($('pGH'),numEq($('pGH').value,PROJ.H));
+    const c=mark($('pGR'),numEq($('pGR').value,PROJ.R));
+    ok=a&&b&&c;
+    if(!PROJ.attempted){PROJ.attempted=true;record('proj',ok);}
+    if(ok){PROJ.done=true;fb('pFb','good','Correct.');}
+    else fb('pFb','bad',[a,b,c].filter(Boolean).length+' of 3 right.');
+  } else if(PROJ.kind==='height'){
+    const a=mark($('pHT'),numEq($('pHT').value,PROJ.t));
+    const b=mark($('pHR'),numEq($('pHR').value,PROJ.R));
+    const c=mark($('pHS'),numEq($('pHS').value,PROJ.S));
+    ok=a&&b&&c;
+    if(!PROJ.attempted){PROJ.attempted=true;record('proj',ok);}
+    if(ok){PROJ.done=true;fb('pFb','good','Correct.');}
+    else fb('pFb','bad',[a,b,c].filter(Boolean).length+' of 3 right.');
+  } else {
+    const a=mark($('pVS'),numEq($('pVS').value,PROJ.S));
+    const b=mark($('pVA'),signedAngleEq($('pVA').value,PROJ.ang));
+    ok=a&&b;
+    if(!PROJ.attempted){PROJ.attempted=true;record('proj',ok);}
+    if(ok){PROJ.done=true;fb('pFb','good','Correct.');}
+    else fb('pFb','bad',(a?'Speed is right. ':'Speed is off. ')+(b?'Direction is right.':'Direction is off.'));
+  }
+  if(ok) projWork();
+};
+$('pShow').onclick=()=>{ if(!PROJ) return; if(!PROJ.attempted){PROJ.attempted=true;record('proj',false);} projWork(); };
+$('pNext').onclick=genProj; $('pKind').onchange=genProj;
+
+function setMod(m){
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mod===m?'true':'false'));
+  document.querySelectorAll('.mod').forEach(s=>s.hidden=s.id!=='m-'+m);
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setMod(b.dataset.mod));
+
+genComp(); genMD(); genWind(); genProj(); paintStats();
+})();
+</script>
+</body>
+</html>

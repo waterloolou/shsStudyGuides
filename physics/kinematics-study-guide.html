@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Physics Unit 2B: Kinematics Study Guide</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="doc-page">
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Physics</a></nav>
+<main class="doc">
+<p class="meta">Physics · Unit 2B · Kinematics</p>
+<h1>Kinematics Study Guide</h1>
+<p>Notes on motion in one dimension, graphs, the kinematic equations and free fall, then a 14-problem practice test with a full key. g = 9.8 m/s² throughout; if your teacher uses 10 m/s², your answers will differ slightly.</p>
+
+<h2>Where the easy points leak</h2>
+<p>If you already understand the physics, the difference between an A− and an A is almost always process points, not concepts. Check every answer against this list before you turn it in.</p>
+<ul>
+<li><strong>GUESS every problem.</strong> Write Givens (with symbols and units), Unknown, Equation, Substitute (numbers <em>with units</em> plugged in), Solve (boxed, with units). Skipping the substitute line is the most common lost point.</li>
+<li><strong>Sign convention stated.</strong> Pick up = + (or down = +) and write it down. Then g = −9.8 m/s² for up-is-positive. A thrown-up rock's displacement to the base of a cliff is <em>negative</em>.</li>
+<li><strong>Units on every number,</strong> including in the middle of the work, not just the final answer.</li>
+<li><strong>Sig figs match the givens.</strong> "200." with a decimal point = 3 sig figs; "40." = 2; "500" with no decimal = 1. Round only at the end.</li>
+<li><strong>Unit conversions done first.</strong> km → m, mi/hr → m/s if needed, seconds → minutes when the question asks for minutes.</li>
+<li><strong>Answer the question asked.</strong> "How far above the ground" = a positive height; "how fast" = speed (no sign); "velocity" = magnitude + direction.</li>
+<li><strong>Hidden givens written out.</strong> "From rest" → vᵢ = 0. "Dropped" → vᵢ = 0. "Stops" → v_f = 0. "At the top" → v = 0. "Free fall" → a = −9.8 m/s².</li>
+<li><strong>Qualitative answers use physics words:</strong> "constant velocity," "speeding up in the + direction," "at rest," not just "going fast."</li>
+</ul>
+
+<h2>Core concepts</h2>
+<p>A vector has magnitude <strong>and direction</strong>; a scalar has magnitude only.</p>
+<div class="table-wrap"><table>
+<tr><th>Vector (has direction)</th><th>Scalar partner (no direction)</th></tr>
+<tr><td>Displacement (Δx, m)</td><td>Distance (d, m)</td></tr>
+<tr><td>Velocity (v, m/s)</td><td>Speed (m/s)</td></tr>
+<tr><td>Acceleration (a, m/s²)</td><td>Time (t, s)</td></tr>
+</table></div>
+<ul>
+<li><strong>Average velocity</strong> = displacement ÷ time. <strong>Average speed</strong> = total distance ÷ time. They differ when an object turns around.</li>
+<li><strong>Instantaneous velocity</strong> = velocity at one moment = slope of the tangent line on a d-t graph.</li>
+<li><strong>Acceleration</strong> = rate of change of velocity. Constant velocity (even fast) means a = 0. Someone running at a steady 4.5 m/s has a = 0.</li>
+<li><strong>Constant acceleration</strong> means velocity changes by the same amount every second. At a = 3.25 m/s², v goes up 3.25 m/s each second.</li>
+<li><strong>Speeding up vs slowing down:</strong> speeding up when v and a have the same sign; slowing down when they have opposite signs. Negative acceleration does not always mean slowing down.</li>
+<li><strong>Free fall</strong> = the only force acting is gravity. Acceleration is −9.8 m/s² the whole time: going up, at the top, and coming down. A rock on another planet is still in free fall; it just has a different g.</li>
+</ul>
+
+<h2>Reading graphs and dot diagrams</h2>
+<p>The slope of a d-t graph is velocity; the slope of a v-t graph is acceleration; the area under a v-t graph is displacement.</p>
+<div class="table-wrap"><table>
+<tr><th>What you see</th><th>On a d-t graph it means</th><th>On a v-t graph it means</th></tr>
+<tr><td>Flat horizontal line</td><td>At rest</td><td>Constant velocity (a = 0)</td></tr>
+<tr><td>Straight sloped line</td><td>Constant velocity</td><td>Constant acceleration</td></tr>
+<tr><td>Curve getting steeper</td><td>Speeding up</td><td>Acceleration increasing (rare in this unit)</td></tr>
+<tr><td>Curve flattening out</td><td>Slowing down</td><td>Acceleration decreasing</td></tr>
+<tr><td>Steeper line</td><td>Faster</td><td>Bigger acceleration</td></tr>
+<tr><td>Two lines cross</td><td>Same position: one passes the other</td><td>Same velocity (NOT passing)</td></tr>
+<tr><td>Line below the axis</td><td>Behind the origin</td><td>Moving in the − direction</td></tr>
+</table></div>
+<p><strong>Tangent-line method:</strong> draw a straight line that just touches the curve at the time asked. Pick two far-apart points <em>on your tangent line</em> (not the curve), then slope = Δd ÷ Δt. Show both points in your work.</p>
+<p><strong>Average speed from a graph:</strong> read the final position and the start position, divide by total time. Write the reading off the graph as a given.</p>
+<p><strong>Dot (motion) diagrams:</strong> dots are equal time apart.</p>
+<ul>
+<li>Equal spacing → constant velocity.</li>
+<li>Spacing growing → speeding up. Spacing shrinking → slowing down.</li>
+<li>Wider spacing between two dots → greater average velocity for that interval.</li>
+<li>Car B passes Car A at the moment B's dot moves ahead of A's dot at the same time stamp.</li>
+</ul>
+<p><strong>Sketching v-t graphs:</strong> a swimmer covering 5 m every second → a flat line at v = 5 m/s, so a = 0. A car going from 0 to 70 mi/hr in 5.0 s → a straight line from (0, 0) to (5.0 s, 70 mi/hr). Label both axes with units.</p>
+
+<h2>The equations and how to pick one</h2>
+<p>Pick the equation that contains your three knowns and your one unknown, and is <em>missing</em> the variable you neither know nor need.</p>
+<p>\[ v = \frac{\Delta x}{t} \qquad a = \frac{v_f - v_i}{t} \]</p>
+<p>\[ \Delta x = v_i t + \tfrac{1}{2} a t^2 \qquad v_f^2 = v_i^2 + 2 a \Delta x \qquad \Delta x = \frac{v_i + v_f}{2}\, t \]</p>
+<div class="table-wrap"><table>
+<tr><th>Equation</th><th>Leaves out</th><th>Use it when</th></tr>
+<tr><td>v = Δx / t</td><td>a</td><td>Constant velocity only (cars at steady speed, light travel time)</td></tr>
+<tr><td>a = (v_f − vᵢ) / t</td><td>Δx</td><td>No distance involved (acceleration, take-off time)</td></tr>
+<tr><td>Δx = vᵢt + ½at²</td><td>v_f</td><td>Final speed unknown and not needed (ramp distance, drop time)</td></tr>
+<tr><td>v_f² = vᵢ² + 2aΔx</td><td>t</td><td>No time given or asked (impact speed, max height)</td></tr>
+<tr><td>Δx = ½(vᵢ + v_f)t</td><td>a</td><td>Start and end speeds known, want distance</td></tr>
+</table></div>
+<p><strong>Two-part problems:</strong> solve part (a) for the missing variable, then use it as a given in part (b). Carry unrounded values forward.</p>
+<p><strong>Big-number problems</strong> (light to Jupiter): 780 million km = 7.8 × 10¹¹ m. Then t = d / v, then divide seconds by 60 to get minutes.</p>
+
+<h2>Free fall, throws and cliffs</h2>
+<p>Every free-fall problem is the same four equations with a = −9.8 m/s². The hard part is setting up signs and knowing the hidden givens.</p>
+<p><strong>Facts to know cold</strong></p>
+<ul>
+<li>At the top of the path: <strong>v = 0, but a = −9.8 m/s²</strong> (not zero). Classic trick question.</li>
+<li>Symmetry: time up = time down to the same level. Speed when it returns to the launch height = launch speed (a ball thrown up at 30. m/s comes back at 30. m/s, pointing down).</li>
+<li>Total time in the air (same launch and landing level) = 2 × time to the top.</li>
+<li>Thrown down vs thrown up at the same speed from the same cliff: <strong>same impact speed.</strong> The up-thrown rock comes back past the edge at the same speed, moving down, so from there it is identical to the down-thrown rock. It just takes longer.</li>
+<li>Dropped from rest: vᵢ = 0. Spitting off a ski lift counts as dropped.</li>
+</ul>
+<p><strong>Throw-up recipe</strong></p>
+<ol>
+<li>Time to the top: v_f = 0, so t = −vᵢ / a.</li>
+<li>Max height: v_f² = vᵢ² + 2aΔx with v_f = 0.</li>
+<li>Total time in the air: double step 1.</li>
+</ol>
+<p><strong>Cliff recipe</strong> (thrown up from a 100. m cliff)</p>
+<ol>
+<li>Sketch it. Put the origin at the thrower's hand, up = +.</li>
+<li>Height above <em>the ground</em> = cliff height + max height above the hand. Easy to forget the cliff.</li>
+<li>Time back to the hand's level = 2 × time to the top.</li>
+<li>Time to the base: use Δx = −100. m in Δx = vᵢt + ½at² and solve the quadratic, <em>or</em> find impact speed first with v_f² = vᵢ² + 2aΔx, then t = (v_f − vᵢ) / a. The second way avoids the quadratic.</li>
+<li>Impact speed: v_f² = vᵢ² + 2aΔx with Δx = −100. m. The v_f is negative (moving down); "how fast" wants the positive speed.</li>
+</ol>
+<p><strong>Finding g on another planet:</strong> dropped, so Δx = ½at² → a = 2Δx / t².</p>
+
+<h2>Practice test</h2>
+<p>14 problems in the style of a Unit 2B test. Time yourself (about 40 minutes), use GUESS on every calculation, and grade yourself with the key below, including sig figs and units.</p>
+<p><strong>Concepts</strong></p>
+<ol>
+<li>Which of these are vectors: speed, displacement, time, acceleration, distance, velocity?</li>
+<li>A ball is thrown straight up. At the very top of its path, what are its velocity and its acceleration?</li>
+<li>A car has a velocity of −12 m/s and an acceleration of −3.0 m/s². Is it speeding up or slowing down? Explain.</li>
+<li>A dot diagram shows dots spaced 1 cm, 3 cm, 5 cm and 7 cm apart, taken every 0.5 s. Describe the motion. Is the acceleration constant?</li>
+<li>On a d-t graph, the lines for two runners cross at t = 6 s. What does that mean? What would it mean if the lines crossed on a v-t graph instead?</li>
+</ol>
+<p><strong>Calculations</strong></p>
+<ol start="6">
+<li>Sound travels at 343 m/s. Lightning strikes 1.7 km away. How many seconds until you hear the thunder?</li>
+<li>A car travels 360. m in 18.0 s at constant velocity.
+<ol type="a"><li>What is its velocity?</li><li>It then speeds up to 30.0 m/s in 4.00 s. What is its acceleration?</li></ol></li>
+<li>A sprinter starts from rest and accelerates at 2.0 m/s² for 6.0 s.
+<ol type="a"><li>How fast is she going at the end?</li><li>How far did she run?</li></ol></li>
+<li>A cyclist moving at 18 m/s brakes with an acceleration of −4.5 m/s².
+<ol type="a"><li>How long does it take her to stop?</li><li>How long are her skid marks?</li></ol></li>
+<li>A v-t graph is a straight line from (0 s, 0 m/s) to (8.0 s, 24 m/s). Find the acceleration and the displacement.</li>
+</ol>
+<p><strong>Free fall</strong> (g = 9.8 m/s²)</p>
+<ol start="11">
+<li>A rock is dropped off a bridge and hits the water 2.5 s later.
+<ol type="a"><li>How high is the bridge?</li><li>How fast is the rock moving just before it hits?</li></ol></li>
+<li>An astronaut drops a wrench from 12.0 m on a moon and it takes 2.0 s to land. What is g on that moon?</li>
+<li>An arrow is shot straight up at 49 m/s.
+<ol type="a"><li>How long until it reaches the top?</li><li>How long is it in the air in total?</li><li>How high does it go?</li></ol></li>
+<li>Standing on a 60.0 m cliff, you throw a ball straight up at 20.0 m/s. It misses the cliff on the way down.
+<ol type="a"><li>How high above the ground does it get?</li><li>How long until it returns to your hand level?</li><li>How fast is it moving just before it hits the ground?</li><li>How long after the throw does it hit the ground?</li></ol></li>
+</ol>
+
+<h2>Answer key</h2>
+<p>Check the setup, not just the number: a right answer with no substitute line or units would still lose points on a real test.</p>
+<details><summary>Concepts (1–5)</summary>
+<ol>
+<li>Vectors: displacement, velocity, acceleration. Scalars: speed, distance, time.</li>
+<li>v = 0 m/s; a = −9.8 m/s² (gravity never turns off).</li>
+<li>Speeding up. v and a have the same sign, so it is speeding up in the − direction.</li>
+<li>Speeding up. The gaps grow by the same 2 cm each interval, so the acceleration is constant.</li>
+<li>On a d-t graph: same position at 6 s, so one runner passes the other. On a v-t graph: same velocity at that moment only, not the same place.</li>
+</ol></details>
+<details><summary>Calculations (6–10)</summary>
+<ol start="6">
+<li>G: v = 343 m/s, d = 1.7 km = 1700 m. U: t. E: t = d / v = 1700 m ÷ 343 m/s = <strong>5.0 s</strong> (2 sig figs from 1.7).</li>
+<li>(a) v = 360. m ÷ 18.0 s = <strong>20.0 m/s</strong><br>(b) a = (30.0 m/s − 20.0 m/s) ÷ 4.00 s = <strong>2.50 m/s²</strong></li>
+<li>(a) v_f = 0 + (2.0 m/s²)(6.0 s) = <strong>12 m/s</strong><br>(b) Δx = 0 + ½(2.0 m/s²)(6.0 s)² = <strong>36 m</strong></li>
+<li>(a) t = (0 − 18 m/s) ÷ (−4.5 m/s²) = <strong>4.0 s</strong><br>(b) Δx = (0 − (18 m/s)²) ÷ (2 × −4.5 m/s²) = <strong>36 m</strong></li>
+<li>a = slope = 24 m/s ÷ 8.0 s = <strong>3.0 m/s²</strong>. Δx = area = ½(8.0 s)(24 m/s) = <strong>96 m</strong>.</li>
+</ol></details>
+<details><summary>Free fall (11–14)</summary>
+<ol start="11">
+<li>Up = +, so Δx is negative.<br>(a) Δx = ½(−9.8 m/s²)(2.5 s)² = −30.6 m → height = <strong>31 m</strong><br>(b) v_f = (−9.8 m/s²)(2.5 s) = −24.5 m/s → speed = <strong>25 m/s</strong></li>
+<li>a = 2Δx / t² = 2(12.0 m) ÷ (2.0 s)² = <strong>6.0 m/s²</strong></li>
+<li>(a) t = (0 − 49 m/s) ÷ (−9.8 m/s²) = <strong>5.0 s</strong><br>(b) 2 × 5.0 s = <strong>10. s</strong><br>(c) Δx = (0 − (49 m/s)²) ÷ (2 × −9.8 m/s²) = 122.5 m → <strong>1.2 × 10² m</strong></li>
+<li>Origin at your hand, up = +.<br>(a) Rise above hand = (0 − (20.0 m/s)²) ÷ (2 × −9.8 m/s²) = 20.4 m. Above ground = 20.4 m + 60.0 m = <strong>80.4 m</strong><br>(b) Time to top = 20.0 m/s ÷ 9.8 m/s² = 2.04 s, so back at hand level at <strong>4.08 s</strong><br>(c) v_f² = (20.0 m/s)² + 2(−9.8 m/s²)(−60.0 m) = 1576 m²/s² → v_f = −39.7 m/s → speed = <strong>39.7 m/s</strong><br>(d) t = (−39.7 m/s − 20.0 m/s) ÷ (−9.8 m/s²) = <strong>6.09 s</strong></li>
+</ol></details>
+<p><strong>Scoring:</strong> if you missed only sig figs or units, go back to the checklist at the top. If you missed a setup, redo that problem type before the test.</p>
+</main>
+</body>
+</html>

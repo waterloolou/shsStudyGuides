@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unité 1 Accent Drill</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<style>
+:root{
+  --card-bg:var(--card); --rule-strong:var(--line); --margin:var(--red);
+  --good:var(--green); --good-bg:var(--green-soft); --warn:#8a5a12; --warn-bg:#f6ebd2; --bad:var(--red); --bad-bg:var(--red-soft);
+  --chip:var(--paper-2);
+  --f-display:var(--f-head);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5}
+.page{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+header .meta-line{color:var(--muted);font-size:14px;margin:0 0 4px}
+header h1{font-family:var(--f-display);font-weight:600;font-size:clamp(30px,6vw,40px);line-height:1.1;margin:0}
+header h1 span{color:var(--margin)}
+header p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.label{font-size:13px;color:var(--muted);font-weight:700}
+.controls{display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;border:1px solid var(--rule-strong);background:var(--card);color:var(--ink);padding:6px 11px;border-radius:3px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chip:focus-visible,.btn:focus-visible,.key:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+
+/* ruled notebook card with a red margin line */
+.card{position:relative;background-color:var(--card-bg);border:1px solid var(--rule-strong);border-radius:3px;padding:22px 20px 22px 56px;
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px);
+  background-size:100% 32px;background-position:0 -1px;display:flex;flex-direction:column;gap:14px}
+.card::before{content:"";position:absolute;top:0;bottom:0;left:40px;width:1px;background:var(--margin);opacity:.7}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cat{background:var(--chip);color:var(--ink);padding:2px 8px;border-radius:3px}
+.prompt{font-family:var(--f-display);font-weight:600;font-size:clamp(23px,5vw,30px);line-height:1.2;margin:0;background:var(--card-bg);padding:2px 4px;margin-left:-4px;width:fit-content;max-width:100%}
+.note{font-size:15px;color:var(--muted);background:var(--card-bg);width:fit-content;padding:0 4px;margin-left:-4px}
+#answer{font-family:var(--f-mono);font-size:21px;width:100%;padding:11px 13px;border:1px solid var(--ink);border-radius:3px;background:var(--card-bg);color:var(--ink)}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.key{font-family:var(--f-mono);font-size:19px;min-width:42px;height:42px;border:1px solid var(--rule-strong);background:var(--card-bg);color:var(--ink);border-radius:3px;cursor:pointer}
+.key:hover{border-color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-weight:700;padding:10px 16px;border-radius:3px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.btn.ghost{background:var(--card-bg);color:var(--ink)}
+.fb{border-radius:3px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.fb.good{background:var(--good-bg);color:var(--good)}
+.fb.warn{background:var(--warn-bg);color:var(--warn)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb strong{font-size:17px}
+.diff{font-family:var(--f-mono);font-size:20px;color:var(--ink);overflow-wrap:anywhere}
+.diff small{font-family:var(--f-body);font-size:13px;color:var(--muted);display:block}
+.hl{background:var(--hl);color:var(--ink);border-radius:2px;padding:0 1px}
+.add{background:var(--good);color:#fff;border-radius:2px;padding:0 1px}
+.del{background:var(--bad);color:#fff;border-radius:2px;padding:0 1px;text-decoration:line-through}
+.stats{display:flex;flex-wrap:wrap;gap:20px;font-variant-numeric:tabular-nums}
+.stat b{font-family:var(--f-display);font-size:28px;display:block;line-height:1}
+.stat span{font-size:13px;color:var(--muted)}
+.missed{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.missed li{background:var(--card-bg);width:fit-content;padding:0 4px}
+.missed code{font-family:var(--f-mono);font-weight:500}
+details{border-top:1px solid var(--rule-strong);padding-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.ref{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.ref div{min-width:0}
+.ref h3{font-family:var(--f-display);font-size:18px;margin:0 0 4px}
+.ref p{margin:0;font-size:15px;color:var(--muted)}
+.ref code{font-family:var(--f-mono);color:var(--ink)}
+@media (max-width:480px){.card{padding-left:44px}.card::before{left:30px}}
+</style>
+</head>
+<body>
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">French</a></nav>
+<div class="page">
+<div class="wrap">
+  <header>
+    <p class="meta-line">French · EntreCultures 1 · Unité 1</p>
+    <h1>Unité 1 <span>accent</span> drill</h1>
+    <p>See the English, type the French. Accent slips and spelling slips are graded separately, and every miss has to be retyped correctly before you move on.</p>
+  </header>
+
+  <section class="controls" aria-label="Choose what to practice">
+    <div class="label">Practice</div>
+    <div class="chips" id="cats"></div>
+    <div class="row">
+      <div class="chips" id="sizes"></div>
+      <button class="btn ghost" id="restart" type="button">Start new round</button>
+    </div>
+  </section>
+
+  <main class="card" id="card" aria-live="polite"></main>
+
+  <details>
+    <summary>Accent patterns from this unit</summary>
+    <div class="ref">
+      <div><h3>é — accent aigu</h3><p>The most common one. Sounds like "ay": <code>économie</code>, <code>énergique</code>, <code>dévoué</code>, <code>préférer</code>, <code>étudier</code>, <code>périscolaire</code>.</p></div>
+      <div><h3>è — accent grave</h3><p>Open "eh" sound, usually before a consonant + silent e: <code>infirmière</code>, <code>conseillère</code>, <code>je préfère</code>, <code>j'achète</code>.</p></div>
+      <div><h3>-ier → -ière</h3><p>Feminine adds the grave: <code>infirmier → infirmière</code>, <code>conseiller → conseillère</code>.</p></div>
+      <div><h3>-eur → -euse, -if → -ive</h3><p><code>travailleur → travailleuse</code>, <code>créatif → créative</code>, <code>positif → positive</code>. No accents added.</p></div>
+      <div><h3>ê, î, â — circonflexe</h3><p>Often marks a lost "s": <code>entraîneur</code> (old <i>traisner</i>), <code>prêt</code>, <code>fête</code>.</p></div>
+      <div><h3>préférer stem change</h3><p>Two accents. The second flips to grave when the ending is silent: <code>je préfère</code>, <code>ils préfèrent</code> but <code>nous préférons</code>, <code>vous préférez</code>.</p></div>
+    </div>
+  </details>
+</div>
+</div>
+
+<script>
+const CATS={cal:"Calendar & subjects",time:"Times of day",places:"Places",staff:"Staff & describing",habits:"Habits",freq:"Frequency",gram:"Grammar"};
+// [cat, prompt, answer, note?, alternates?]
+const D=[
+["cal","school year","l'année scolaire"],["cal","holiday","le jour férié"],["cal","back-to-school","la rentrée"],["cal","vacation","les vacances"],
+["cal","I'm going to take a … class","je vais suivre un cours de"],["cal","German (the subject)","l'allemand"],["cal","choir","la chorale"],["cal","economics","l'économie"],
+["cal","history-geography","l'histoire-géo"],["cal","orchestra","l'orchestre"],["cal","physics-chemistry","la physique-chimie"],
+["time","at the beginning of the day","en début de journée"],["time","before school","avant les cours"],["time","at the end of the day","en fin de journée"],
+["time","after school","après les cours"],["time","free, unscheduled time","le temps libre"],["time","study hall","la permanence",null,["la perm"]],
+["places","reception area","l'accueil"],["places","main office","le bureau central"],["places","sports complex","le complexe sportif"],["places","hallway","le couloir"],
+["places","student lounge","le foyer"],["places","nurse's office","l'infirmerie"],["places","laboratory","le laboratoire"],["places","parking lot","le parking"],
+["places","computer lab","la salle informatique",null,["la salle info"]],["places","sports field","le terrain de sport"],
+["staff","school counselor (man)","le conseiller d'orientation"],["staff","school counselor (woman)","la conseillère d'orientation"],
+["staff","library media specialist","le documentaliste","either gender",["la documentaliste"]],["staff","coach / trainer","l'entraîneur"],
+["staff","nurse (man)","l'infirmier"],["staff","nurse (woman)","l'infirmière"],["staff","high school principal (man)","le proviseur"],
+["staff","assistant principal (man)","le proviseur adjoint"],["staff","secretary","le secrétaire","either gender",["la secrétaire"]],
+["staff","hall monitor (man)","le surveillant"],["staff","hall monitor (woman)","la surveillante"],
+["staff","He/She is a … person","c'est quelqu'un de"],["staff","dynamic","dynamique"],["staff","energetic","énergique"],["staff","positive (masculine)","positif"],["staff","positive (feminine)","positive"],
+["habits","to access the class's online learning platform","accéder à la plate-forme de la classe",null,["accéder à la plateforme de la classe"]],
+["habits","extracurricular activity","l'activité périscolaire"],["habits","to study flashcards","étudier des fiches de révision"],["habits","to be part of a team","faire partie d'une équipe"],
+["habits","to take a break","faire une pause"],["habits","to share online resources","partager des ressources en ligne"],["habits","to participate in a club","participer à un club"],
+["habits","to take notes","prendre des notes"],["habits","to wait until the last minute","attendre le dernier moment"],["habits","to sleep late","dormir tard"],
+["habits","to look at my phone instead of sleeping","regarder mon portable au lieu de dormir"],["habits","to use my phone in class","utiliser mon portable en classe"],
+["freq","from time to time","de temps en temps"],["freq","never","jamais"],["freq","sometimes","parfois"],["freq","rarely","rarement"],["freq","often","souvent"],
+["freq","every day","tous les jours"],["freq","all the time","tout le temps"],["freq","once a week","une fois par semaine"],
+["gram","aller — je ___","vais"],["gram","aller — tu ___","vas"],["gram","aller — il/elle/on ___","va"],["gram","aller — nous ___","allons"],["gram","aller — vous ___","allez"],["gram","aller — ils/elles ___","vont"],
+["gram","préférer — je ___","préfère"],["gram","préférer — tu ___","préfères"],["gram","préférer — nous ___","préférons"],["gram","préférer — vous ___","préférez"],["gram","préférer — ils ___","préfèrent"],
+["gram","Feminine of principal","principale"],["gram","Feminine of surveillant","surveillante"],["gram","Feminine of infirmier","infirmière"],
+["gram","Feminine of dévoué","dévouée"],["gram","Feminine of créatif","créative"],["gram","Feminine of travailleur","travailleuse"],
+["gram","I like to speak French.","J'aime parler français."],["gram","Do you prefer to read or to play guitar?","Tu préfères lire ou jouer de la guitare ?"],
+["gram","I'm going to study.","Je vais étudier."],["gram","I don't like to read.","Je n'aime pas lire."],["gram","I'm not going to study.","Je ne vais pas étudier."],
+["gram","I study more in high school.","J'étudie plus au lycée."],["gram","I study more than my brother.","J'étudie plus que mon frère."],
+["gram","I study more often than my brother.","J'étudie plus souvent que mon frère."],["gram","I buy more books than video games.","J'achète plus de livres que de jeux vidéo."]
+].map((r,i)=>({id:i,cat:r[0],en:r[1],fr:r[2],note:r[3]||null,alts:r[4]||[]}));
+
+const P="fr-u1-";
+const store={get(k,d){try{const v=localStorage.getItem(P+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(P+k,JSON.stringify(v))}catch(e){}}};
+let weak=store.get("weak",{});
+let sel=new Set(store.get("cats",Object.keys(CATS)));
+let size=store.get("size",20);
+let S;
+
+const norm=s=>s.normalize("NFC").toLowerCase().replace(/[’‘`´]/g,"'").replace(/\s*'\s*/g,"'").replace(/\s+/g," ").replace(/[\s?!.,]+$/,"").trim();
+const strip=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").normalize("NFC").replace(/-/g," ");
+const ART=/^(le |la |les |l')/;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function grade(input,it){
+  const u=norm(input); const answers=[it.fr,...it.alts];
+  for(const a of answers) if(u===norm(a)) return {kind:"good",target:a};
+  for(const a of answers) if(strip(u)===strip(norm(a))) return {kind:"accent",target:a};
+  for(const a of answers){const n=norm(a); if(ART.test(n)){const rest=n.replace(ART,""); if(u===rest||strip(u)===strip(rest)) return {kind:"article",target:a};}}
+  let best=answers[0],bd=1e9; for(const a of answers){const d=dist(u,norm(a)); if(d<bd){bd=d;best=a}}
+  return {kind:"bad",target:best};
+}
+function dist(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+
+function accentDiff(u,t){
+  const U=[...u],T=[...t];let su="",st="";
+  for(let i=0;i<Math.max(U.length,T.length);i++){const a=U[i]||"",b=T[i]||"";
+    if(a===b){su+=esc(a);st+=esc(b)}else{su+=`<span class="hl">${esc(a)||"·"}</span>`;st+=`<span class="hl">${esc(b)}</span>`}}
+  return {su,st};
+}
+function lcsDiff(u,t){
+  const a=[...u],b=[...t],m=a.length,n=b.length,L=Array.from({length:m+1},()=>Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  let i=0,j=0,su="",st="";
+  while(i<m||j<n){
+    if(i<m&&j<n&&a[i]===b[j]){su+=esc(a[i]);st+=esc(b[j]);i++;j++}
+    else if(j<n&&(i>=m||L[i][j+1]>=L[i+1][j])){st+=`<span class="add">${esc(b[j])}</span>`;j++}
+    else{su+=`<span class="del">${esc(a[i])}</span>`;i++}
+  }
+  return {su,st};
+}
+const accented=s=>[...new Set([...s.normalize("NFC")].filter(c=>c.normalize("NFD").length>1))];
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(){
+  let pool=sel.has("weak")?D.filter(d=>(weak[d.id]||0)>0):D.filter(d=>sel.has(d.cat));
+  if(sel.has("weak")) pool.sort((x,y)=>(weak[y.id]||0)-(weak[x.id]||0));
+  if(!pool.length){S=null;render();return}
+  pool=shuffle(pool.slice()); if(size!=="all") pool=pool.slice(0,size);
+  S={queue:pool,total:pool.length,done:0,first:0,accentMiss:0,spellMiss:0,missed:new Map(),phase:"ask",res:null,tries:new Set(),hint:false};
+  render();
+}
+
+function render(){
+  renderControls();
+  const c=document.getElementById("card");
+  if(!S){c.innerHTML=`<p class="prompt">${sel.has("weak")?"No weak words yet":"Pick at least one topic"}</p><p class="note">${sel.has("weak")?"Words you miss get saved here. Do a normal round first.":"Choose a topic above, then start a round."}</p>`;return}
+  if(!S.queue.length) return renderEnd(c);
+  const it=S.queue[0];
+  const fixing=S.phase==="fix";
+  let fb="";
+  if(S.res){
+    const r=S.res,u=norm(S.lastInput),t=norm(r.target);
+    if(r.kind==="good") fb=`<div class="fb good"><strong>Correct.</strong><div class="diff">${esc(r.target)}</div></div>`;
+    else if(r.kind==="accent"){const d=accentDiff(u,t);fb=`<div class="fb warn"><strong>Spelling is right. Check the accents.</strong><div class="diff"><small>You typed</small>${d.su}</div><div class="diff"><small>Correct</small>${d.st}</div></div>`}
+    else if(r.kind==="article") fb=`<div class="fb warn"><strong>Include the article. It tells you the gender.</strong><div class="diff"><small>Correct</small>${esc(r.target)}</div></div>`;
+    else {const d=lcsDiff(u,t);fb=`<div class="fb bad"><strong>Not quite.</strong><div class="diff"><small>You typed (red = extra)</small>${d.su||"—"}</div><div class="diff"><small>Correct (green = missing)</small>${d.st}</div></div>`}
+  }
+  const acc=accented(it.fr);
+  const hint=S.hint?`<p class="note">${acc.length?`Uses ${acc.length===1?"this accented letter":"these accented letters"}: <b>${acc.join("  ")}</b>`:"No accents in this one."} · ${[...it.fr].length} characters</p>`:"";
+  c.innerHTML=`
+    <div class="meta"><span class="cat">${CATS[it.cat]}</span><span>${S.done} / ${S.total} done</span></div>
+    <p class="prompt">${esc(it.en)}</p>
+    ${it.note?`<p class="note">${esc(it.note)}</p>`:""}
+    ${hint}
+    <label class="label" for="answer">${fixing?"Type the correct version to continue":S.phase==="next"?"Press Enter for the next one":"Your French"}</label>
+    <input id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" lang="fr" ${S.phase==="next"?"readonly":""}>
+    <div class="keys" aria-label="Accent keys">${["é","è","ê","à","â","ç","ô","î","ï","û","ù","ë","œ"].map(k=>`<button type="button" class="key" data-k="${k}">${k}</button>`).join("")}</div>
+    ${fb}
+    <div class="actions">
+      <button class="btn" id="go" type="button">${S.phase==="next"?"Next":"Check"}</button>
+      ${S.phase==="ask"&&!S.hint?`<button class="btn ghost" id="hint" type="button">Accent hint</button>`:""}
+      ${S.phase!=="next"?`<button class="btn ghost" id="skip" type="button">${fixing?"Skip retype":"Show answer"}</button>`:""}
+    </div>`;
+  const inp=document.getElementById("answer");
+  inp.focus({preventScroll:true});
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();act()}});
+  c.querySelectorAll(".key").forEach(b=>{b.addEventListener("mousedown",e=>e.preventDefault());b.addEventListener("click",()=>{if(inp.readOnly)return;const s=inp.selectionStart,e=inp.selectionEnd;inp.value=inp.value.slice(0,s)+b.dataset.k+inp.value.slice(e);inp.setSelectionRange(s+1,s+1);inp.focus()})});
+  document.getElementById("go").onclick=act;
+  const h=document.getElementById("hint"); if(h) h.onclick=()=>{S.hint=true;render()};
+  const sk=document.getElementById("skip"); if(sk) sk.onclick=()=>{
+    if(S.phase==="ask"){S.lastInput="";S.res={kind:"bad",target:it.fr};miss(it,"bad");S.phase="fix";render()}
+    else next(true);
+  };
+}
+
+function miss(it,kind){
+  if(kind==="accent")S.accentMiss++;else S.spellMiss++;
+  S.missed.set(it.id,{it,kind});
+  weak[it.id]=(weak[it.id]||0)+1;store.set("weak",weak);
+}
+function act(){
+  const inp=document.getElementById("answer"),it=S.queue[0],v=inp.value;
+  if(S.phase==="next")return next(false);
+  if(!v.trim())return;
+  const r=grade(v,it);
+  if(S.phase==="ask"){
+    S.lastInput=v;S.res=r;
+    if(r.kind==="good"){S.first++;if(weak[it.id]){weak[it.id]=Math.max(0,weak[it.id]-1);store.set("weak",weak)}S.phase="next"}
+    else{miss(it,r.kind==="accent"?"accent":"bad");S.phase="fix"}
+    render();
+  } else if(S.phase==="fix"){
+    if(r.kind==="good"){next(true)}
+    else{S.lastInput=v;S.res=r;render()}
+  }
+}
+function next(requeue){
+  const it=S.queue.shift();
+  if(requeue){S.queue.splice(Math.min(3,S.queue.length),0,it)} else S.done++;
+  S.phase="ask";S.res=null;S.hint=false;
+  render();
+}
+function renderEnd(c){
+  const m=[...S.missed.values()];
+  c.innerHTML=`
+    <p class="prompt">Round done</p>
+    <div class="stats">
+      <div class="stat"><b>${S.first}/${S.total}</b><span>Right first try</span></div>
+      <div class="stat"><b>${S.accentMiss}</b><span>Accent slips</span></div>
+      <div class="stat"><b>${S.spellMiss}</b><span>Spelling slips</span></div>
+    </div>
+    ${m.length?`<div class="label">Review these</div><ul class="missed">${m.map(x=>`<li>${esc(x.it.en)} → <code>${esc(x.it.fr)}</code>${x.kind==="accent"?" (accent)":""}</li>`).join("")}</ul>`:`<p class="note">No misses. Try "My weak words" or a bigger round.</p>`}
+    <div class="actions"><button class="btn" id="again" type="button">New round</button>${m.length?`<button class="btn ghost" id="weakbtn" type="button">Drill my weak words</button>`:""}</div>`;
+  document.getElementById("again").onclick=start;
+  const w=document.getElementById("weakbtn"); if(w) w.onclick=()=>{sel=new Set(["weak"]);store.set("cats",[...sel]);start()};
+}
+
+function renderControls(){
+  const cats=document.getElementById("cats");
+  const nWeak=D.filter(d=>(weak[d.id]||0)>0).length;
+  const all=Object.keys(CATS).every(k=>sel.has(k));
+  cats.innerHTML=`<button class="chip" data-c="all" aria-pressed="${all}">Everything</button>`+
+    Object.entries(CATS).map(([k,v])=>`<button class="chip" data-c="${k}" aria-pressed="${sel.has(k)}">${v}</button>`).join("")+
+    `<button class="chip" data-c="weak" aria-pressed="${sel.has("weak")}">My weak words (${nWeak})</button>`;
+  cats.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+    const k=b.dataset.c;
+    if(k==="all") sel=new Set(Object.keys(CATS));
+    else if(k==="weak") sel=new Set(["weak"]);
+    else{sel.delete("weak");if(all){sel=new Set([k])}else if(sel.has(k))sel.delete(k);else sel.add(k)}
+    store.set("cats",[...sel]);start();
+  });
+  const sz=document.getElementById("sizes");
+  sz.innerHTML=`<span class="label" style="align-self:center">Round</span>`+[10,20,40,"all"].map(n=>`<button class="chip" data-s="${n}" aria-pressed="${size===n}">${n==="all"?"All":n}</button>`).join("");
+  sz.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{size=b.dataset.s==="all"?"all":+b.dataset.s;store.set("size",size);start()});
+}
+document.getElementById("restart").onclick=start;
+start();
+</script>
+</body>
+</html>

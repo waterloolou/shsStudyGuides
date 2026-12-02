@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kinematics Quiz Trainer</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<style>
+:root{
+  --bg:var(--paper); --accent:var(--blue); --accent-soft:var(--blue-soft);
+  --good:var(--green); --good-soft:var(--green-soft); --bad:var(--red); --bad-soft:var(--red-soft);
+  --display:var(--f-head); --body:var(--f-body); --mono:var(--f-mono);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding-block:28px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:20px}
+header h1{font-family:var(--display);font-weight:600;font-size:clamp(30px,6vw,42px);line-height:1.1;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font:600 15px var(--body);padding:9px 14px;min-height:44px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--muted);font-weight:600}
+.bar{height:4px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.q{font:600 19px/1.4 var(--display);margin:0;text-wrap:pretty}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;font:inherit;font-size:16.5px;padding:11px 14px;border-radius:var(--radius);border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:baseline}
+.opt b{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--muted);flex:none}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.dim{opacity:.55}
+.fb{padding:12px 14px;font-size:16px}
+.fb.good{background:var(--good-soft);border-left:3px solid var(--good)}
+.fb.bad{background:var(--bad-soft);border-left:3px solid var(--bad)}
+.fb strong{display:block;margin-bottom:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:600 15px var(--body);padding:10px 18px;min-height:44px;border-radius:var(--radius);border:1px solid var(--accent);background:var(--accent);color:var(--paper);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible,.opt:focus-visible,.tab:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.setup{background:var(--paper-2);border-left:3px solid var(--accent);padding:14px 16px;margin:0}
+.setup .tag{display:block;font-size:13px;font-weight:600;color:var(--accent);margin-bottom:4px}
+.part{font-family:var(--display);font-weight:600;font-size:19px;margin:0}
+.done{display:flex;flex-direction:column;gap:6px;border-left:2px solid var(--line);padding-left:14px}
+.done div{font-size:15px;color:var(--muted)}
+.done div span{color:var(--ink);font-weight:600}
+.done .ok::before{content:"✓ ";color:var(--good);font-weight:700}
+.done .miss::before{content:"↻ ";color:var(--bad);font-weight:700}
+.num{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.num input{font:500 17px var(--mono);width:150px;padding:9px 12px;border-radius:var(--radius);border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.num .unit{font-family:var(--mono);color:var(--muted)}
+.mono{font-family:var(--mono);font-size:.92em}
+.eq{font-family:var(--mono);font-size:15px}
+.score{font-family:var(--display);font-weight:600;font-size:52px;line-height:1;margin:0}
+.miss-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.hint{color:var(--muted);font-size:15px;margin:0}
+mark{background:var(--hl);color:inherit;padding:0 2px}
+@media (prefers-reduced-motion: reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Physics</a></nav>
+<div class="wrap">
+  <header>
+    <h1>Kinematics Quiz Trainer</h1>
+    <p>Set up like a Unit 2B kinematics quiz: 15 conceptual multiple-choice questions, then 3 written problems broken into steps.</p>
+  </header>
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tab-mc" role="tab" aria-selected="true">Multiple choice · 15</button>
+    <button class="tab" id="tab-wr" role="tab" aria-selected="false">Written response · 3</button>
+  </div>
+  <main id="app"></main>
+</div>
+
+<script>
+const E = {
+  v:  'v = Δx / t',
+  a:  'a = (v<sub>f</sub> − v<sub>i</sub>) / t',
+  x:  'Δx = v<sub>i</sub>t + ½at²',
+  vf2:'v<sub>f</sub>² = v<sub>i</sub>² + 2aΔx',
+  avg:'Δx = ½(v<sub>i</sub> + v<sub>f</sub>)t'
+};
+
+const MC = [
+ {q:"Which list contains only vector quantities?",o:["Distance, speed, time","Displacement, velocity, acceleration","Displacement, speed, acceleration","Velocity, time, distance"],a:1,
+  x:"Vectors have direction: displacement, velocity, acceleration. Their scalar partners are distance, speed and time."},
+ {q:"A ball is thrown straight up. At the very top of its path, what are its velocity and acceleration?",o:["v = 0 and a = 0","v = 0 and a = 9.8 m/s² downward","v = 9.8 m/s and a = 0","v = 9.8 m/s downward and a = 9.8 m/s² downward"],a:1,
+  x:"It stops for an instant, so v = 0. Gravity never turns off, so a is still 9.8 m/s² downward. This is the most common trick question."},
+ {q:"A car has a velocity of −12 m/s and an acceleration of −3 m/s². What is it doing?",o:["Slowing down","Moving at constant velocity","Speeding up in the negative direction","It is at rest"],a:2,
+  x:"Same sign for v and a means speeding up. Negative acceleration does not automatically mean slowing down."},
+ {q:"On a position-time (d-t) graph, a flat horizontal line means the object is:",o:["At rest","Moving at constant velocity","Accelerating","In free fall"],a:0,
+  x:"Slope of a d-t graph = velocity. Flat line, zero slope, zero velocity. The position isn't changing."},
+ {q:"On a velocity-time (v-t) graph, a flat horizontal line above the axis means the object is:",o:["At rest","Speeding up at a constant rate","Slowing down","Moving at constant velocity"],a:3,
+  x:"On a v-t graph the line's height is velocity and its slope is acceleration. Flat = constant velocity, a = 0. Don't mix up the two graph types."},
+ {q:"The area under a velocity-time graph tells you the object's:",o:["Acceleration","Displacement","Average speed","Time"],a:1,
+  x:"Area = velocity × time = displacement. Slope of a v-t graph is acceleration."},
+ {q:"How do you find the instantaneous velocity at t = 4 s from a curved d-t graph?",o:["Read the position at t = 4 s","Find the area under the curve up to 4 s","Find the slope of the tangent line at t = 4 s","Divide the final position by the total time"],a:2,
+  x:"Instantaneous velocity = slope of the tangent at that point. Final position ÷ total time is the average velocity."},
+ {q:"A dot diagram (one dot per second) has gaps of 1 cm, 3 cm, 5 cm, 7 cm. The object is:",o:["Moving at constant velocity","Speeding up with constant acceleration","Slowing down","Speeding up with increasing acceleration"],a:1,
+  x:"Gaps growing = speeding up. They grow by the same 2 cm every second, so the velocity changes by the same amount each second: constant acceleration."},
+ {q:"On a d-t graph, the lines for Car A and Car B cross at t = 6 s. At that moment the cars:",o:["Have the same velocity","Have the same acceleration","Are at the same position","Are both stopped"],a:2,
+  x:"A d-t graph plots position, so crossing lines = same position (one passes the other). Crossing lines on a v-t graph would mean same velocity."},
+ {q:"A runner completes one 400 m lap in 80 s and finishes where she started. Her average speed and average velocity are:",o:["5 m/s and 5 m/s","0 m/s and 0 m/s","0 m/s and 5 m/s","5 m/s and 0 m/s"],a:3,
+  x:"Speed uses distance: 400 m ÷ 80 s = 5 m/s. Velocity uses displacement, which is 0 because she ended where she started."},
+ {q:"From the top of a cliff, Tom throws a rock straight down and Anne throws one straight up at the same speed. Ignoring air drag, how do their speeds at the ground compare?",o:["Tom's rock is faster","Anne's rock is faster","They are the same","It depends on the cliff height"],a:2,
+  x:"Anne's rock comes back past the cliff edge at the same speed it was thrown, now moving down. From there it's identical to Tom's rock. It just takes longer."},
+ {q:"A car starts from rest and accelerates at 4 m/s² for 5 s. How fast is it going?",o:["20 m/s","50 m/s","9 m/s","0.8 m/s"],a:0,
+  x:"v_f = v_i + at = 0 + (4)(5) = 20 m/s. 50 is the distance it travelled (½·4·5²), not its speed."},
+ {q:"A rock is dropped from rest. Using g ≈ 10 m/s², how fast is it falling after 3 s?",o:["10 m/s","30 m/s","45 m/s","3.3 m/s"],a:1,
+  x:"v_f = v_i + at = 0 + (10)(3) = 30 m/s. 45 m is how far it fell (½·10·3²)."},
+ {q:"A ball is thrown straight up at 20 m/s. Using g ≈ 10 m/s², how long until it reaches the top?",o:["4 s","20 s","0.5 s","2 s"],a:3,
+  x:"At the top v_f = 0: t = (0 − 20) ÷ (−10) = 2 s. 4 s is the total time to come back down to the hand."},
+ {q:"Ben drops a rock on a mysterious planet where g = 6 m/s². Only gravity acts on it. Is the rock in free fall?",o:["No, because g is not 9.8 m/s²","Yes, because gravity is the only force acting on it","No, because it was dropped, not thrown","Only once it reaches top speed"],a:1,
+  x:"Free fall means gravity is the only force. That's true on any planet. Only the value of g changes."}
+];
+
+const WR = [
+ {title:"Stalled Ferris wheel", like:"Free fall",
+  setup:"Maya is stuck at the top of a stalled Ferris wheel. She drops her phone over the edge and it hits the ground 1.5 s later. Take up as positive and g = 9.8 m/s².",
+  parts:[
+   {q:"a. How high above the ground is Maya?", steps:[
+     {t:"mc",p:"What is v<sub>i</sub> for the phone?",o:["0 m/s","9.8 m/s","−9.8 m/s","Not enough info"],a:[0],
+      x:"\"Drops\" means it starts from rest: v<sub>i</sub> = 0."},
+     {t:"mc",p:"What is a?",o:["+9.8 m/s²","0 m/s²","−9.8 m/s²","−1.5 m/s²"],a:[2],
+      x:"Free fall with up = +, so a = −9.8 m/s²."},
+     {t:"mc",p:"What is the unknown?",o:["t","Δx","v<sub>f</sub>","a"],a:[1],
+      x:"Height is a displacement: Δx."},
+     {t:"mc",p:"Which equation?",o:[E.a,E.vf2,E.x,E.v],a:[2],eq:true,
+      x:"You know v<sub>i</sub>, a and t and don't need v<sub>f</sub>, so use the one that leaves out v<sub>f</sub>: Δx = v<sub>i</sub>t + ½at²."},
+     {t:"num",p:"Calculate Δx (include the sign):",ans:-11.025,unit:"m",
+      x:"Δx = 0 + ½(−9.8 m/s²)(1.5 s)² = −11.0 m."},
+     {t:"mc",p:"How do you write the final answer?",o:["−11.025 m","11 m","−11 m","11.0 m/s"],a:[1],
+      x:"The question asks for a <em>height</em>, so give it as positive. 1.5 has 2 sig figs → 11 m."}
+   ]},
+   {q:"b. If Maya had jumped (don't), what would her velocity be just before she hit the ground?", steps:[
+     {t:"mc",p:"What is the unknown?",o:["Δx","t","v<sub>f</sub>","a"],a:[2],
+      x:"\"Just before she hit the ground\" = the instantaneous velocity at the end: v<sub>f</sub>."},
+     {t:"mc",p:"Which equation gets v<sub>f</sub> from what you know (v<sub>i</sub>, a, t)?",o:[E.v,E.a,E.x],a:[1],eq:true,
+      x:"a = (v<sub>f</sub> − v<sub>i</sub>)/t, rearranged to v<sub>f</sub> = v<sub>i</sub> + at. Don't use Δx/t: that gives the average velocity, not the velocity at impact."},
+     {t:"num",p:"Calculate v<sub>f</sub> (include the sign):",ans:-14.7,unit:"m/s",
+      x:"v<sub>f</sub> = 0 + (−9.8 m/s²)(1.5 s) = −14.7 m/s."},
+     {t:"mc",p:"How do you write the final answer?",o:["15 m/s downward","14.7 m/s","−14.7 m/s²","15 m/s upward"],a:[0],
+      x:"Velocity needs a direction. Round to 2 sig figs: 15 m/s downward (or −15 m/s with up = +)."}
+   ]}
+  ]},
+ {title:"Priya's scooter", like:"Speeding up, then braking",
+  setup:"Priya rides an electric scooter. Show all work and units.",
+  parts:[
+   {q:"a. She goes from rest to 12 m/s in 4.0 s. What is her acceleration?", steps:[
+     {t:"mc",p:"What is v<sub>i</sub>?",o:["12 m/s","4.0 m/s","0 m/s","Not given"],a:[2],
+      x:"\"From rest\" → v<sub>i</sub> = 0. That's a hidden given: write it down."},
+     {t:"mc",p:"Which equation?",o:[E.vf2,E.a,E.v,E.x],a:[1],eq:true,
+      x:"You know v<sub>i</sub>, v<sub>f</sub>, t, and nothing about distance: a = (v<sub>f</sub> − v<sub>i</sub>)/t."},
+     {t:"num",p:"Calculate a:",ans:3.0,unit:"m/s²",
+      x:"a = (12 m/s − 0 m/s) ÷ 4.0 s = 3.0 m/s²."},
+     {t:"mc",p:"Which final answer gets full credit?",o:["3 m/s","3.0 m/s²","3.00 m/s²","48 m/s²"],a:[1],
+      x:"Acceleration is in m/s². 12 and 4.0 each have 2 sig figs → 3.0 m/s²."}
+   ]},
+   {q:"b. A dog runs out, so she brakes with an acceleration of −4.0 m/s². How long does it take her to stop?", steps:[
+     {t:"mc",p:"What is v<sub>i</sub> now?",o:["0 m/s","12 m/s","−4.0 m/s","3.0 m/s"],a:[1],
+      x:"The braking starts from the speed she reached in part (a): v<sub>i</sub> = 12 m/s. The clock restarts when she brakes."},
+     {t:"mc",p:"What is v<sub>f</sub>?",o:["12 m/s","−12 m/s","0 m/s","Unknown"],a:[2],
+      x:"\"Stop\" → v<sub>f</sub> = 0."},
+     {t:"mc",p:"Which equation?",o:[E.x,E.v,E.vf2,E.a],a:[3],eq:true,
+      x:"You know v<sub>i</sub>, v<sub>f</sub>, a and want t, with no distance: a = (v<sub>f</sub> − v<sub>i</sub>)/t → t = (v<sub>f</sub> − v<sub>i</sub>)/a."},
+     {t:"num",p:"Calculate t:",ans:3.0,unit:"s",
+      x:"t = (0 − 12 m/s) ÷ (−4.0 m/s²) = 3.0 s."},
+     {t:"mc",p:"A classmate got t = −3.0 s. What most likely went wrong?",o:["They used a = +4.0 m/s² instead of −4.0","They forgot to square the time","Time can be negative when braking","They used the wrong units"],a:[0],
+      x:"A negative time means a sign error. With v<sub>i</sub> = +12 and v<sub>f</sub> = 0, the acceleration has to be negative for t to come out positive."}
+   ]},
+   {q:"c. How long are her skid marks?", steps:[
+     {t:"mc",p:"Which equation is the best choice? (more than one can work)",o:[E.vf2+" (no time needed)",E.v+" with v = 12 m/s",E.avg],a:[0,2],eq:true,
+      x:"Either v<sub>f</sub>² = v<sub>i</sub>² + 2aΔx or Δx = ½(v<sub>i</sub> + v<sub>f</sub>)t works. Δx/t with 12 m/s is wrong because she isn't moving at constant velocity."},
+     {t:"num",p:"Calculate Δx:",ans:18,unit:"m",
+      x:"Δx = (0² − (12 m/s)²) ÷ (2 × −4.0 m/s²) = −144 ÷ −8.0 = 18 m. Check: average speed 6 m/s × 3.0 s = 18 m."}
+   ]}
+  ]},
+ {title:"Diego brakes for a deer", like:"Braking, one step harder",
+  setup:"Diego is driving at 20. m/s when a deer steps onto the road. He brakes and comes to a stop in 4.0 s.",
+  parts:[
+   {q:"a. What is his acceleration?", steps:[
+     {t:"mc",p:"What are v<sub>i</sub> and v<sub>f</sub>?",o:["v<sub>i</sub> = 0, v<sub>f</sub> = 20. m/s","v<sub>i</sub> = 20. m/s, v<sub>f</sub> = 0","v<sub>i</sub> = 20. m/s, v<sub>f</sub> = 20. m/s","v<sub>i</sub> = 0, v<sub>f</sub> = 0"],a:[1],
+      x:"He's moving at 20. m/s when the clock starts and stops at the end."},
+     {t:"num",p:"Calculate a (include the sign):",ans:-5.0,unit:"m/s²",
+      x:"a = (0 − 20. m/s) ÷ 4.0 s = −5.0 m/s²."},
+     {t:"mc",p:"Why is the acceleration negative?",o:["The car is moving backward","Every acceleration is negative","The velocity is positive and the car is slowing down, so a points the opposite way","Because of gravity"],a:[2],
+      x:"Slowing down means a and v have opposite signs. With v positive, a is negative."}
+   ]},
+   {q:"b. How far does he travel while stopping?", steps:[
+     {t:"mc",p:"Which approach is correct? (more than one can work)",o:[E.v+" with v = 20. m/s → 80 m",E.avg,E.vf2],a:[1,2],eq:true,
+      x:"Both Δx = ½(v<sub>i</sub> + v<sub>f</sub>)t and v<sub>f</sub>² = v<sub>i</sub>² + 2aΔx work. 20 × 4 = 80 m treats him as if he never slowed down."},
+     {t:"num",p:"Calculate Δx:",ans:40,unit:"m",
+      x:"Δx = ½(20. m/s + 0)(4.0 s) = 40. m."}
+   ]},
+   {q:"c. With the same braking, how far would he need to stop if he were going 40. m/s (twice as fast)?", steps:[
+     {t:"mc",p:"Predict first: compared with part (b), the stopping distance will be…",o:["The same","2 times as far","4 times as far","Half as far"],a:[2],
+      x:"From v<sub>f</sub>² = v<sub>i</sub>² + 2aΔx with v<sub>f</sub> = 0, Δx = −v<sub>i</sub>²/(2a). Distance goes with the speed <em>squared</em>, so double the speed means 4× the distance."},
+     {t:"num",p:"Calculate Δx:",ans:160,unit:"m",
+      x:"Δx = (0 − (40. m/s)²) ÷ (2 × −5.0 m/s²) = −1600 ÷ −10. = 160 m."},
+     {t:"mc",p:"Which has the right sig figs? (40. and 5.0 each have 2)",o:["160. m","160 m","160.0 m","2 × 10² m"],a:[1],
+      x:"2 sig figs: 160 m with no decimal point (or 1.6 × 10² m). \"160.\" with a decimal point would be 3 sig figs."}
+   ]}
+  ]}
+];
+
+const app = document.getElementById('app');
+let mode = 'mc';
+const mcS = {order:MC.map((_,i)=>i), pos:0, picks:{}, firstRun:true};
+const wrS = {p:0, part:0, step:0, tries:0, log:[], firstTry:0, total:0, done:{} , wrongPicks:[], numTries:0, solved:false};
+
+document.getElementById('tab-mc').onclick = ()=>setMode('mc');
+document.getElementById('tab-wr').onclick = ()=>setMode('wr');
+function setMode(m){mode=m;
+  document.getElementById('tab-mc').setAttribute('aria-selected',m==='mc');
+  document.getElementById('tab-wr').setAttribute('aria-selected',m==='wr');
+  render();}
+function render(){ mode==='mc'?renderMC():renderWR(); }
+const L = 'ABCDEF';
+
+function renderMC(){
+  const s=mcS;
+  if(s.pos>=s.order.length) return renderMCSummary();
+  const qi=s.order[s.pos], Q=MC[qi], pick=s.picks[qi];
+  const answered = pick!==undefined;
+  let h=`<section class="card">
+    <div class="meta"><span>Question ${s.pos+1} of ${s.order.length}${s.firstRun?'':' · review'}</span><span>${Object.values(s.picks).filter((p,i)=>true).length?scoreMC()+' correct':''}</span></div>
+    <div class="bar"><i style="width:${(s.pos/s.order.length)*100}%"></i></div>
+    <p class="q">${Q.q}</p><div class="opts">`;
+  Q.o.forEach((o,i)=>{
+    let cls='opt'; if(answered){ if(i===Q.a) cls+=' right'; else if(i===pick) cls+=' wrong'; else cls+=' dim'; }
+    h+=`<button class="${cls}" data-i="${i}" ${answered?'disabled':''}><b>${L[i]}</b><span>${o}</span></button>`;
+  });
+  h+=`</div>`;
+  if(answered){
+    const ok=pick===Q.a;
+    h+=`<div class="fb ${ok?'good':'bad'}"><strong>${ok?'Correct.':'Not quite. The answer is '+L[Q.a]+'.'}</strong>${Q.x}</div>
+    <div class="row"><button class="btn" id="next">${s.pos+1<s.order.length?'Next question':'See results'}</button></div>`;
+  }
+  h+=`</section>`;
+  app.innerHTML=h;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{s.picks[qi]=+b.dataset.i;renderMC();});
+  const n=document.getElementById('next'); if(n){n.onclick=()=>{s.pos++;renderMC();};n.focus();}
+}
+function scoreMC(){return mcS.order.filter(i=>mcS.picks[i]===MC[i].a).length;}
+function renderMCSummary(){
+  const s=mcS, missed=s.order.filter(i=>s.picks[i]!==MC[i].a), sc=s.order.length-missed.length;
+  let h=`<section class="card"><div class="meta"><span>${s.firstRun?'Multiple choice results':'Review results'}</span></div>
+    <p class="score">${sc}/${s.order.length}</p>
+    <p class="hint">${missed.length===0?'Clean sweep. Move on to the written problems.':'Retry the ones you missed until they stick.'}</p>`;
+  if(missed.length){h+=`<ol class="miss-list">${missed.map(i=>`<li>${MC[i].q}</li>`).join('')}</ol>`;}
+  h+=`<div class="row">${missed.length?'<button class="btn" id="retry">Retry missed</button>':''}
+      <button class="btn ghost" id="restart">Start over</button>
+      <button class="btn ghost" id="towr">Written response →</button></div></section>`;
+  app.innerHTML=h;
+  const r=document.getElementById('retry'); if(r) r.onclick=()=>{missed.forEach(i=>delete s.picks[i]);s.order=missed;s.pos=0;s.firstRun=false;renderMC();};
+  document.getElementById('restart').onclick=()=>{s.order=MC.map((_,i)=>i);s.pos=0;s.picks={};s.firstRun=true;renderMC();};
+  document.getElementById('towr').onclick=()=>setMode('wr');
+}
+
+function renderWR(){
+  const s=wrS;
+  if(s.p>=WR.length) return renderWRSummary();
+  const P=WR[s.p], part=P.parts[s.part], st=part.steps[s.step];
+  const totalSteps=WR.reduce((n,p)=>n+p.parts.reduce((m,q)=>m+q.steps.length,0),0);
+  let h=`<section class="card">
+   <div class="meta"><span>Problem ${s.p+1} of ${WR.length} · ${P.like}</span><span>${s.firstTry}/${s.total} first try</span></div>
+   <div class="bar"><i style="width:${(s.total/totalSteps)*100}%"></i></div>
+   <h2 class="part" style="font-size:24px">${P.title}</h2>
+   <p class="setup"><span class="tag">Problem</span>${P.setup}</p>`;
+  P.parts.slice(0,s.part).forEach(pp=>{h+=`<p class="hint"><span class="mono">✓</span> ${pp.q}</p>`;});
+  h+=`<h3 class="part">${part.q}</h3>`;
+  const logs=s.log.filter(l=>l.p===s.p&&l.part===s.part);
+  if(logs.length){h+=`<div class="done">${logs.map(l=>`<div class="${l.ok?'ok':'miss'}">${l.prompt} <span>${l.ans}</span></div>`).join('')}</div>`;}
+  h+=`<p class="q" style="font-size:17.5px">${st.p}</p>`;
+  if(st.t==='mc'){
+    h+=`<div class="opts">`;
+    st.o.forEach((o,i)=>{
+      let cls='opt'+(st.eq?' eq':'');
+      const isRight=st.a.includes(i);
+      if(s.solved){ if(isRight) cls+=' right'; else if(s.wrongPicks.includes(i)) cls+=' wrong'; else cls+=' dim'; }
+      else if(s.wrongPicks.includes(i)) cls+=' wrong';
+      h+=`<button class="${cls}" data-i="${i}" ${(s.solved||s.wrongPicks.includes(i))?'disabled':''}><b>${L[i]}</b><span>${o}</span></button>`;
+    });
+    h+=`</div>`;
+    if(!s.solved && s.wrongPicks.length) h+=`<div class="fb bad"><strong>Not that one.</strong>Try again. Think about which variable you don't know and don't need.</div>`;
+  } else {
+    h+=`<div class="num"><input id="numin" type="text" inputmode="decimal" placeholder="number" autocomplete="off" ${s.solved?'disabled':''} value="${s.lastNum??''}"><span class="unit">${st.unit}</span>
+        ${s.solved?'':'<button class="btn" id="check">Check</button>'}
+        ${(!s.solved&&s.numTries>=2)?'<button class="btn ghost" id="reveal">Show answer</button>':''}</div>`;
+    if(!s.solved && s.numMsg) h+=`<div class="fb bad"><strong>Not yet.</strong>${s.numMsg}</div>`;
+  }
+  if(s.solved){
+    h+=`<div class="fb ${s.tries===0?'good':'bad'}"><strong>${s.tries===0?'Correct.':(s.revealed?'Here\'s how it works.':'Got it.')}</strong>${st.x}</div>
+      <div class="row"><button class="btn" id="cont">Continue</button></div>`;
+  }
+  h+=`</section>`;
+  app.innerHTML=h;
+
+  if(st.t==='mc'){
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i;
+      if(st.a.includes(i)){ s.solved=true; s.ansText=strip(st.o[i]); }
+      else { s.wrongPicks.push(i); s.tries++; }
+      renderWR();
+    });
+  } else if(!s.solved){
+    const inp=document.getElementById('numin'); inp.focus();
+    const check=()=>{
+      const v=parseFloat(inp.value.replace(/[−–]/g,'-').replace(/,/g,''));
+      s.lastNum=inp.value;
+      if(isNaN(v)){s.numMsg='Enter a number (units are already shown).';renderWR();return;}
+      const tol=Math.max(Math.abs(st.ans)*0.03,0.05);
+      if(Math.abs(v-st.ans)<=tol){s.solved=true;s.ansText=fmt(st.ans)+' '+st.unit;}
+      else{
+        s.tries++;s.numTries++;
+        if(Math.abs(-v-st.ans)<=tol) s.numMsg='Right size, wrong sign. Check your sign convention (up = +, and which way it\'s moving or accelerating).';
+        else s.numMsg='Check your substitution. Write each given with its sign and unit, then plug in.';
+      }
+      renderWR();
+    };
+    document.getElementById('check').onclick=check;
+    inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    const rv=document.getElementById('reveal'); if(rv) rv.onclick=()=>{s.solved=true;s.revealed=true;s.lastNum=fmt(st.ans);s.ansText=fmt(st.ans)+' '+st.unit;renderWR();};
+  }
+  const c=document.getElementById('cont');
+  if(c){c.focus();c.onclick=()=>{
+    s.log.push({p:s.p,part:s.part,prompt:strip(st.p),ans:s.ansText,ok:s.tries===0});
+    s.total++; if(s.tries===0) s.firstTry++;
+    s.tries=0;s.wrongPicks=[];s.solved=false;s.numTries=0;s.numMsg='';s.lastNum='';s.revealed=false;
+    s.step++;
+    if(s.step>=part.steps.length){s.step=0;s.part++;
+      if(s.part>=P.parts.length){s.part=0;s.p++;}}
+    renderWR();};}
+}
+function strip(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent;}
+function fmt(n){return (Math.round(n*1000)/1000).toString().replace('-','−');}
+function renderWRSummary(){
+  const s=wrS, missed=s.log.filter(l=>!l.ok);
+  let h=`<section class="card"><div class="meta"><span>Written response results</span></div>
+   <p class="score">${s.firstTry}/${s.total}</p>
+   <p class="hint">Steps you got right on the first try. On a real quiz, each of these steps should show up in your written work.</p>`;
+  if(missed.length) h+=`<p class="q" style="font-size:16px">Steps to look at again:</p><ul class="miss-list">${missed.map(l=>`<li>${WR[l.p].title}, part ${'abc'[l.part]}: ${l.prompt} <span class="mono">${l.ans}</span></li>`).join('')}</ul>`;
+  h+=`<div class="row"><button class="btn" id="again">Redo written problems</button><button class="btn ghost" id="tomc">← Multiple choice</button></div></section>`;
+  app.innerHTML=h;
+  document.getElementById('again').onclick=()=>{Object.assign(s,{p:0,part:0,step:0,tries:0,log:[],firstTry:0,total:0,wrongPicks:[],numTries:0,solved:false,numMsg:'',lastNum:''});renderWR();};
+  document.getElementById('tomc').onclick=()=>setMode('mc');
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Exponents Quiz Study Guide</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<style>
+:root {
+  --bg: var(--paper); --surface: var(--card); --accent: var(--blue); --accent-soft: var(--blue-soft);
+  --ok: var(--green); --ok-soft: var(--green-soft); --bad: var(--red); --bad-soft: var(--red-soft);
+  --f-display: var(--f-head);
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--f-body); overflow-x: clip; }
+.wrap {
+  max-width: 820px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: max(64px, env(safe-area-inset-bottom, 0px));
+}
+header.top { padding-block: 28px 8px; }
+.eyebrow { font: 600 14px/1.4 var(--f-body); color: var(--muted); }
+h1 { font: 600 clamp(30px, 6vw, 42px)/1.15 var(--f-display); margin: 6px 0 10px; text-wrap: balance; }
+h2 { font: 600 26px/1.25 var(--f-display); margin: 0 0 6px; text-wrap: balance; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 62ch; }
+nav.chips {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+}
+nav.chips a {
+  flex: none; font: 600 14px/1 var(--f-body); color: var(--ink); text-decoration: none;
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: var(--card);
+}
+nav.chips a:hover, nav.chips a:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+section.topic { padding-block: 40px 8px; scroll-margin-top: 64px; display: flex; flex-direction: column; gap: 16px; }
+.topic > p.why { color: var(--muted); max-width: 62ch; }
+.notes { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.notes ul, .notes ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.label { font: 600 13px/1.3 var(--f-body); color: var(--red); text-transform: uppercase; letter-spacing: .04em; }
+.example { border-left: 3px solid var(--red); padding: 4px 0 4px 16px; display: flex; flex-direction: column; gap: 10px; }
+.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.prob { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.prob .q { display: flex; gap: 10px; align-items: baseline; }
+.prob .num { font: 500 13px/1.6 var(--f-mono); color: var(--muted); flex: none; min-width: 2.4em; }
+details { border-top: 1px dashed var(--line); padding-top: 10px; }
+summary {
+  cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
+  font: 600 15px/1 var(--f-body); color: var(--accent); padding: 8px 12px; border-radius: var(--radius); background: var(--accent-soft); user-select: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; font-family: var(--f-mono); }
+details[open] summary::before { content: "−"; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sol { padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.ans { font-weight: 700; }
+.laws { overflow-x: auto; }
+.laws table { border-collapse: collapse; width: 100%; background: var(--surface); border: 1px solid var(--line); }
+.laws th, .laws td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: middle; }
+.laws th { font: 600 14px/1.3 var(--f-body); color: var(--muted); background: var(--paper-2); }
+.laws tr:last-child td { border-bottom: 0; }
+.laws td:first-child { font-weight: 600; white-space: nowrap; }
+.traps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 10px; }
+.trap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; font-size: 16px; }
+.trap b { display: block; font-family: var(--f-display); font-weight: 600; font-size: 18px; margin-bottom: 2px; }
+.score {
+  position: sticky; top: 60px; z-index: 4;
+  display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px;
+}
+.score .tally { font: 600 20px/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.score .tally small { font: 400 14px/1 var(--f-body); color: var(--muted); margin-left: 6px; }
+.btn { font: 600 15px/1 var(--f-body); border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: var(--radius); padding: 12px 14px; min-height: 44px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mark { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+.mark .btn[aria-pressed="true"].got { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.mark .btn[aria-pressed="true"].miss { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.topic-tag { font: 600 13px/1 var(--f-body); color: var(--muted); border: 1px solid var(--line); border-radius: var(--radius); padding: 5px 9px; align-self: flex-start; }
+footer { padding-top: 40px; color: var(--muted); font-size: 15px; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Math</a></nav>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Pre-IB HL Math · Exponents</div>
+    <h1>Exponents</h1>
+    <p class="lede">The exponent laws, zero and negative exponents, rational exponents and radicals, simplifying, and solving exponential equations with the same base. Read the notes, try each problem before opening its solution, then take the mixed quiz at the end.</p>
+  </header>
+
+  <nav class="chips" aria-label="Topics">
+    <a href="#laws">Exponent laws</a>
+    <a href="#rational">Rational exponents</a>
+    <a href="#simplify">Simplifying</a>
+    <a href="#equations">Equations</a>
+    <a href="#traps">Common traps</a>
+    <a href="#test">Practice quiz</a>
+  </nav>
+
+  <section class="topic" id="laws">
+    <h2>The exponent laws</h2>
+    <p class="why">Every question on this quiz is these seven rules used in the right order. They only work when the <b>bases match</b>.</p>
+
+    <div class="laws"><table>
+      <tr><th>Law</th><th>Rule</th><th>Example</th></tr>
+      <tr><td>Product</td><td>\( a^m \cdot a^n = a^{m+n} \)</td><td>\( x^3 \cdot x^5 = x^8 \)</td></tr>
+      <tr><td>Quotient</td><td>\( \dfrac{a^m}{a^n} = a^{m-n} \)</td><td>\( \dfrac{y^7}{y^2} = y^5 \)</td></tr>
+      <tr><td>Power of a power</td><td>\( (a^m)^n = a^{mn} \)</td><td>\( (2^3)^4 = 2^{12} \)</td></tr>
+      <tr><td>Power of a product</td><td>\( (ab)^n = a^n b^n \)</td><td>\( (3x)^2 = 9x^2 \)</td></tr>
+      <tr><td>Power of a quotient</td><td>\( \left(\dfrac{a}{b}\right)^n = \dfrac{a^n}{b^n} \)</td><td>\( \left(\dfrac{2}{x}\right)^3 = \dfrac{8}{x^3} \)</td></tr>
+      <tr><td>Zero</td><td>\( a^0 = 1 \quad (a \ne 0) \)</td><td>\( (5xy)^0 = 1 \)</td></tr>
+      <tr><td>Negative</td><td>\( a^{-n} = \dfrac{1}{a^n}, \;\; \left(\dfrac{a}{b}\right)^{-n} = \left(\dfrac{b}{a}\right)^{n} \)</td><td>\( 2^{-3} = \dfrac18 \)</td></tr>
+    </table></div>
+
+    <div class="example">
+      <div class="label">Worked example 1</div>
+      <p>Simplify \( \dfrac{(3x^2 y^{-3})^2 \,(2x^{-1} y)^3}{6x\,y^{-4}} \).</p>
+      <ol class="steps">
+        <li>Powers first: \( (3x^2y^{-3})^2 = 9x^4y^{-6} \) and \( (2x^{-1}y)^3 = 8x^{-3}y^3 \).</li>
+        <li>Multiply the top: \( 72\,x^{4-3}\,y^{-6+3} = 72x\,y^{-3} \).</li>
+        <li>Divide: \( \dfrac{72}{6}\,x^{1-1}\,y^{-3-(-4)} = 12x^0y^1 \).</li>
+        <li class="ans">\( 12y \)</li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <div class="label">Worked example 2</div>
+      <p>Evaluate \( \left(\tfrac23\right)^{-2} + 5^0 - 2^{-3} \).</p>
+      <ol class="steps">
+        <li>Negative exponent on a fraction flips it: \( \left(\tfrac23\right)^{-2} = \left(\tfrac32\right)^2 = \tfrac94 \).</li>
+        <li>\( 5^0 = 1 \) and \( 2^{-3} = \tfrac18 \).</li>
+        <li class="ans">\( \tfrac94 + 1 - \tfrac18 = \tfrac{18}{8} + \tfrac88 - \tfrac18 = \tfrac{25}{8} \)</li>
+      </ol>
+    </div>
+
+    <div class="label">Practice</div>
+
+    <div class="prob">
+      <div class="q"><span class="num">L1</span><div>Simplify \( \dfrac{(x^3)^4 \cdot x^{-5}}{x^2} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( x^{12} \cdot x^{-5} = x^7 \), then \( \dfrac{x^7}{x^2} = x^5 \).</p>
+        <p class="ans">\( x^5 \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">L2</span><div>Simplify \( \dfrac{4a^{-2}b^3}{12a^3b^{-1}} \) with positive exponents.</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Numbers: \( \tfrac{4}{12} = \tfrac13 \). \( a^{-2-3} = a^{-5} \). \( b^{3-(-1)} = b^4 \).</p>
+        <p class="ans">\( \dfrac{b^4}{3a^5} \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">L3</span><div>Evaluate \( (-2)^4 \) and \( -2^4 \). Why are they different?</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( (-2)^4 = (-2)(-2)(-2)(-2) = 16 \). In \( -2^4 \) the exponent only applies to the 2: \( -(2^4) = -16 \).</p>
+        <p class="ans">\( 16 \) and \( -16 \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">L4</span><div>Simplify \( (2x^3y^{-2})^{-3} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Multiply every exponent by \( -3 \): \( 2^{-3}x^{-9}y^{6} \).</p>
+        <p class="ans">\( \dfrac{y^6}{8x^9} \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">L5</span><div>Simplify \( (a^{-1} + b^{-1})^{-1} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>You can't "flip" a sum term by term. Rewrite first: \( \dfrac1a + \dfrac1b = \dfrac{a+b}{ab} \).</p>
+        <p>Then the \( -1 \) power flips the whole fraction.</p>
+        <p class="ans">\( \dfrac{ab}{a+b} \) (not \( a + b \))</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="topic" id="rational">
+    <h2>Rational exponents and radicals</h2>
+    <p class="why">The denominator of the exponent is the root, the numerator is the power. Take the root first; the numbers stay small.</p>
+
+    <div class="notes">
+      <div class="label">Notes</div>
+      <ul>
+        <li>\( a^{1/n} = \sqrt[n]{a} \), and \( a^{m/n} = \left(\sqrt[n]{a}\right)^m = \sqrt[n]{a^m} \).</li>
+        <li>\( a^{-m/n} = \dfrac{1}{a^{m/n}} \). The minus sign means reciprocal, never a negative answer.</li>
+        <li>Even roots need \( a \ge 0 \) to be real: \( (-8)^{1/3} = -2 \) is fine, \( (-16)^{1/2} \) is not real.</li>
+        <li><b>Simplify a radical:</b> pull out the biggest perfect square, e.g. \( \sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt2 \). Only like radicals add: \( 5\sqrt2 + 3\sqrt2 = 8\sqrt2 \).</li>
+        <li><b>Rationalize:</b> \( \dfrac{1}{\sqrt a} = \dfrac{\sqrt a}{a} \). For \( \dfrac{1}{p + \sqrt q} \), multiply top and bottom by the conjugate \( p - \sqrt q \), since \( (p+\sqrt q)(p-\sqrt q) = p^2 - q \).</li>
+        <li>To combine roots of \( x \), turn them into fractional powers and add or subtract the fractions.</li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <div class="label">Worked example 1</div>
+      <p>Evaluate \( 27^{2/3} \), \( 16^{-3/4} \) and \( \left(\tfrac{8}{125}\right)^{-2/3} \).</p>
+      <ol class="steps">
+        <li>\( 27^{2/3} = \left(\sqrt[3]{27}\right)^2 = 3^2 = 9 \).</li>
+        <li>\( 16^{-3/4} = \dfrac{1}{\left(\sqrt[4]{16}\right)^3} = \dfrac{1}{2^3} = \dfrac18 \).</li>
+        <li>\( \left(\tfrac{8}{125}\right)^{-2/3} = \left(\tfrac{125}{8}\right)^{2/3} = \left(\tfrac52\right)^2 = \tfrac{25}{4} \).</li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <div class="label">Worked example 2</div>
+      <p>Write \( \sqrt[3]{x^2} \cdot \sqrt{x} \) as a single power of \( x \), and rationalize \( \dfrac{6}{3 - \sqrt3} \).</p>
+      <ol class="steps">
+        <li>\( x^{2/3} \cdot x^{1/2} = x^{4/6 + 3/6} = x^{7/6} \).</li>
+        <li>\( \dfrac{6}{3-\sqrt3} \cdot \dfrac{3+\sqrt3}{3+\sqrt3} = \dfrac{6(3+\sqrt3)}{9 - 3} = \dfrac{6(3+\sqrt3)}{6} \).</li>
+        <li class="ans">\( x^{7/6} \) and \( 3 + \sqrt3 \)</li>
+      </ol>
+    </div>
+
+    <div class="label">Practice</div>
+
+    <div class="prob">
+      <div class="q"><span class="num">R1</span><div>Evaluate \( 32^{3/5} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( \sqrt[5]{32} = 2 \), so \( 2^3 \).</p>
+        <p class="ans">\( 8 \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">R2</span><div>Evaluate \( \left(\tfrac{1}{81}\right)^{-3/4} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Flip: \( 81^{3/4} = \left(\sqrt[4]{81}\right)^3 = 3^3 \).</p>
+        <p class="ans">\( 27 \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">R3</span><div>Simplify \( \dfrac{x^{1/2} \cdot x^{2/3}}{x^{1/6}} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Common denominator 6: \( \tfrac36 + \tfrac46 - \tfrac16 = \tfrac66 = 1 \).</p>
+        <p class="ans">\( x \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">R4</span><div>Simplify \( \left(9x^4y^{-6}\right)^{1/2} \) for \( x, y \gt 0 \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( 9^{1/2} = 3 \), \( x^{4 \cdot 1/2} = x^2 \), \( y^{-6 \cdot 1/2} = y^{-3} \).</p>
+        <p class="ans">\( \dfrac{3x^2}{y^3} \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">R5</span><div>Simplify \( \sqrt{12} - \sqrt{27} + \sqrt{75} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( 2\sqrt3 - 3\sqrt3 + 5\sqrt3 \).</p>
+        <p class="ans">\( 4\sqrt3 \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">R6</span><div>Rationalize \( \dfrac{4}{\sqrt5 + 1} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Multiply by \( \dfrac{\sqrt5 - 1}{\sqrt5 - 1} \): \( \dfrac{4(\sqrt5 - 1)}{5 - 1} \).</p>
+        <p class="ans">\( \sqrt5 - 1 \)</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="topic" id="simplify">
+    <h2>Simplifying with variable exponents</h2>
+    <p class="why">Two moves cover almost everything: rewrite every number as a power of the same prime, and factor out the smallest power.</p>
+
+    <div class="notes">
+      <div class="label">Notes</div>
+      <ul>
+        <li>Know your powers: \( 2, 4, 8, 16, 32, 64 \); \( 3, 9, 27, 81, 243 \); \( 5, 25, 125, 625 \).</li>
+        <li>\( 4^x = (2^2)^x = 2^{2x} \), \( 8^{x+1} = 2^{3x+3} \), \( \tfrac19 = 3^{-2} \), \( \sqrt3 = 3^{1/2} \).</li>
+        <li>With a sum or difference like \( 2^{n+2} - 2^n \), you can't combine exponents. Factor: \( 2^{n+2} - 2^n = 2^n(2^2 - 1) = 3 \cdot 2^n \).</li>
+      </ul>
+    </div>
+
+    <div class="example">
+      <div class="label">Worked example 1</div>
+      <p>Simplify \( \dfrac{2^{n+2} - 2^n}{3 \cdot 2^n} \).</p>
+      <ol class="steps">
+        <li>Factor out \( 2^n \): \( 2^n(4 - 1) = 3 \cdot 2^n \).</li>
+        <li class="ans">\( \dfrac{3 \cdot 2^n}{3 \cdot 2^n} = 1 \)</li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <div class="label">Worked example 2</div>
+      <p>Write \( \dfrac{9^x \cdot 27^{1-x}}{3^x} \) as a single power of 3.</p>
+      <ol class="steps">
+        <li>\( 9^x = 3^{2x} \) and \( 27^{1-x} = 3^{3-3x} \).</li>
+        <li>Exponent: \( 2x + (3 - 3x) - x = 3 - 2x \).</li>
+        <li class="ans">\( 3^{3-2x} \)</li>
+      </ol>
+    </div>
+
+    <div class="label">Practice</div>
+
+    <div class="prob">
+      <div class="q"><span class="num">S1</span><div>Simplify \( \dfrac{5^{n+1} + 5^n}{6 \cdot 5^{n-1}} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>Top: \( 5^n(5 + 1) = 6 \cdot 5^n \). Bottom: \( 6 \cdot 5^n \cdot 5^{-1} \).</p>
+        <p class="ans">\( \dfrac{6 \cdot 5^n}{6 \cdot 5^n / 5} = 5 \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">S2</span><div>Write \( \dfrac{4^x \cdot 8^{x+1}}{2^{3x}} \) as a single power of 2.</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( 2^{2x} \cdot 2^{3x+3} \div 2^{3x} \). Exponent: \( 2x + 3x + 3 - 3x \).</p>
+        <p class="ans">\( 2^{2x+3} \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">S3</span><div>Expand \( \left(x^{1/2} + x^{-1/2}\right)^2 \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( (a+b)^2 = a^2 + 2ab + b^2 \): \( x + 2x^{1/2}x^{-1/2} + x^{-1} \), and the middle term is \( 2x^0 = 2 \).</p>
+        <p class="ans">\( x + 2 + \dfrac1x \)</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="topic" id="equations">
+    <h2>Exponential equations (same base)</h2>
+    <p class="why">If \( a^p = a^q \) with \( a \gt 0 \) and \( a \ne 1 \), then \( p = q \). So the whole job is getting both sides onto one base.</p>
+
+    <div class="notes">
+      <div class="label">Steps</div>
+      <ol>
+        <li>Rewrite each side as a single power of the same base (fractions become negative exponents, roots become fractional ones).</li>
+        <li>Set the exponents equal and solve (often linear, sometimes quadratic).</li>
+        <li><b>Quadratic in disguise:</b> if you see \( 4^x \) and \( 2^x \) together, note \( 4^x = (2^x)^2 \) and let \( u = 2^x \).</li>
+        <li>Since \( 2^x \gt 0 \) always, reject any \( u \le 0 \).</li>
+        <li>Check by substituting back.</li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <div class="label">Worked example 1</div>
+      <p>Solve \( 8^{x-1} = 4^{2x} \).</p>
+      <ol class="steps">
+        <li>\( 2^{3(x-1)} = 2^{2 \cdot 2x} \Rightarrow 3x - 3 = 4x \).</li>
+        <li class="ans">\( x = -3 \)</li>
+        <li>Check: \( 8^{-4} = 2^{-12} \) and \( 4^{-6} = 2^{-12} \) ✓</li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <div class="label">Worked example 2</div>
+      <p>Solve \( 27^x = \dfrac{1}{9\sqrt3} \).</p>
+      <ol class="steps">
+        <li>\( 9\sqrt3 = 3^2 \cdot 3^{1/2} = 3^{5/2} \), so the right side is \( 3^{-5/2} \).</li>
+        <li>\( 3^{3x} = 3^{-5/2} \Rightarrow 3x = -\tfrac52 \).</li>
+        <li class="ans">\( x = -\tfrac56 \)</li>
+      </ol>
+    </div>
+
+    <div class="example">
+      <div class="label">Worked example 3: quadratic in disguise</div>
+      <p>Solve \( 4^x - 6 \cdot 2^x + 8 = 0 \).</p>
+      <ol class="steps">
+        <li>Let \( u = 2^x \), so \( 4^x = u^2 \): \( u^2 - 6u + 8 = 0 \Rightarrow (u-2)(u-4) = 0 \).</li>
+        <li>\( 2^x = 2 \Rightarrow x = 1 \); \( 2^x = 4 \Rightarrow x = 2 \).</li>
+        <li class="ans">\( x = 1 \) or \( x = 2 \)</li>
+      </ol>
+    </div>
+
+    <div class="label">Practice</div>
+
+    <div class="prob">
+      <div class="q"><span class="num">Q1</span><div>Solve \( 25^{x+1} = 125^x \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( 5^{2x+2} = 5^{3x} \Rightarrow 2x + 2 = 3x \).</p>
+        <p class="ans">\( x = 2 \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">Q2</span><div>Solve \( \left(\tfrac18\right)^x = 16^{x+7} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( 2^{-3x} = 2^{4x+28} \Rightarrow -7x = 28 \).</p>
+        <p class="ans">\( x = -4 \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">Q3</span><div>Solve \( \sqrt{2^x} = 8^{x-1} \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( 2^{x/2} = 2^{3x-3} \Rightarrow \tfrac{x}{2} = 3x - 3 \Rightarrow x = 6x - 6 \).</p>
+        <p class="ans">\( x = \tfrac65 \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">Q4</span><div>Solve \( 3^{x^2} = 27 \cdot 9^x \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( 3^{x^2} = 3^{3 + 2x} \Rightarrow x^2 - 2x - 3 = 0 \Rightarrow (x-3)(x+1) = 0 \).</p>
+        <p class="ans">\( x = 3 \) or \( x = -1 \)</p>
+        <p>Check \( x = -1 \): \( 3^1 = 3 \) and \( 27 \cdot 9^{-1} = 3 \) ✓</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">Q5</span><div>Solve \( 9^x - 4 \cdot 3^x + 3 = 0 \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( u = 3^x \): \( u^2 - 4u + 3 = 0 \Rightarrow u = 1 \) or \( u = 3 \).</p>
+        <p class="ans">\( x = 0 \) or \( x = 1 \)</p>
+      </div></details>
+    </div>
+
+    <div class="prob">
+      <div class="q"><span class="num">Q6</span><div>Solve \( 4^x + 2^x - 20 = 0 \).</div></div>
+      <details><summary>Show solution</summary><div class="sol">
+        <p>\( u = 2^x \): \( u^2 + u - 20 = 0 \Rightarrow (u + 5)(u - 4) = 0 \).</p>
+        <p>\( u = -5 \) is impossible since \( 2^x \gt 0 \). So \( 2^x = 4 \).</p>
+        <p class="ans">\( x = 2 \)</p>
+      </div></details>
+    </div>
+  </section>
+
+  <section class="topic" id="traps">
+    <h2>Common traps</h2>
+    <div class="traps">
+      <div class="trap"><b>Sign and brackets</b>\( -3^2 = -9 \) but \( (-3)^2 = 9 \). The exponent only touches what it's attached to.</div>
+      <div class="trap"><b>Coefficient left behind</b>\( 2x^{-3} = \dfrac{2}{x^3} \), not \( \dfrac{1}{2x^3} \). Only \( x \) moves.</div>
+      <div class="trap"><b>Sums don't split</b>\( (a+b)^2 \ne a^2 + b^2 \) and \( (a+b)^{-1} \ne a^{-1} + b^{-1} \).</div>
+      <div class="trap"><b>Add vs multiply</b>\( x^a \cdot x^b \) adds exponents; \( (x^a)^b \) multiplies them.</div>
+      <div class="trap"><b>Different bases</b>\( 2^3 \cdot 3^2 \) can't combine. Convert to a common base first, or leave it.</div>
+      <div class="trap"><b>Negative ≠ negative</b>\( 2^{-3} = \tfrac18 \), a positive number. Negative exponent means reciprocal.</div>
+      <div class="trap"><b>Fraction order</b>\( a^{m/n} \): root is the bottom, power is the top. \( 8^{2/3} = 4 \), not \( \sqrt{8^3} \).</div>
+      <div class="trap"><b>Reject \( u \le 0 \)</b>In a substitution \( u = a^x \), a negative or zero \( u \) gives no solution.</div>
+    </div>
+  </section>
+
+  <section class="topic" id="test">
+    <h2>Mixed practice quiz</h2>
+    <p class="why">Ten questions in no particular order, like the real quiz. Do them on paper first, then reveal each answer and mark yourself.</p>
+
+    <div class="score" aria-live="polite">
+      <div class="tally"><span id="got">0</span> / 10 <small id="marked">0 marked</small></div>
+      <button class="btn" id="reset" type="button">Clear marks</button>
+    </div>
+
+    <div class="prob test" data-q="t1">
+      <span class="topic-tag">Laws</span>
+      <div class="q"><span class="num">1</span><div>Simplify \( \dfrac{(2a^3b^{-2})^3}{4a^5b^{-4}} \) with positive exponents.</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>Top: \( 8a^9b^{-6} \). Divide: \( 2a^{4}b^{-2} \).</p>
+        <p class="ans">\( \dfrac{2a^4}{b^2} \)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t2">
+      <span class="topic-tag">Rational exponents</span>
+      <div class="q"><span class="num">2</span><div>Evaluate \( \left(\tfrac{16}{81}\right)^{-3/4} \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>Flip: \( \left(\tfrac{81}{16}\right)^{3/4} = \left(\tfrac32\right)^3 \).</p>
+        <p class="ans">\( \tfrac{27}{8} \)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t3">
+      <span class="topic-tag">Rational exponents</span>
+      <div class="q"><span class="num">3</span><div>Write \( \dfrac{x\sqrt{x}}{\sqrt[3]{x^2}} \) as a single power of \( x \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>\( x^{3/2} \div x^{2/3} = x^{9/6 - 4/6} \).</p>
+        <p class="ans">\( x^{5/6} \)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t4">
+      <span class="topic-tag">Radicals</span>
+      <div class="q"><span class="num">4</span><div>Simplify \( \sqrt{48} + 2\sqrt{12} - \sqrt3 \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>\( 4\sqrt3 + 4\sqrt3 - \sqrt3 \).</p>
+        <p class="ans">\( 7\sqrt3 \)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t5">
+      <span class="topic-tag">Radicals</span>
+      <div class="q"><span class="num">5</span><div>Rationalize \( \dfrac{10}{\sqrt7 - \sqrt2} \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>Multiply by \( \sqrt7 + \sqrt2 \): \( \dfrac{10(\sqrt7 + \sqrt2)}{7 - 2} \).</p>
+        <p class="ans">\( 2\sqrt7 + 2\sqrt2 \)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t6">
+      <span class="topic-tag">Simplifying</span>
+      <div class="q"><span class="num">6</span><div>Simplify \( \dfrac{3^{n+2} - 3^n}{8 \cdot 3^{n-1}} \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>Top: \( 3^n(9 - 1) = 8 \cdot 3^n \). Bottom: \( 8 \cdot 3^n \cdot \tfrac13 \).</p>
+        <p class="ans">\( 3 \)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t7">
+      <span class="topic-tag">Equations</span>
+      <div class="q"><span class="num">7</span><div>Solve \( 2^{3x+1} = 32^{x-1} \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>\( 2^{3x+1} = 2^{5x-5} \Rightarrow 3x + 1 = 5x - 5 \).</p>
+        <p class="ans">\( x = 3 \)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t8">
+      <span class="topic-tag">Equations</span>
+      <div class="q"><span class="num">8</span><div>Solve \( \left(\tfrac19\right)^{x-2} = 27^{x+1} \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>\( 3^{-2x+4} = 3^{3x+3} \Rightarrow -5x = -1 \).</p>
+        <p class="ans">\( x = \tfrac15 \)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t9">
+      <span class="topic-tag">Equations</span>
+      <div class="q"><span class="num">9</span><div>Solve \( 2^{2x} - 9 \cdot 2^x + 8 = 0 \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>\( u = 2^x \): \( u^2 - 9u + 8 = 0 \Rightarrow u = 1 \) or \( u = 8 \).</p>
+        <p class="ans">\( x = 0 \) or \( x = 3 \)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+
+    <div class="prob test" data-q="t10">
+      <span class="topic-tag">Laws</span>
+      <div class="q"><span class="num">10</span><div>Simplify \( \dfrac{x^{-1} - y^{-1}}{x^{-2} - y^{-2}} \).</div></div>
+      <details><summary>Show answer</summary><div class="sol">
+        <p>Top: \( \dfrac{y - x}{xy} \). Bottom: \( \dfrac{y^2 - x^2}{x^2y^2} = \dfrac{(y-x)(y+x)}{x^2y^2} \).</p>
+        <p>Divide and cancel \( (y - x) \): \( \dfrac{y-x}{xy} \cdot \dfrac{x^2y^2}{(y-x)(y+x)} \).</p>
+        <p class="ans">\( \dfrac{xy}{x+y} \)</p>
+      </div></details>
+      <div class="mark"><button class="btn got" type="button" aria-pressed="false">Got it</button><button class="btn miss" type="button" aria-pressed="false">Missed it</button></div>
+    </div>
+  </section>
+
+  <footer>Found a mistake? Let me know and I'll fix it.</footer>
+</div>
+
+<script>
+{
+  const KEY = 'exponents-quiz-marks-v1';
+  let marks = {};
+  try { marks = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { marks = {}; }
+  const tests = [...document.querySelectorAll('.prob.test')];
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {} };
+  const render = () => {
+    let got = 0, n = 0;
+    tests.forEach(t => {
+      const m = marks[t.dataset.q];
+      t.querySelector('.got').setAttribute('aria-pressed', m === 'got' ? 'true' : 'false');
+      t.querySelector('.miss').setAttribute('aria-pressed', m === 'miss' ? 'true' : 'false');
+      if (m) n++;
+      if (m === 'got') got++;
+    });
+    document.getElementById('got').textContent = got;
+    document.getElementById('marked').textContent = n + ' marked';
+  };
+  tests.forEach(t => {
+    const q = t.dataset.q;
+    t.querySelector('.got').addEventListener('click', () => { marks[q] = marks[q] === 'got' ? undefined : 'got'; save(); render(); });
+    t.querySelector('.miss').addEventListener('click', () => { marks[q] = marks[q] === 'miss' ? undefined : 'miss'; save(); render(); });
+  });
+  document.getElementById('reset').addEventListener('click', () => { marks = {}; save(); render(); });
+  render();
+}
+</script>
+</body>
+</html>

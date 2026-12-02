@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Transformations Practice Quiz</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<style>
+:root{
+  --bg:var(--paper); --surface:var(--card); --muted:#6e675b; --line:#d8cfbc;
+  --grid:#ebe4d5; --axis:#6e675b; --accent:var(--blue); --accent-ink:#fffdf8;
+  --base:#a39a88; --good:var(--green); --bad:var(--red); --good-bg:var(--green-soft); --bad-bg:var(--red-soft); --field:#fffdf8;
+  --display:var(--f-head); --body:var(--f-body);
+  --math:"STIX Two Text","Cambria Math","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+.wrap{max-width:780px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0;max-width:62ch}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:12px;border-bottom:1px solid var(--line);margin:16px 0 20px}
+.score{font-variant-numeric:tabular-nums;font-weight:700}
+.score b{font-size:22px}
+.meter{flex:1;min-width:120px;max-width:260px;height:8px;border-radius:2px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+.list{display:flex;flex-direction:column;gap:18px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.q.ok{border-color:var(--good)}
+.qh{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.num{font-family:var(--display);font-weight:600;font-size:24px;color:var(--red);min-width:1.6em}
+.tag{font-size:13px;font-weight:600;color:var(--muted)}
+.q p{margin:0}
+.math,.eq{font-family:var(--math);font-size:19px}
+.eq{overflow-x:auto;padding:2px 0}
+ol.steps{margin:0;padding-left:1.4em;display:grid;gap:4px}
+.vec{display:inline-grid;line-height:1.15;text-align:center;padding:0 7px;margin:0 2px;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:9px;vertical-align:middle;font-family:var(--math)}
+.fields{display:flex;flex-direction:column;gap:10px}
+.field{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--math);font-size:19px}
+.field .l{font-family:var(--body);font-size:15px;font-weight:600;min-width:11em}
+input.n{font-family:var(--math);font-size:19px;width:3.6em;padding:2px 6px;border:1px solid var(--line);border-bottom:2px solid var(--muted);border-radius:2px;background:var(--field);color:var(--ink);text-align:center}
+input.n.w{width:6.5em}
+input.n.good{border-color:var(--good);background:var(--good-bg)}
+input.n.bad{border-color:var(--bad);background:var(--bad-bg)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.b{font:inherit;font-weight:600;font-size:15px;padding:8px 14px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.b.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.b:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fb{border-radius:var(--radius);padding:8px 12px;font-weight:600}
+.fb:empty{display:none}
+.fb.good{background:var(--good-bg);color:var(--good)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.sol{border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-direction:column;gap:8px}
+.sol .k{font-weight:700}
+.hint{color:var(--muted);font-size:15px}
+.gbox{display:flex;flex-direction:column;gap:6px;align-items:center}
+svg.grid{width:100%;max-width:380px;height:auto;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:crosshair;background:var(--card)}
+svg.sk{width:100%;max-width:520px;height:auto;display:block}
+svg text{font-family:var(--body);font-size:12px;fill:var(--muted)}
+.gl{stroke:var(--grid);stroke-width:1}.ga{stroke:var(--axis);stroke-width:1.5}
+.base{fill:none;stroke:var(--base);stroke-width:3;stroke-linejoin:round}.bd{fill:var(--base)}
+.user{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 5}
+.ud{fill:var(--accent)}.ud.good{fill:var(--good)}.ud.bad{fill:var(--bad)}
+.ans{fill:none;stroke:var(--good);stroke-width:3;stroke-linejoin:round}.ad{fill:var(--good)}
+.rc{fill:none;stroke:var(--accent);stroke-width:3}.as{stroke:var(--bad);stroke-width:1.5;stroke-dasharray:6 5}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:13px;color:var(--muted)}
+.sw{display:inline-block;width:18px;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.sw.d{border-top-style:dashed}
+.tw{overflow-x:auto}
+.tw table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tw td,.tw th{border-bottom:1px solid var(--line);padding:4px 12px 4px 0;text-align:left;white-space:nowrap}
+.tw th{font-size:13px;color:var(--muted)}
+</style></head><body>
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Math</a></nav>
+
+<div class="wrap">
+  <h1>Transformations Practice Quiz</h1>
+  <p class="sub">Ten free-response questions on graph transformations. Work each one on paper first, then type your answers and press Check. Fractions like 1/3 and negatives like -2 are fine.</p>
+
+  <div class="bar">
+    <span class="score"><b id="sc">0</b> / 10 correct</span>
+    <span class="meter"><i id="mt"></i></span>
+    <button class="b" id="resetAll">Reset quiz</button>
+  </div>
+
+  <div class="list">
+
+  <!-- Q1 -->
+  <section class="q" data-q="1">
+    <div class="qh"><span class="num">1</span><span class="tag">Words → equation</span></div>
+    <p>Start with <span class="math"><i>f</i>(<i>x</i>) = 1/<i>x</i></span>. Apply these in order:</p>
+    <ol class="steps"><li>Reflect across the <i>x</i>-axis</li><li>Dilate horizontally, scale factor 2</li><li>Translate 3 left</li><li>Translate 4 up</li></ol>
+    <div class="field"><i>y</i> = <input class="n" data-k="A" id="q1A" aria-label="A"> / (<i>x</i> − <input class="n" data-k="h" id="q1h" aria-label="h">) + <input class="n" data-k="k" id="q1k" aria-label="k"></div>
+    <p class="hint">The box after “x −” is h, so x + 3 means you enter −3.</p>
+    <div class="btns"><button class="b primary" data-act="check">Check</button><button class="b" data-act="sol">Show solution</button></div>
+    <div class="fb" role="status"></div>
+    <div class="sol" hidden>
+      <div class="tw"><table><tr><th>Step</th><th>Equation so far</th></tr>
+        <tr><td>Start</td><td class="math"><i>y</i> = 1/<i>x</i></td></tr>
+        <tr><td>Reflect in <i>x</i>-axis</td><td class="math"><i>y</i> = −1/<i>x</i></td></tr>
+        <tr><td>Horizontal factor 2 (<i>x</i> → <i>x</i>/2)</td><td class="math"><i>y</i> = −1/(<i>x</i>/2) = −2/<i>x</i></td></tr>
+        <tr><td>3 left (<i>x</i> → <i>x</i> + 3)</td><td class="math"><i>y</i> = −2/(<i>x</i> + 3)</td></tr>
+        <tr><td>4 up</td><td class="math"><i>y</i> = −2/(<i>x</i> + 3) + 4</td></tr></table></div>
+      <p><span class="k">Answer:</span> A = −2, h = −3, k = 4. Asymptotes x = −3 and y = 4.</p>
+    </div>
+  </section>
+
+  <!-- Q2 -->
+  <section class="q" data-q="2">
+    <div class="qh"><span class="num">2</span><span class="tag">Order · domain and range</span></div>
+    <p>Start with <span class="math"><i>f</i>(<i>x</i>) = √<i>x</i></span>. Apply these in order:</p>
+    <ol class="steps"><li>Translate by the vector <span class="vec"><span>2</span><span>−3</span></span></li><li>Stretch vertically by a factor of 2</li></ol>
+    <div class="fields">
+      <div class="field"><span class="l">Equation</span><i>y</i> = <input class="n" data-k="a" id="q2a" aria-label="a">√(<i>x</i> − <input class="n" data-k="h" id="q2h" aria-label="h">) + <input class="n" data-k="k" id="q2k" aria-label="k"></div>
+      <div class="field"><span class="l">Domain</span><i>x</i> ≥ <input class="n" data-k="d" id="q2d" aria-label="domain"></div>
+      <div class="field"><span class="l">Range</span><i>y</i> ≥ <input class="n" data-k="r" id="q2r" aria-label="range"></div>
+    </div>
+    <div class="btns"><button class="b primary" data-act="check">Check</button><button class="b" data-act="sol">Show solution</button></div>
+    <div class="fb" role="status"></div>
+    <div class="sol" hidden>
+      <p>1. Translate: <span class="math"><i>y</i> = √(<i>x</i> − 2) − 3</span></p>
+      <p>2. Vertical stretch multiplies the whole equation, including the −3: <span class="math"><i>y</i> = 2(√(<i>x</i> − 2) − 3) = 2√(<i>x</i> − 2) − 6</span></p>
+      <p><span class="k">Domain</span> x ≥ 2 (the inside can’t be negative). <span class="k">Range</span> y ≥ −6. The start point goes (0, 0) → (2, −3) → (2, −6).</p>
+      <p class="hint">Trap: answering −3 for k. The stretch came after the translation, so it doubled the −3.</p>
+    </div>
+  </section>
+
+  <!-- Q3 -->
+  <section class="q" data-q="3">
+    <div class="qh"><span class="num">3</span><span class="tag">Order · horizontal</span></div>
+    <p>The graph of <span class="math"><i>y</i> = <i>f</i>(<i>x</i>)</span> is transformed in this order:</p>
+    <ol class="steps"><li>Translate by the vector <span class="vec"><span>3</span><span>1</span></span></li><li>Stretch horizontally by a factor of 2</li></ol>
+    <p>Write the result in the form <span class="math"><i>y</i> = <i>a f</i>(<i>b</i>(<i>x</i> − <i>h</i>)) + <i>k</i></span>.</p>
+    <div class="field"><i>y</i> = <input class="n" data-k="a" id="q3a" aria-label="a"> <i>f</i>( <input class="n" data-k="b" id="q3b" aria-label="b">(<i>x</i> − <input class="n" data-k="h" id="q3h" aria-label="h">) ) + <input class="n" data-k="k" id="q3k" aria-label="k"></div>
+    <div class="btns"><button class="b primary" data-act="check">Check</button><button class="b" data-act="sol">Show solution</button></div>
+    <div class="fb" role="status"></div>
+    <div class="sol" hidden>
+      <p>1. Translate: <span class="math"><i>y</i> = <i>f</i>(<i>x</i> − 3) + 1</span></p>
+      <p>2. Horizontal factor 2 replaces every x with x/2: <span class="math"><i>y</i> = <i>f</i>(½<i>x</i> − 3) + 1 = <i>f</i>(½(<i>x</i> − 6)) + 1</span></p>
+      <p><span class="k">Answer:</span> a = 1, b = ½, h = 6, k = 1.</p>
+      <p class="hint">Check with a point: (0, 0) → (3, 1) after step 1 → (6, 1) after step 2. The stretch doubled the 3 into 6.</p>
+    </div>
+  </section>
+
+  <!-- Q4 -->
+  <section class="q" data-q="4">
+    <div class="qh"><span class="num">4</span><span class="tag">Equation → words</span></div>
+    <p>Describe the transformations that map <span class="math"><i>y</i> = <i>f</i>(<i>x</i>)</span> onto</p>
+    <p class="eq"><i>y</i> = −2<i>f</i>(3<i>x</i> + 6) − 1</p>
+    <div class="fields">
+      <div class="field"><span class="l">Horizontal stretch, factor</span><input class="n" data-k="hs" id="q4hs" aria-label="horizontal factor"></div>
+      <div class="field"><span class="l">Vertical stretch, factor</span><input class="n" data-k="vs" id="q4vs" aria-label="vertical factor"></div>
+      <div class="field"><span class="l">Reflect in the</span><input class="n" data-k="ax" id="q4ax" aria-label="axis"> -axis</div>
+      <div class="field"><span class="l">Then translate by</span>( <input class="n" data-k="tx" id="q4tx" aria-label="vector x"> , <input class="n" data-k="ty" id="q4ty" aria-label="vector y"> )</div>
+    </div>
+    <p class="hint">For the axis, type x or y.</p>
+    <div class="btns"><button class="b primary" data-act="check">Check</button><button class="b" data-act="sol">Show solution</button></div>
+    <div class="fb" role="status"></div>
+    <div class="sol" hidden>
+      <p>Factor the inside first: <span class="math"><i>y</i> = −2<i>f</i>(3(<i>x</i> + 2)) − 1</span>, so a = −2, b = 3, h = −2, k = −1.</p>
+      <p>b = 3 → horizontal stretch factor ⅓. a = −2 → vertical stretch factor 2 and a reflection in the <i>x</i>-axis. Then translate by (−2, −1).</p>
+      <p class="hint">Trap: reading h as −6 from “+ 6”. Always factor out the 3 first.</p>
+    </div>
+  </section>
+
+  <!-- Q5 -->
+  <section class="q" data-q="5">
+    <div class="qh"><span class="num">5</span><span class="tag">Moving a point forward</span></div>
+    <p>The point (4, −3) lies on <span class="math"><i>y</i> = <i>f</i>(<i>x</i>)</span>. Find its image on</p>
+    <p class="eq"><i>y</i> = 2<i>f</i>(½<i>x</i> − 1) + 5</p>
+    <div class="field">( <input class="n" data-k="x" id="q5x" aria-label="x"> , <input class="n" data-k="y" id="q5y" aria-label="y"> )</div>
+    <div class="btns"><button class="b primary" data-act="check">Check</button><button class="b" data-act="sol">Show solution</button></div>
+    <div class="fb" role="status"></div>
+    <div class="sol" hidden>
+      <p><span class="k">New x:</span> set the inside equal to the old x. ½x − 1 = 4, so x = 10.</p>
+      <p><span class="k">New y:</span> apply the outside to the old y. 2(−3) + 5 = −1.</p>
+      <p><span class="k">Answer:</span> (10, −1). Same result from the rule: (4/(½) + 2, 2(−3) + 5) after factoring to 2f(½(x − 2)) + 5.</p>
+    </div>
+  </section>
+
+  <!-- Q6 -->
+  <section class="q" data-q="6">
+    <div class="qh"><span class="num">6</span><span class="tag">Moving a point backward</span></div>
+    <p>The graph of <span class="math"><i>g</i>(<i>x</i>) = −3<i>f</i>(<i>x</i> + 4) + 1</span> passes through (−1, 7). Which point on <span class="math"><i>y</i> = <i>f</i>(<i>x</i>)</span> was moved there?</p>
+    <div class="field">( <input class="n" data-k="x" id="q6x" aria-label="x"> , <input class="n" data-k="y" id="q6y" aria-label="y"> )</div>
+    <div class="btns"><button class="b primary" data-act="check">Check</button><button class="b" data-act="sol">Show solution</button></div>
+    <div class="fb" role="status"></div>
+    <div class="sol" hidden>
+      <p><span class="k">Old x:</span> plug the new x into the inside. −1 + 4 = 3.</p>
+      <p><span class="k">Old y:</span> solve the outside. −3y + 1 = 7, so y = −2.</p>
+      <p><span class="k">Answer:</span> (3, −2). Check: g(−1) = −3f(3) + 1 = −3(−2) + 1 = 7.</p>
+    </div>
+  </section>
+
+  <!-- Q7 -->
+  <section class="q" data-q="7">
+    <div class="qh"><span class="num">7</span><span class="tag">Graphing · order</span></div>
+    <p>The gray graph is <span class="math"><i>y</i> = <i>f</i>(<i>x</i>)</span>. Apply these in order, then plot the four moved key points and write the equation.</p>
+    <ol class="steps"><li>Translate 3 right</li><li>Reflect in the <i>y</i>-axis</li></ol>
+    <div class="gbox">
+      <svg class="grid" id="g7" viewBox="0 0 360 360" aria-label="Grid for question 7"></svg>
+      <div class="legend"><span><i class="sw" style="color:var(--base)"></i>f (given)</span><span><i class="sw d" style="color:var(--accent)"></i>your points</span><span><i class="sw" style="color:var(--good)"></i>answer</span></div>
+    </div>
+    <p class="hint">Tap the grid to place a point, tap it again to remove it. <span id="g7c">0 of 4 points placed.</span></p>
+    <div class="field"><span class="l">Equation</span><i>y</i> = <i>f</i>( <input class="n" data-k="c" id="q7c" aria-label="coefficient of x"><i>x</i> + <input class="n" data-k="d" id="q7d" aria-label="constant"> )</div>
+    <div class="btns"><button class="b primary" data-act="check">Check</button><button class="b" data-act="clear">Clear points</button><button class="b" data-act="sol">Show solution</button></div>
+    <div class="fb" role="status"></div>
+    <div class="sol" hidden>
+      <p>1. 3 right: <span class="math"><i>y</i> = <i>f</i>(<i>x</i> − 3)</span></p>
+      <p>2. Reflect in <i>y</i>-axis replaces every x with −x: <span class="math"><i>y</i> = <i>f</i>(−<i>x</i> − 3)</span></p>
+      <div class="tw"><table><tr><th>On f</th><th>3 right</th><th>Reflect in y-axis</th></tr>
+        <tr><td>(−4, 0)</td><td>(−1, 0)</td><td><b>(1, 0)</b></td></tr>
+        <tr><td>(−2, 2)</td><td>(1, 2)</td><td><b>(−1, 2)</b></td></tr>
+        <tr><td>(0, 2)</td><td>(3, 2)</td><td><b>(−3, 2)</b></td></tr>
+        <tr><td>(1, −1)</td><td>(4, −1)</td><td><b>(−4, −1)</b></td></tr></table></div>
+      <p class="hint">Trap: f(−x + 3). That’s the answer if you reflect first, then translate.</p>
+    </div>
+  </section>
+
+  <!-- Q8 -->
+  <section class="q" data-q="8">
+    <div class="qh"><span class="num">8</span><span class="tag">Rational functions</span></div>
+    <p>The graph of <span class="math"><i>y</i> = 1/<i>x</i></span> is translated by the vector <span class="vec"><span>−2</span><span>3</span></span>. Write the new function as a single fraction and give its asymptotes.</p>
+    <div class="fields">
+      <div class="field"><span class="l">Function</span><i>y</i> = ( <input class="n" data-k="p" id="q8p" aria-label="x coefficient"><i>x</i> + <input class="n" data-k="q" id="q8q" aria-label="numerator constant"> ) / ( <i>x</i> + <input class="n" data-k="r" id="q8r" aria-label="denominator constant"> )</div>
+      <div class="field"><span class="l">Vertical asymptote</span><i>x</i> = <input class="n" data-k="va" id="q8va" aria-label="vertical asymptote"></div>
+      <div class="field"><span class="l">Horizontal asymptote</span><i>y</i> = <input class="n" data-k="ha" id="q8ha" aria-label="horizontal asymptote"></div>
+    </div>
+    <div class="btns"><button class="b primary" data-act="check">Check</button><button class="b" data-act="sol">Show solution</button></div>
+    <div class="fb" role="status"></div>
+    <div class="sol" hidden>
+      <p>Translate: <span class="math"><i>y</i> = 1/(<i>x</i> + 2) + 3</span></p>
+      <p>Common denominator: <span class="math"><i>y</i> = (1 + 3(<i>x</i> + 2))/(<i>x</i> + 2) = (3<i>x</i> + 7)/(<i>x</i> + 2)</span></p>
+      <p><span class="k">Asymptotes:</span> x = −2 and y = 3. Check: leading coefficients 3/1 = 3.</p>
+    </div>
+  </section>
+
+  <!-- Q9 -->
+  <section class="q" data-q="9">
+    <div class="qh"><span class="num">9</span><span class="tag">Rational functions</span></div>
+    <p>For <span class="math"><i>y</i> = (2<i>x</i> + 1)/(<i>x</i> − 3)</span>, find the asymptotes and rewrite it as a transformation of 1/<i>x</i>.</p>
+    <div class="fields">
+      <div class="field"><span class="l">Vertical asymptote</span><i>x</i> = <input class="n" data-k="va" id="q9va" aria-label="vertical asymptote"></div>
+      <div class="field"><span class="l">Horizontal asymptote</span><i>y</i> = <input class="n" data-k="ha" id="q9ha" aria-label="horizontal asymptote"></div>
+      <div class="field"><span class="l">Rewritten</span><i>y</i> = <input class="n" data-k="A" id="q9A" aria-label="A"> / (<i>x</i> − <input class="n" data-k="h" id="q9h" aria-label="h">) + <input class="n" data-k="k" id="q9k" aria-label="k"></div>
+    </div>
+    <div class="btns"><button class="b primary" data-act="check">Check</button><button class="b" data-act="sol">Show solution</button></div>
+    <div class="fb" role="status"></div>
+    <div class="sol" hidden>
+      <p><span class="k">VA:</span> denominator = 0 at x = 3. <span class="k">HA:</span> leading coefficients 2/1, so y = 2.</p>
+      <p>Rewrite the numerator using the denominator: <span class="math">2<i>x</i> + 1 = 2(<i>x</i> − 3) + 7</span>, so <span class="math"><i>y</i> = 2 + 7/(<i>x</i> − 3) = 7/(<i>x</i> − 3) + 2</span>.</p>
+      <p>That’s a vertical stretch factor 7, then a translation by (3, 2). A = 7, h = 3, k = 2.</p>
+    </div>
+  </section>
+
+  <!-- Q10 -->
+  <section class="q" data-q="10">
+    <div class="qh"><span class="num">10</span><span class="tag">Reciprocal graphs</span></div>
+    <p>Let <span class="math"><i>f</i>(<i>x</i>) = <i>x</i>² − 2<i>x</i> − 8</span>. Find the key features of <span class="math"><i>y</i> = 1/<i>f</i>(<i>x</i>)</span>.</p>
+    <div class="fields">
+      <div class="field"><span class="l">Vertical asymptotes</span><i>x</i> = <input class="n w" data-k="va" id="q10va" placeholder="e.g. 1, 5" aria-label="vertical asymptotes"></div>
+      <div class="field"><span class="l">Horizontal asymptote</span><i>y</i> = <input class="n" data-k="ha" id="q10ha" aria-label="horizontal asymptote"></div>
+      <div class="field"><span class="l">Turning point</span>( <input class="n" data-k="tx" id="q10tx" aria-label="turning point x"> , <input class="n" data-k="ty" id="q10ty" aria-label="turning point y"> ), local <input class="n w" data-k="tk" id="q10tk" placeholder="max/min" aria-label="max or min"></div>
+      <div class="field"><span class="l">y-intercept</span>(0, <input class="n" data-k="yi" id="q10yi" aria-label="y-intercept">)</div>
+    </div>
+    <div class="btns"><button class="b primary" data-act="check">Check</button><button class="b" data-act="sol">Show solution</button></div>
+    <div class="fb" role="status"></div>
+    <div class="sol" hidden>
+      <p>Factor: <span class="math"><i>f</i>(<i>x</i>) = (<i>x</i> − 4)(<i>x</i> + 2)</span>. Zeros at x = −2 and x = 4 become the <span class="k">vertical asymptotes</span>.</p>
+      <p>Vertex of f at x = (−2 + 4)/2 = 1, f(1) = −9, a minimum. So 1/f has a <span class="k">local max at (1, −1/9)</span>.</p>
+      <p>f(0) = −8, so the <span class="k">y-intercept</span> of 1/f is (0, −1/8). f grows without bound at both ends, so the <span class="k">horizontal asymptote</span> is y = 0.</p>
+      <svg class="sk" id="sk10" viewBox="0 0 480 260" aria-label="Sketch of 1 over f"></svg>
+      <p class="hint">Sketch is stretched vertically so the small turning point is visible. Between the asymptotes, f is negative, so 1/f is an upside-down arch below the x-axis.</p>
+    </div>
+  </section>
+
+  </div>
+</div>
+
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const VUL={'½':'1/2','⅓':'1/3','⅔':'2/3','¼':'1/4','¾':'3/4'};
+function parseNum(s){
+  s=String(s).trim().replace(/[−–]/g,'-').replace(/[½⅓⅔¼¾]/g,m=>VUL[m]).replace(/\s+/g,'');
+  if(!s) return NaN;
+  if(s.includes('/')){ const [p,q]=s.split('/'); const pn=p===''||p==='+'?1:(p==='-'?-1:Number(p)); return pn/Number(q); }
+  return Number(s);
+}
+function nums(s){ return (String(s).replace(/[−–]/g,'-').match(/-?\d+(?:\.\d+)?(?:\/\d+)?/g)||[]).map(parseNum); }
+const isInt=v=>Math.abs(v-Math.round(v))<1e-9;
+function numOK(spec,raw){ const v=parseNum(raw); return isFinite(v) && Math.abs(v-spec)<(isInt(spec)?1e-9:2e-3); }
+function norm(s){ return String(s).toLowerCase().replace(/[\s\-–]/g,'').replace(/axis$/,'').replace(/^local/,'').replace(/imum$/,''); }
+
+const ANS={
+  1:{A:-2,h:-3,k:4},
+  2:{a:2,h:2,k:-6,d:2,r:-6},
+  3:{a:1,b:0.5,h:6,k:1},
+  4:{hs:1/3,vs:2,ax:{text:['x']},tx:-2,ty:-1},
+  5:{x:10,y:-1},
+  6:{x:3,y:-2},
+  7:{c:-1,d:-3},
+  8:{p:3,q:7,r:2,va:-2,ha:3},
+  9:{va:3,ha:2,A:7,h:3,k:2},
+  10:{va:{list:[-2,4]},ha:0,tx:1,ty:-1/9,tk:{text:['max']},yi:-1/8}
+};
+function valOK(spec,raw){
+  if(typeof spec==='number') return numOK(spec,raw);
+  if(spec.text) return spec.text.includes(norm(raw));
+  if(spec.list){ const v=nums(raw).sort((a,b)=>a-b), w=[...spec.list].sort((a,b)=>a-b); return v.length===w.length && v.every((x,i)=>Math.abs(x-w[i])<1e-9); }
+  return false;
+}
+
+/* ---------- Q7 grid ---------- */
+const G={min:-6,max:6,S:360}; const U=G.S/(G.max-G.min);
+const gx=x=>(x-G.min)*U, gy=y=>(G.max-y)*U;
+const F7=[[-4,0],[-2,2],[0,2],[1,-1]], A7=[[1,0],[-1,2],[-3,2],[-4,-1]];
+let u7=[], c7=false, r7=false;
+const k=p=>p[0]+','+p[1];
+function mk(svg,tag,a){ const e=document.createElementNS(NS,tag); for(const n in a) e.setAttribute(n,a[n]); svg.appendChild(e); return e; }
+const P=pts=>pts.map(p=>gx(p[0])+','+gy(p[1])).join(' ');
+function draw7(){
+  const s=document.getElementById('g7'); s.innerHTML='';
+  for(let i=G.min+1;i<G.max;i++){ if(i===0) continue; mk(s,'line',{x1:gx(i),x2:gx(i),y1:0,y2:G.S,class:'gl'}); mk(s,'line',{y1:gy(i),y2:gy(i),x1:0,x2:G.S,class:'gl'}); }
+  mk(s,'line',{x1:gx(0),x2:gx(0),y1:0,y2:G.S,class:'ga'}); mk(s,'line',{y1:gy(0),y2:gy(0),x1:0,x2:G.S,class:'ga'});
+  for(let i=G.min+2;i<G.max;i+=2){ if(i===0) continue; mk(s,'text',{x:gx(i),y:gy(0)+16,'text-anchor':'middle'}).textContent=i; mk(s,'text',{x:gx(0)-6,y:gy(i)+4,'text-anchor':'end'}).textContent=i; }
+  mk(s,'polyline',{points:P(F7),class:'base'}); F7.forEach(p=>mk(s,'circle',{cx:gx(p[0]),cy:gy(p[1]),r:4.5,class:'bd'}));
+  if(r7){ const a=[...A7].sort((p,q)=>p[0]-q[0]); mk(s,'polyline',{points:P(a),class:'ans'}); A7.forEach(p=>mk(s,'circle',{cx:gx(p[0]),cy:gy(p[1]),r:5,class:'ad'})); }
+  const us=[...u7].sort((p,q)=>p[0]-q[0]);
+  if(us.length>1) mk(s,'polyline',{points:P(us),class:'user'});
+  u7.forEach(p=>{ let c='ud'; if(c7) c+=A7.some(a=>k(a)===k(p))?' good':' bad'; mk(s,'circle',{cx:gx(p[0]),cy:gy(p[1]),r:6.5,class:c}); });
+  document.getElementById('g7c').textContent=u7.length+' of 4 points placed.';
+}
+document.getElementById('g7').addEventListener('pointerdown',e=>{
+  const s=e.currentTarget, r=s.getBoundingClientRect();
+  const x=Math.round(((e.clientX-r.left)/r.width*G.S)/U+G.min), y=Math.round(G.max-((e.clientY-r.top)/r.height*G.S)/U);
+  if(Math.abs(x)>G.max||Math.abs(y)>G.max) return;
+  const i=u7.findIndex(p=>p[0]===x&&p[1]===y);
+  if(i>=0) u7.splice(i,1); else u7.push([x,y]);
+  c7=false; draw7();
+});
+
+/* ---------- Q10 sketch ---------- */
+function draw10(){
+  const s=document.getElementById('sk10'); if(s.childNodes.length) return;
+  const W=480,H=260,x0=-5,x1=7,y0=-0.6,y1=0.6;
+  const X=x=>(x-x0)/(x1-x0)*W, Y=y=>(y1-y)/(y1-y0)*H;
+  for(let i=x0+1;i<x1;i++){ mk(s,'line',{x1:X(i),x2:X(i),y1:0,y2:H,class:'gl'}); if(i!==0 && i%2===0) mk(s,'text',{x:X(i),y:Y(0)+16,'text-anchor':'middle'}).textContent=i; }
+  mk(s,'line',{x1:X(0),x2:X(0),y1:0,y2:H,class:'ga'}); mk(s,'line',{y1:Y(0),y2:Y(0),x1:0,x2:W,class:'ga'});
+  [-2,4].forEach(a=>{ mk(s,'line',{x1:X(a),x2:X(a),y1:0,y2:H,class:'as'}); mk(s,'text',{x:X(a)+4,y:14}).textContent='x = '+(a<0?'−2':'4'); });
+  const f=x=>1/((x-4)*(x+2));
+  [[x0,-2],[-2,4],[4,x1]].forEach(([a,b])=>{
+    let d='',pen=false;
+    for(let i=0;i<=500;i++){ const x=a+(b-a)*i/500, y=f(x); if(!isFinite(y)||Math.abs(y)>2){pen=false;continue;} d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1); pen=true; }
+    mk(s,'path',{d,class:'rc'});
+  });
+  [[1,-1/9,'(1, −1/9) max'],[0,-1/8,'(0, −1/8)']].forEach(([x,y,t],i)=>{ mk(s,'circle',{cx:X(x),cy:Y(y),r:4.5,fill:'var(--accent)'}); mk(s,'text',{x:X(x)+(i?-8:8),y:Y(y)+(i?22:-10),'text-anchor':i?'end':'start'}).textContent=t; });
+}
+
+/* ---------- questions ---------- */
+const done=new Set();
+function score(){ document.getElementById('sc').textContent=done.size; document.getElementById('mt').style.width=(done.size*10)+'%'; }
+document.querySelectorAll('.q').forEach(q=>{
+  const id=+q.dataset.q, fbEl=q.querySelector('.fb'), sol=q.querySelector('.sol');
+  q.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>i.classList.remove('good','bad')));
+  q.addEventListener('click',e=>{
+    const act=e.target.dataset && e.target.dataset.act; if(!act) return;
+    if(act==='sol'){ sol.hidden=!sol.hidden; e.target.textContent=sol.hidden?'Show solution':'Hide solution'; if(id===10&&!sol.hidden) draw10(); if(id===7){ r7=!sol.hidden; draw7(); } return; }
+    if(act==='clear'){ u7=[]; c7=false; draw7(); return; }
+    if(act==='check'){
+      let good=0,total=0,empty=false;
+      q.querySelectorAll('input[data-k]').forEach(inp=>{
+        total++; if(!inp.value.trim()) empty=true;
+        const ok=valOK(ANS[id][inp.dataset.k],inp.value);
+        inp.classList.remove('good','bad'); inp.classList.add(ok?'good':'bad'); if(ok) good++;
+      });
+      let extra='';
+      if(id===7){
+        c7=true; draw7(); total++;
+        const right=u7.filter(p=>A7.some(a=>k(a)===k(p))).length;
+        if(right===4 && u7.length===4) good++;
+        else extra=' Graph: '+right+' of 4 points right'+(u7.length>4?', plus extra points':'')+'.';
+      }
+      const all=good===total;
+      if(all){ done.add(id); q.classList.add('ok'); fbEl.className='fb good'; fbEl.textContent='Correct.'; }
+      else { done.delete(id); q.classList.remove('ok'); fbEl.className='fb bad'; fbEl.textContent=(empty?'Some boxes are empty. ':'')+(good)+' of '+total+' parts right. Red boxes need another look.'+extra; }
+      score();
+    }
+  });
+});
+document.getElementById('resetAll').onclick=()=>{
+  document.querySelectorAll('.q input').forEach(i=>{ i.value=''; i.classList.remove('good','bad'); });
+  document.querySelectorAll('.q').forEach(q=>{ q.classList.remove('ok'); const f=q.querySelector('.fb'); f.className='fb'; f.textContent=''; const s=q.querySelector('.sol'); s.hidden=true; const b=q.querySelector('[data-act="sol"]'); b.textContent='Show solution'; });
+  u7=[]; c7=false; r7=false; draw7(); done.clear(); score(); window.scrollTo(0,0);
+};
+draw7(); score();
+})();
+</script>
+</body></html>

@@ -1,0 +1,47 @@
+[
+ {
+  "title": "Kinematics Workbook",
+  "subject": "physics",
+  "unit": "Unit 2B · Kinematics",
+  "kind": "practice",
+  "blurb": "Every problem from the Unit 2B review and Motion Practice #4, plus new ones. Type answers and it checks value, units and sig figs.",
+  "file": "physics/kinematics-workbook.html",
+  "unit_order": 20
+ },
+ {
+  "title": "Kinematics Quiz Trainer",
+  "subject": "physics",
+  "unit": "Unit 2B · Kinematics",
+  "kind": "quiz",
+  "blurb": "15 conceptual multiple-choice questions, then 3 written problems broken into steps so you learn the setup.",
+  "file": "physics/kinematics-quiz-trainer.html",
+  "unit_order": 20
+ },
+ {
+  "title": "Motion Graph Drills",
+  "subject": "physics",
+  "unit": "Unit 2B · Kinematics",
+  "kind": "quiz",
+  "blurb": "20 quick questions on d-t graphs, v-t graphs and dot diagrams. Good for the d-t vs v-t mix-ups.",
+  "file": "physics/motion-graph-drills.html",
+  "unit_order": 20
+ },
+ {
+  "title": "Vectors & Projectile Motion Test Lab",
+  "subject": "physics",
+  "unit": "Unit 3 · Vectors & projectiles",
+  "kind": "lab",
+  "blurb": "Endless random problems for components, magnitude and direction, wind vectors and projectiles, with worked solutions.",
+  "file": "physics/vectors-projectiles-test-lab.html",
+  "unit_order": 30
+ },
+ {
+  "title": "Vectors & Projectiles Quiz",
+  "subject": "physics",
+  "unit": "Unit 3 · Vectors & projectiles",
+  "kind": "quiz",
+  "blurb": "15 mostly conceptual multiple-choice questions, no calculator needed.",
+  "file": "physics/vectors-projectiles-quiz.html",
+  "unit_order": 30
+ }
+]

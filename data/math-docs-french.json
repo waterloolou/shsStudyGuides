@@ -1,0 +1,47 @@
+[
+ {
+  "title": "Transformations Quiz Study Guide",
+  "subject": "math",
+  "unit": "Topic 3 · Transformations",
+  "kind": "notes",
+  "blurb": "The master form, a words-to-equation cheat table, order of transformations, moving points, and 1/f(x) graphs, with HW520 worked out.",
+  "file": "math/transformations-study-guide.html",
+  "unit_order": 30
+ },
+ {
+  "title": "Notation Review: Domain, Range & End Behavior",
+  "subject": "math",
+  "unit": "Functions · Notation",
+  "kind": "notes",
+  "blurb": "Interval vs set-builder vs inequality notation, which bracket to use, and how to write end behavior near asymptotes, plus a short self-check.",
+  "file": "math/notation-review.html",
+  "unit_order": 20
+ },
+ {
+  "title": "Notes: Piecewise Functions",
+  "subject": "math",
+  "unit": "Functions · Piecewise & modulus",
+  "kind": "notes",
+  "blurb": "How to write, evaluate and graph piecewise functions, and how to turn a modulus into one, with practice and hidden answers.",
+  "file": "math/piecewise-functions-notes.html",
+  "unit_order": 21
+ },
+ {
+  "title": "Practice Test: Rational & Modulus Functions",
+  "subject": "math",
+  "unit": "Functions · Rational & modulus",
+  "kind": "practice",
+  "blurb": "A 30-question no-calculator practice test on inequalities, modulus equations, and sketching rational functions, with a full answer key.",
+  "file": "math/rational-modulus-practice-test.html",
+  "unit_order": 22
+ },
+ {
+  "title": "Unité 1 Accent Drill",
+  "subject": "french",
+  "unit": "EntreCultures 1 · Unité 1",
+  "kind": "practice",
+  "blurb": "Type the French for each English prompt; accent mistakes and spelling mistakes get graded separately and your weak words get saved.",
+  "file": "french/unite-1-accent-drill.html",
+  "unit_order": 10
+ }
+]

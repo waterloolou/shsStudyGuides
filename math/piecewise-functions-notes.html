@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Notes: Piecewise Functions</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body class="doc-page">
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Math</a></nav>
+<main class="doc">
+<p class="meta">Pre-IB HL Math · Functions · Piecewise &amp; modulus</p>
+<h1>Notes: Piecewise Functions</h1>
+
+<h2>What a piecewise function is</h2>
+<p>A piecewise function uses different rules on different parts of its domain. Each line has two parts: a rule, and the condition that says which x-values use that rule.</p>
+\[ f(x) = \begin{cases} \text{rule}_1, & \text{condition}_1 \\ \text{rule}_2, & \text{condition}_2 \end{cases} \]
+<p>The simplest example is the modulus function |x|:</p>
+\[ |x| = \begin{cases} -x, & x \lt 0 \\ x, & x \ge 0 \end{cases} \]
+<p>Three rules for writing one correctly:</p>
+<ul>
+<li>Write a comma between each rule and its condition.</li>
+<li>Every x in the domain must belong to exactly one condition. Don't leave gaps, and don't overlap.</li>
+<li>Each boundary point goes in one condition only. Use ≤ or ≥ on one side and &lt; or &gt; on the other. For example, use x &lt; 0 and x ≥ 0, not x ≤ 0 and x ≥ 0.</li>
+</ul>
+
+<h2>Evaluating a piecewise function</h2>
+<p>First find which condition the x-value satisfies, then use only that rule. Be careful at boundary points: check which condition has the ≤ or ≥.</p>
+\[ f(x) = \begin{cases} x^2 + 1, & x \lt -1 \\ 2x, & -1 \le x \lt 3 \\ 7, & x \ge 3 \end{cases} \]
+<div class="table-wrap"><table>
+<tr><th>Input</th><th>Which condition?</th><th>Work</th><th>Answer</th></tr>
+<tr><td>f(−2)</td><td>−2 &lt; −1 → first line</td><td>(−2)² + 1</td><td>5</td></tr>
+<tr><td>f(−1)</td><td>−1 ≤ −1 → second line</td><td>2(−1)</td><td>−2</td></tr>
+<tr><td>f(0)</td><td>−1 ≤ 0 &lt; 3 → second line</td><td>2(0)</td><td>0</td></tr>
+<tr><td>f(3)</td><td>3 ≥ 3 → third line</td><td>constant</td><td>7</td></tr>
+</table></div>
+
+<h2>Rewriting a modulus function as a piecewise function</h2>
+<p>The modulus leaves the inside alone where it is positive and negates it where it is negative. So the method comes down to finding where the inside changes sign.</p>
+<ol>
+<li>Set the inside equal to 0 and solve. These x-values are the boundaries.</li>
+<li>Make a sign diagram for the inside.</li>
+<li>Where the inside is + (or 0), copy it unchanged.</li>
+<li>Where the inside is −, write −( inside ), with the brackets.</li>
+<li>Write the conditions so that each boundary point appears exactly once.</li>
+</ol>
+<h3>Linear example: y = |x − 4|</h3>
+<p>x − 4 = 0 at x = 4. The inside is negative for x &lt; 4 and positive for x ≥ 4.</p>
+\[ y = \begin{cases} -(x - 4) = -x + 4, & x \lt 4 \\ x - 4, & x \ge 4 \end{cases} \]
+<p>The domain is ℝ and the range is y ≥ 0. The graph is a V with its vertex at (4, 0).</p>
+<h3>Quadratic example: g(x) = |x² − 2x − 15|</h3>
+<p>Factor: x² − 2x − 15 = (x − 5)(x + 3), so the boundaries are x = −3 and x = 5. The sign diagram is + for x &lt; −3, − for −3 &lt; x &lt; 5, and + for x &gt; 5. The negative middle piece flips above the x-axis.</p>
+\[ g(x) = \begin{cases} x^2 - 2x - 15, & x \le -3 \\ -(x^2 - 2x - 15), & -3 \lt x \lt 5 \\ x^2 - 2x - 15, & x \ge 5 \end{cases} \]
+<p>The flipped middle piece has its peak at the original vertex x = 1. The original value there was 1 − 2 − 15 = −16, so after flipping the peak is (1, 16). The y-intercept is (0, 15).</p>
+<p>You'll see the boundaries written as x ≤ −3, −3 &lt; x &lt; 5, x ≥ 5, or as x &lt; −3, −3 ≤ x ≤ 5, x &gt; 5. Both are correct. At x = −3 and x = 5 both rules give 0, so it doesn't matter which line includes them, as long as each point is included exactly once.</p>
+
+<h2>Graphing and reading piecewise graphs</h2>
+<p>Graph each rule only over its own condition, then mark every endpoint with the right dot.</p>
+<div class="table-wrap"><table>
+<tr><th>Condition at the endpoint</th><th>Dot</th><th>In interval notation</th></tr>
+<tr><td>≤ or ≥ (included)</td><td>Closed (filled) ●</td><td>[ ]</td></tr>
+<tr><td>&lt; or &gt; (excluded)</td><td>Open ○</td><td>( )</td></tr>
+<tr><td>The piece continues forever</td><td>Arrow</td><td>∞ with ( )</td></tr>
+</table></div>
+<p>When two pieces meet at the same point, as they do in every modulus graph, the graph is connected and the dots disappear. When they meet at different heights, the graph has a jump. Draw one closed dot and one open dot at that x.</p>
+<h3>Domain and range from the graph</h3>
+<ul>
+<li><strong>Domain:</strong> read left to right. Start at the leftmost x-value and finish at the rightmost, using the dot type to choose each bracket.</li>
+<li><strong>Range:</strong> read bottom to top. Find the lowest and highest y-values the graph actually reaches. These are often a minimum or maximum point, not an endpoint.</li>
+</ul>
+<p><strong>Example (HW514 #2):</strong> the graph is a line from (−7, 10) down to (−4, 6), a flat segment to (0, 6), then a curve down to a minimum at (2, 3) and up to (5, 8), with closed dots at both ends.</p>
+<ul>
+<li>Domain: [−7, 5], from the leftmost and rightmost dots.</li>
+<li>Range: [3, 10]. The lowest point is the minimum (2, 3), not an endpoint. The highest is the endpoint (−7, 10).</li>
+<li>So 2 is not in the range, because nothing goes below y = 3. But 9 is, because the first line passes through y = 9.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<div class="table-wrap"><table>
+<tr><th>Mistake</th><th>Fix</th></tr>
+<tr><td>Writing −x² − 2x − 15 for the flipped piece</td><td>Negate every term: −(x² − 2x − 15) = −x² + 2x + 15. Keep the brackets until you expand</td></tr>
+<tr><td>Using x ≤ 4 and x ≥ 4</td><td>Put the boundary in one line only: x &lt; 4 and x ≥ 4</td></tr>
+<tr><td>Leaving a gap, as in x &lt; −3, −3 &lt; x &lt; 5, x &gt; 5</td><td>x = −3 and x = 5 are missing. Add ≤ or ≥ to one side of each</td></tr>
+<tr><td>Putting the boundary at the vertex instead of the zeros</td><td>For a modulus, boundaries are where the inside equals 0, such as −3 and 5, not the turning point</td></tr>
+<tr><td>Flipping the wrong pieces</td><td>Use the sign diagram: only the − regions get negated</td></tr>
+<tr><td>Taking the range from the endpoints only</td><td>Check for minimums and maximums between the endpoints, like (2, 3) in HW514 #2</td></tr>
+</table></div>
+
+<h2>Quick practice</h2>
+<ol>
+<li>Rewrite y = |x + 2| as a piecewise function.
+<details><summary>Show answer</summary><p>Boundary at x = −2.</p>
+\[ y = \begin{cases} -x - 2, & x \lt -2 \\ x + 2, & x \ge -2 \end{cases} \]</details></li>
+<li>Rewrite y = |3x − 9| as a piecewise function.
+<details><summary>Show answer</summary><p>Boundary at x = 3.</p>
+\[ y = \begin{cases} -3x + 9, & x \lt 3 \\ 3x - 9, & x \ge 3 \end{cases} \]</details></li>
+<li>Rewrite g(x) = |x² − x − 6| as a piecewise function, and find the peak of the flipped piece.
+<details><summary>Show answer</summary><p>x² − x − 6 = (x − 3)(x + 2), so the boundaries are x = −2 and x = 3. The peak is at x = ½: the original value there is ¼ − ½ − 6 = −25/4, so after flipping the peak is (½, 25/4).</p>
+\[ g(x) = \begin{cases} x^2 - x - 6, & x \le -2 \\ -(x^2 - x - 6), & -2 \lt x \lt 3 \\ x^2 - x - 6, & x \ge 3 \end{cases} \]</details></li>
+<li>Rewrite h(x) = |x² − 9| as a piecewise function.
+<details><summary>Show answer</summary><p>x² − 9 = (x − 3)(x + 3), so the boundaries are x = −3 and x = 3.</p>
+\[ h(x) = \begin{cases} x^2 - 9, & x \le -3 \\ -(x^2 - 9) = 9 - x^2, & -3 \lt x \lt 3 \\ x^2 - 9, & x \ge 3 \end{cases} \]</details></li>
+<li>Using f(x) from the Evaluating section, find f(−3), f(2.5) and f(10).
+<details><summary>Show answer</summary>f(−3) = (−3)² + 1 = 10. f(2.5) = 2(2.5) = 5. f(10) = 7.</details></li>
+</ol>
+</main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+[
+ {
+  "title": "Exponents",
+  "subject": "math",
+  "unit": "Exponents & radicals",
+  "kind": "notes",
+  "blurb": "Exponent laws, rational exponents, radicals and same-base equations, with a 10-question quiz at the end.",
+  "file": "math/exponents.html",
+  "unit_order": 50
+ },
+ {
+  "title": "Rational Functions Lab",
+  "subject": "math",
+  "unit": "Topic 4 · Rational functions",
+  "kind": "lab",
+  "blurb": "Endless random rational functions: find the asymptotes, holes and intercepts, or write the equation from a graph.",
+  "file": "math/rational-functions-lab.html",
+  "unit_order": 40
+ },
+ {
+  "title": "Sign Diagram Lab",
+  "subject": "math",
+  "unit": "Topic 4 · Rational functions",
+  "kind": "lab",
+  "blurb": "Rational inequalities with sign diagrams and partial fractions with long division, checked step by step.",
+  "file": "math/sign-diagram-lab.html",
+  "unit_order": 40
+ },
+ {
+  "title": "Transformations Test Lab",
+  "subject": "math",
+  "unit": "Topic 3 · Transformations",
+  "kind": "lab",
+  "blurb": "Five stations: even/odd, graphing transformed functions, exponentials from words, 1/f and |f|, and describing a transformation.",
+  "file": "math/transformations-test-lab.html",
+  "unit_order": 30
+ },
+ {
+  "title": "Topic 4: Rational Functions",
+  "subject": "math",
+  "unit": "Topic 4 · Rational functions",
+  "kind": "notes",
+  "blurb": "Asymptotes, graph to function, partial fractions, equations and inequalities, plus a mixed 10-question test.",
+  "file": "math/topic-4-rational-functions.html",
+  "unit_order": 40
+ }
+]

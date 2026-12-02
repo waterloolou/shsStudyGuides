@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transformations Test Lab</title>
+<link rel="stylesheet" href="../assets/notebook.css">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:var(--paper); --surface:var(--card); --grid:#ebe4d6; --axis:#7d7566; --accent:var(--blue); --accent-ink:#FFFFFF; --accent-soft:var(--blue-soft);
+  --base:#9a9282; --good:var(--green); --bad:var(--red); --good-bg:var(--green-soft); --bad-bg:var(--red-soft); --field:var(--paper);
+  --focus:var(--red); --focus-bg:var(--red-soft);
+  --display:var(--f-head);
+  --body:var(--f-body);
+  --math:"STIX Two Text","Cambria Math","Times New Roman",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:1120px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);max-width:68ch}
+.tabs{display:flex;gap:2px;margin:18px 0 18px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.tabs button{appearance:none;border:0;background:none;font:inherit;font-weight:700;color:var(--muted);padding:10px 12px;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--red)}
+.ct{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.main.single{grid-template-columns:minmax(0,760px)}
+@media (max-width:860px){.main{grid-template-columns:1fr}.main>.board{order:2}}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.board svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;user-select:none;-webkit-user-select:none;overflow:hidden}
+svg.tap{cursor:crosshair;touch-action:manipulation}
+svg.draw{cursor:crosshair;touch-action:none}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;font-size:13px;color:var(--muted)}
+.sw{display:inline-block;width:20px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.sw.dash{border-top-style:dashed}
+.pane{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--red);margin:0}
+.prompt{font-family:var(--math);font-size:21px;line-height:1.55;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;overflow-x:auto}
+.prompt .lead{display:block;font-family:var(--body);font-size:14px;color:var(--muted);margin-bottom:2px}
+.prompt .lead2{display:block;font-family:var(--body);font-size:14px;color:var(--muted);margin-top:8px}
+.prompt ol{margin:4px 0 0;padding-left:1.4em;font-family:var(--body);font-size:17px;display:grid;gap:6px}
+.vec{display:inline-grid;line-height:1.15;text-align:center;padding:0 7px;margin:0 2px;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;border-radius:9px;vertical-align:middle;font-family:var(--math);font-size:.95em}
+.hint{margin:0;color:var(--muted);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row label{font-weight:700;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.b{font:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.b.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.b.small{padding:6px 10px;font-size:13px}
+.b[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.b:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fb{border-radius:var(--radius);padding:10px 12px;font-weight:700}
+.fb:empty{display:none}
+.fb.good{background:var(--good-bg);color:var(--good)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb.info{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.work{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.work:empty{display:none}
+.work p{margin:0}
+.work .note{color:var(--focus);font-weight:700}
+.math{font-family:var(--math);font-size:18px}
+.tw{overflow-x:auto}
+.tw table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}
+.tw td,.tw th{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;white-space:nowrap;vertical-align:top}
+.tw td.wrap{white-space:normal}
+.tw tr:last-child td{border-bottom:0}
+.tw th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tw td.math{font-size:17px}
+input.n,input.t{font-family:var(--math);font-size:19px;padding:3px 7px;border:1px solid var(--line);border-radius:var(--radius);background:var(--field);color:var(--ink)}
+input.n{width:3.8em;text-align:center}
+input.n.w{width:7.5em}
+input.n.ww{width:11.5em;text-align:left}
+input.t{width:100%;min-width:0}
+input.good,select.good{border-color:var(--good);background:var(--good-bg)}
+input.bad,select.bad{border-color:var(--bad);background:var(--bad-bg)}
+select{font:inherit;font-size:14px;padding:6px 8px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.fields{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.field{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--math);font-size:19px}
+.field .l{font-family:var(--body);font-size:14px;font-weight:700;min-width:11.5em}
+.field.full{flex-wrap:nowrap}
+.field.full .l{min-width:auto;white-space:nowrap}
+.eqline{font-family:var(--math);font-size:19px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.sep{height:1px;background:var(--line);margin:2px 0}
+.sub-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.sub-tabs button{font-family:var(--math);font-size:17px;padding:6px 12px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.sub-tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.sub-tabs button.ok::after{content:" ✓";font-family:var(--body);font-size:13px}
+.choice{display:flex;gap:8px;flex-wrap:wrap}
+.choice .b{min-width:6.5em;font-size:15px}
+details.tips{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px}
+details.tips summary{cursor:pointer;font-weight:700}
+details.tips ul{margin:8px 0 2px;padding-left:1.2em;display:grid;gap:4px}
+.err{color:var(--bad);font-size:14px;font-weight:700}
+svg text{font-family:var(--body);font-size:12px;fill:var(--muted)}
+svg .lbl{font-family:var(--math);font-style:italic;font-size:17px;fill:var(--base)}
+svg .ptl{font-family:var(--math);font-size:15px;fill:var(--good);paint-order:stroke;stroke:var(--surface);stroke-width:4px}
+.gl{stroke:var(--grid);stroke-width:1}
+.ga{stroke:var(--axis);stroke-width:1.6}
+.base{fill:none;stroke:var(--base);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.bd{fill:var(--base)}
+.fref{fill:none;stroke:var(--base);stroke-width:2;stroke-dasharray:5 5;opacity:.8}
+.user{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:6 5}
+.ud{fill:var(--accent)} .ud.good{fill:var(--good)} .ud.bad{fill:var(--bad)}
+.ans{fill:none;stroke:var(--good);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.ad{fill:var(--good)}
+.prev{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-dasharray:7 5}
+.as{stroke:var(--bad);stroke-width:1.6;stroke-dasharray:6 5}
+.stroke{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<nav class="site-bar"><a class="home" href="../index.html">SHS Study Guides</a><span class="sep">/</span><a href="index.html">Math</a></nav>
+<div class="wrap">
+  <header>
+    <h1>Transformations Test Lab</h1>
+    <p class="sub">One station per question type on the transformations test. Every problem is new each time you press Next, gets checked when you press Check, and has a full worked solution. Exponential, 1/f and Describe are the ones people miss most.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Topics">
+    <button role="tab" id="tab-eo" data-mod="eo" aria-selected="true">Even / odd <span class="ct" id="ct-eo"></span></button>
+    <button role="tab" id="tab-graph" data-mod="graph" aria-selected="false">Graph it <span class="ct" id="ct-graph"></span></button>
+    <button role="tab" id="tab-exp" data-mod="exp" aria-selected="false">Exponential <span class="ct" id="ct-exp"></span></button>
+    <button role="tab" id="tab-quad" data-mod="quad" aria-selected="false">1/f, f², |f| <span class="ct" id="ct-quad"></span></button>
+    <button role="tab" id="tab-desc" data-mod="desc" aria-selected="false">Describe <span class="ct" id="ct-desc"></span></button>
+  </nav>
+
+  <section class="mod" id="m-eo">
+    <div class="main single">
+      <div class="pane">
+        <div class="row"><label for="eoKind">Questions</label>
+          <select id="eoKind"><option value="mixed">Mixed</option><option value="alg">Given a function</option><option value="rule">Given f is odd or even</option></select>
+        </div>
+        <p class="kicker">Even, odd, or neither? Support it algebraically.</p>
+        <div class="prompt" id="eoPrompt"></div>
+        <div class="fields" id="eoNegBox">
+          <div class="field full"><span class="l math"><i>f</i>(−<i>x</i>) =</span><input class="t" id="eoNeg" autocomplete="off" spellcheck="false" placeholder="type it, e.g. -3x^5 + 2x"></div>
+          <p class="hint">Substitute −x and simplify. Write powers with ^, like x^3 or 2^(x+1). Use sqrt( ) or √, and |x| for absolute value.</p>
+        </div>
+        <div class="choice" id="eoChoice">
+          <button class="b" data-v="even" aria-pressed="false">Even</button>
+          <button class="b" data-v="odd" aria-pressed="false">Odd</button>
+          <button class="b" data-v="neither" aria-pressed="false">Neither</button>
+        </div>
+        <div class="btns">
+          <button class="b primary" id="eoCheck">Check</button>
+          <button class="b" id="eoShow">Show solution</button>
+          <button class="b" id="eoNext">Next problem</button>
+        </div>
+        <div class="fb" id="eoFb" role="status"></div>
+        <div class="work" id="eoWork"></div>
+        <details class="tips"><summary>The rules</summary>
+          <ul>
+            <li><b>Even:</b> f(−x) = f(x) for every x. The graph is symmetric about the y-axis.</li>
+            <li><b>Odd:</b> f(−x) = −f(x) for every x. The graph looks the same after a 180° turn about the origin.</li>
+            <li><b>Neither:</b> one counterexample is enough, like f(1) = 2 but f(−1) = 0.</li>
+            <li>Even powers and constants are even pieces. Odd powers (including 1/x and 1/x³) are odd pieces. A mix of both is neither.</li>
+            <li>A constant breaks oddness: x³ + 1 is neither.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="mod" id="m-graph" hidden>
+    <div class="main">
+      <div class="board">
+        <svg id="gSvg" class="tap" viewBox="0 0 480 480" aria-label="Grid for plotting"></svg>
+        <div class="legend"><span><i class="sw" style="color:var(--base)"></i>f (given)</span><span><i class="sw dash" style="color:var(--accent)"></i>your points</span><span><i class="sw" style="color:var(--good)"></i>answer</span></div>
+      </div>
+      <div class="pane">
+        <div class="row"><label for="gKind">Questions</label>
+          <select id="gKind"><option value="mixed">Mixed</option><option value="tr">Transformations like −f(4 − x) + 3</option><option value="absf">|f(x)|</option><option value="fabs">f(|x|)</option><option value="nfabs">−f(|x|)</option></select>
+        </div>
+        <p class="kicker">Graph g using the gray graph of f</p>
+        <div class="prompt" id="gPrompt"></div>
+        <p class="hint">Tap the grid to place every corner and endpoint of g. Tap a point again to remove it. <span id="gCount"></span></p>
+        <div class="btns">
+          <button class="b primary" id="gCheck">Check</button>
+          <button class="b" id="gClear">Clear points</button>
+          <button class="b" id="gShow">Show answer</button>
+          <button class="b" id="gNext">Next problem</button>
+        </div>
+        <div class="fb" id="gFb" role="status"></div>
+        <div class="work" id="gWork"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mod" id="m-exp" hidden>
+    <div class="main">
+      <div class="board">
+        <svg id="xSvg" viewBox="0 0 480 480" aria-label="Graph of the exponential function"></svg>
+        <div class="legend"><span><i class="sw" style="color:var(--base)"></i>f (parent)</span><span><i class="sw dash" style="color:var(--accent)"></i>your equation</span><span><i class="sw" style="color:var(--good)"></i>answer</span><span><i class="sw dash" style="color:var(--bad)"></i>asymptote</span></div>
+      </div>
+      <div class="pane">
+        <p class="kicker">Words → equation</p>
+        <div class="prompt" id="xPrompt"></div>
+        <div class="fields">
+          <div class="field full"><span class="l math"><i>g</i>(<i>x</i>) =</span><input class="t" id="xEq" autocomplete="off" spellcheck="false" placeholder="e.g. -3*2^(x+2) - 1"></div>
+          <p class="err" id="xErr" hidden></p>
+          <div class="field"><span class="l">Horizontal asymptote</span><i>y</i> = <input class="n" id="xHA" autocomplete="off"></div>
+          <div class="field"><span class="l">y-intercept</span>(0, <input class="n w" id="xYI" autocomplete="off">)</div>
+          <p class="hint">Any equivalent form is accepted. Put exponents in brackets: 2^(x/2 − 3). For e, type e^(x+1). The y-intercept can be an exact expression, like 3*2^2 - 1.</p>
+        </div>
+        <div class="btns">
+          <button class="b primary" id="xCheck">Check</button>
+          <button class="b" id="xShow">Show solution</button>
+          <button class="b" id="xNext">Next problem</button>
+        </div>
+        <div class="fb" id="xFb" role="status"></div>
+        <div class="work" id="xWork"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mod" id="m-quad" hidden>
+    <div class="main">
+      <div class="board">
+        <svg id="qSvg" class="draw" viewBox="0 0 480 420" aria-label="Sketch area"></svg>
+        <div class="legend"><span><i class="sw dash" style="color:var(--base)"></i>f</span><span><i class="sw" style="color:var(--accent)"></i>your sketch</span><span><i class="sw" style="color:var(--good)"></i>answer</span><span><i class="sw dash" style="color:var(--bad)"></i>asymptote</span></div>
+        <div class="btns" style="justify-content:center">
+          <button class="b small" id="qShowF" aria-pressed="true">Show f</button>
+          <button class="b small" id="qClearSk">Clear sketch</button>
+          <button class="b small" id="qShowG" aria-pressed="false">Show answer graph</button>
+        </div>
+        <p class="hint" style="text-align:center">Draw your sketch on the grid with a finger or mouse, then compare it with the answer graph.</p>
+      </div>
+      <div class="pane">
+        <p class="kicker">One quadratic, six graphs</p>
+        <div class="prompt" id="qPrompt"></div>
+        <div class="sub-tabs" role="tablist" id="qTabs"></div>
+        <p class="hint" id="qAsk"></p>
+        <div class="fields" id="qFields"></div>
+        <p class="hint">Type points like (3, −1/25). Separate several points with commas. Type none if there isn't one.</p>
+        <div class="btns">
+          <button class="b primary" id="qCheck">Check</button>
+          <button class="b" id="qShow">Show solution</button>
+          <button class="b" id="qNext">Next quadratic</button>
+        </div>
+        <div class="fb" id="qFb" role="status"></div>
+        <div class="work" id="qWork"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mod" id="m-desc" hidden>
+    <div class="main">
+      <div class="board">
+        <svg id="dSvg" viewBox="0 0 480 480" aria-label="Graphs of f and g"></svg>
+        <div class="legend"><span><i class="sw" style="color:var(--base)"></i>f (original)</span><span><i class="sw" style="color:var(--good)"></i>g (new)</span></div>
+      </div>
+      <div class="pane">
+        <div class="row"><label for="dKind">Functions</label>
+          <select id="dKind"><option value="mixed">Mixed</option><option value="rad">Radical</option><option value="quad">Quadratic</option><option value="exp">Exponential</option></select>
+        </div>
+        <p class="kicker">Describe the transformations that map f onto g</p>
+        <div class="prompt" id="dPrompt"></div>
+        <div class="fields">
+          <div class="eqline"><span class="l" style="font-family:var(--body);font-size:14px;font-weight:700;margin-right:6px">Step 1. Rewrite</span>
+            <i>g</i>(<i>x</i>) = <input class="n" id="dA" aria-label="a" autocomplete="off"> <i>f</i>( <input class="n" id="dB" aria-label="b" autocomplete="off">(<i>x</i> − <input class="n" id="dH" aria-label="h" autocomplete="off">) ) + <input class="n" id="dK" aria-label="k" autocomplete="off"></div>
+          <div class="sep"></div>
+          <span class="l" style="font-size:14px;font-weight:700">Step 2. Describe, stretches and reflections first, then the translation</span>
+          <div class="field"><span class="l">Horizontal stretch, factor</span><input class="n" id="dHS" autocomplete="off"></div>
+          <div class="field"><span class="l">Reflect in the y-axis?</span><select id="dRY"><option value="">choose</option><option value="yes">yes</option><option value="no">no</option></select></div>
+          <div class="field"><span class="l">Vertical stretch, factor</span><input class="n" id="dVS" autocomplete="off"></div>
+          <div class="field"><span class="l">Reflect in the x-axis?</span><select id="dRX"><option value="">choose</option><option value="yes">yes</option><option value="no">no</option></select></div>
+          <div class="field"><span class="l">Then translate by</span>( <input class="n" id="dTX" aria-label="translate x" autocomplete="off"> , <input class="n" id="dTY" aria-label="translate y" autocomplete="off"> )</div>
+        </div>
+        <p class="hint">A factor of 1 means no stretch. Fractions like 1/3 are fine.</p>
+        <div class="btns">
+          <button class="b primary" id="dCheck">Check</button>
+          <button class="b" id="dShow">Show solution</button>
+          <button class="b" id="dNext">Next problem</button>
+        </div>
+        <div class="fb" id="dFb" role="status"></div>
+        <div class="work" id="dWork"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const ri=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+const near=(u,v,t)=>Math.abs(u-v)<(t||1e-6);
+const isInt=v=>Math.abs(v-Math.round(v))<1e-9;
+const onHalf=v=>isInt(v*2);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const X='<i>x</i>';
+
+const VUL={'1/2':'½','1/3':'⅓','2/3':'⅔','1/4':'¼','3/4':'¾'};
+const UNVUL={'½':'1/2','⅓':'1/3','⅔':'2/3','¼':'1/4','¾':'3/4'};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function fmt(n){
+  if(!isFinite(n)) return '?';
+  if(Math.abs(n)<1e-12) return '0';
+  const neg=n<0, v=Math.abs(n);
+  let s=null;
+  for(let d=1;d<=1000;d++){
+    const N=v*d, R=Math.round(N);
+    if(R>0 && Math.abs(N-R)<1e-7*Math.max(1,N)){ const g=gcd(R,d), a=R/g, b=d/g; s=b===1?String(a):(VUL[a+'/'+b]||(a+'/'+b)); break; }
+  }
+  if(s===null) s=String(+v.toFixed(3));
+  return (neg?'−':'')+s;
+}
+function coef(c){ if(near(c,1)) return ''; if(near(c,-1)) return '−'; return fmt(c); }
+function plusStr(v){ if(near(v,0)) return ''; return v>0?' + '+fmt(v):' − '+fmt(-v); }
+function lin(b,c){ if(near(b,0)) return fmt(c); if(b<0&&c>0) return fmt(c)+' − '+coef(-b)+X; return coef(b)+X+plusStr(c); }
+function linFact(b,h){ if(near(b,1)) return X+plusStr(-h); if(near(h,0)) return coef(b)+X; return coef(b)+'('+X+plusStr(-h)+')'; }
+const pt=p=>'('+fmt(p[0])+', '+fmt(p[1])+')';
+const ptList=L=>L.length?L.map(pt).join(', '):'none';
+const vecHTML=(a,b)=>'<span class="vec"><span>'+fmt(a)+'</span><span>'+fmt(b)+'</span></span>';
+function describe(P){
+  const out=[], ab=Math.abs(P.b), aa=Math.abs(P.a);
+  if(!near(ab,1)) out.push('horizontal stretch, factor '+fmt(1/ab));
+  if(P.b<0) out.push('reflect in the <i>y</i>-axis');
+  if(!near(aa,1)) out.push('vertical stretch, factor '+fmt(aa));
+  if(P.a<0) out.push('reflect in the <i>x</i>-axis');
+  if(!near(P.h,0)||!near(P.k,0)) out.push('translate by '+vecHTML(P.h,P.k));
+  return out;
+}
+
+function normTxt(s){ return String(s).replace(/[−–—]/g,'-').replace(/[½⅓⅔¼¾]/g,m=>UNVUL[m]); }
+function compile(src){
+  let s=normTxt(src).toLowerCase().replace(/[×·∙⋅]/g,'*').replace(/÷/g,'/')
+    .replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/⁵/g,'^5').replace(/π/g,'pi').replace(/\s+/g,'');
+  s=s.replace(/^[a-z]\([^)]*\)=/,'').replace(/^y=/,'');
+  if(!s) throw new Error('It is empty.');
+  const toks=[]; let i=0;
+  while(i<s.length){
+    const ch=s[i];
+    if(/[0-9.]/.test(ch)){ let j=i; while(j<s.length&&/[0-9.]/.test(s[j])) j++; const v=parseFloat(s.slice(i,j)); if(!isFinite(v)) throw new Error('"'+s.slice(i,j)+'" is not a number.'); toks.push({t:'num',v}); i=j; continue; }
+    if(/[a-z]/.test(ch)){
+      const m=s.slice(i).match(/^(sqrt|cbrt|abs|sin|cos|tan|ln|log|pi|exp|x|e)/);
+      if(!m) throw new Error('I don’t know the letter "'+ch+'". Use x as the variable.');
+      const w=m[1];
+      if(w==='x') toks.push({t:'x'}); else if(w==='e') toks.push({t:'num',v:Math.E}); else if(w==='pi') toks.push({t:'num',v:Math.PI}); else toks.push({t:'fn',v:w});
+      i+=w.length; continue;
+    }
+    if(ch==='√'){toks.push({t:'fn',v:'sqrt'});i++;continue;}
+    if(ch==='∛'){toks.push({t:'fn',v:'cbrt'});i++;continue;}
+    if(ch==='['||ch==='{'){toks.push({t:'('});i++;continue;}
+    if(ch===']'||ch==='}'){toks.push({t:')'});i++;continue;}
+    if('+-*/^()|'.includes(ch)){toks.push({t:ch});i++;continue;}
+    throw new Error('I can’t read "'+ch+'".');
+  }
+  let p=0, depth=0;
+  const peek=()=>toks[p];
+  const FN={sqrt:v=>v<0?NaN:Math.sqrt(v),cbrt:Math.cbrt,abs:Math.abs,sin:Math.sin,cos:Math.cos,tan:Math.tan,ln:v=>v<=0?NaN:Math.log(v),log:v=>v<=0?NaN:Math.log10(v),exp:Math.exp};
+  function expr(){ let l=term(); while(peek()&&(peek().t==='+'||peek().t==='-')){ const op=toks[p++].t, r=term(), L=l; l=op==='+'?(x=>L(x)+r(x)):(x=>L(x)-r(x)); } return l; }
+  function starts(k){ return !!k&&(k.t==='num'||k.t==='x'||k.t==='fn'||k.t==='('||(k.t==='|'&&depth===0)); }
+  function term(){ let l=unary(); for(;;){ const k=peek(); if(k&&(k.t==='*'||k.t==='/')){ p++; const r=unary(), L=l; l=k.t==='*'?(x=>L(x)*r(x)):(x=>L(x)/r(x)); } else if(starts(k)){ const r=power(), L=l; l=x=>L(x)*r(x); } else break; } return l; }
+  function unary(){ const k=peek(); if(k&&k.t==='-'){ p++; const r=unary(); return x=>-r(x); } if(k&&k.t==='+'){ p++; return unary(); } return power(); }
+  function power(){ const b=primary(); if(peek()&&peek().t==='^'){ p++; const e=unary(); return x=>Math.pow(b(x),e(x)); } return b; }
+  function primary(){
+    const k=toks[p++]; if(!k) throw new Error('It ends too early.');
+    if(k.t==='num'){ const v=k.v; return ()=>v; }
+    if(k.t==='x') return x=>x;
+    if(k.t==='('){ const sv=depth; depth=0; const e=expr(); depth=sv; if(!peek()||peek().t!==')') throw new Error('A bracket is missing its ).'); p++; return e; }
+    if(k.t==='|'){ depth++; const e=expr(); depth--; if(!peek()||peek().t!=='|') throw new Error('An absolute value is missing its closing |.'); p++; return x=>Math.abs(e(x)); }
+    if(k.t==='fn'){ const f=FN[k.v]; const a=primary(); return x=>f(a(x)); }
+    throw new Error('Something is out of place near "'+k.t+'".');
+  }
+  const f=expr(); if(p<toks.length) throw new Error('Something is out of place near "'+toks[p].t+'".');
+  return f;
+}
+const SAMPLE=[-13.7,-12.2,-11.3,-10.1,-9.4,-8.6,-7.9,-7.1,-6.2,-5.5,-4.7,-4.1,-3.3,-2.6,-2.2,-1.9,-1.15,-0.55,-0.2,0.15,0.45,0.85,1.3,1.75,2.35,2.6,2.9,3.45,4.2,4.6,5.1,5.7,6.3,7.4,8.2,9.3,10.4,11.6,12.8,13.9];
+function sameFn(f,g){
+  let n=0;
+  for(const x of SAMPLE){
+    const a=f(x), b=g(x), fa=isFinite(a), fb=isFinite(b);
+    if(!fa&&!fb) continue;
+    if(fa!==fb) return false;
+    if(Math.abs(a-b)>1e-6*Math.max(1,Math.abs(a),Math.abs(b))) return false;
+    n++;
+  }
+  return n>=4;
+}
+function parseNum(s){ s=normTxt(s).trim(); if(!s||/x/i.test(s)) return NaN; try{ const v=compile(s)(0); return isFinite(v)?v:NaN; }catch(e){ return NaN; } }
+function numEq(raw,v){ const u=parseNum(raw); return isFinite(u)&&Math.abs(u-v)<=1e-4*Math.max(1,Math.abs(v)); }
+function parsePts(s){
+  s=normTxt(s).trim().toLowerCase();
+  if(!s) return null;
+  if(/^(none|no|n\/a|nothing|dne)$/.test(s)) return [];
+  const out=[], re=/\(([^()]*)\)/g; let m, found=false;
+  while((m=re.exec(s))){ found=true; const parts=m[1].split(','); if(parts.length!==2) return null; const x=parseNum(parts[0]), y=parseNum(parts[1]); if(!isFinite(x)||!isFinite(y)) return null; out.push([x,y]); }
+  if(!found){ const parts=s.split(','); if(parts.length===2){ const x=parseNum(parts[0]), y=parseNum(parts[1]); if(isFinite(x)&&isFinite(y)) return [[x,y]]; } return null; }
+  return out;
+}
+function samePts(A,B){
+  if(!A||A.length!==B.length) return false;
+  const used=B.map(()=>false);
+  for(const a of A){ let ok=false; for(let i=0;i<B.length;i++){ if(!used[i]&&near(a[0],B[i][0],1e-4)&&Math.abs(a[1]-B[i][1])<=1e-4*Math.max(1,Math.abs(B[i][1]))){ used[i]=true; ok=true; break; } } if(!ok) return false; }
+  return true;
+}
+function parseList(s){
+  s=normTxt(s).trim().toLowerCase().replace(/x\s*=/g,'').replace(/\band\b/g,',');
+  if(!s) return null;
+  if(/^(none|no|n\/a|nothing|dne)$/.test(s)) return [];
+  const out=[]; for(const part of s.split(',')){ if(!part.trim()) continue; const v=parseNum(part); if(!isFinite(v)) return null; out.push(v); }
+  return out;
+}
+function sameList(A,B){ if(!A||A.length!==B.length) return false; const a=[...A].sort((u,v)=>u-v), b=[...B].sort((u,v)=>u-v); return a.every((v,i)=>near(v,b[i],1e-4)); }
+function mark(el,ok){ el.classList.remove('good','bad'); el.classList.add(ok?'good':'bad'); return ok; }
+function fb(id,cls,msg){ const e=$(id); e.className='fb '+cls; e.innerHTML=msg; }
+function clearFb(id){ const e=$(id); e.className='fb'; e.innerHTML=''; }
+
+let STATS={};
+try{ STATS=JSON.parse(localStorage.getItem('ttl-stats')||'{}')||{}; }catch(e){ STATS={}; }
+function record(mod,ok){ const s=STATS[mod]||(STATS[mod]={r:0,t:0}); s.t++; if(ok) s.r++; try{ localStorage.setItem('ttl-stats',JSON.stringify(STATS)); }catch(e){} paintStats(); }
+function paintStats(){ ['eo','graph','exp','quad','desc'].forEach(m=>{ const s=STATS[m]; $('ct-'+m).textContent=s&&s.t?s.r+'/'+s.t:''; $('ct-'+m).title=s&&s.t?'Right on the first try: '+s.r+' of '+s.t:''; }); }
+
+function Plot(svg){ this.svg=svg; const vb=svg.getAttribute('viewBox').split(' ').map(Number); this.W=vb[2]; this.H=vb[3]; this.w={x0:-10,x1:10,y0:-10,y1:10}; }
+Plot.prototype.sx=function(x){ const w=this.w; return (x-w.x0)/(w.x1-w.x0)*this.W; };
+Plot.prototype.sy=function(y){ const w=this.w; return (w.y1-y)/(w.y1-w.y0)*this.H; };
+Plot.prototype.el=function(tag,a,parent){ const e=document.createElementNS(NS,tag); for(const k in a) e.setAttribute(k,a[k]); (parent||this.svg).appendChild(e); return e; };
+Plot.prototype.clear=function(){ this.svg.innerHTML=''; };
+Plot.prototype.toData=function(e){ const r=this.svg.getBoundingClientRect(), w=this.w; const px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height; return [w.x0+px*(w.x1-w.x0), w.y1-py*(w.y1-w.y0)]; };
+function niceStep(span,target){ const raw=span/target, p=Math.pow(10,Math.floor(Math.log10(raw))); for(const m of [1,2,5,10]) if(m*p>=raw-1e-12) return m*p; return 10*p; }
+function tick(v){ const r=+v.toFixed(6); return (r<0?'−':'')+Math.abs(r); }
+Plot.prototype.grid=function(xs,ys,xLab,yLab){
+  const w=this.w, W=this.W, H=this.H;
+  const xi=[], yi=[];
+  for(let i=Math.ceil(w.x0/xs-1e-9);i*xs<=w.x1+1e-9;i++) xi.push(i*xs);
+  for(let i=Math.ceil(w.y0/ys-1e-9);i*ys<=w.y1+1e-9;i++) yi.push(i*ys);
+  xi.forEach(x=>{ if(!near(x,0)) this.el('line',{x1:this.sx(x),x2:this.sx(x),y1:0,y2:H,class:'gl'}); });
+  yi.forEach(y=>{ if(!near(y,0)) this.el('line',{y1:this.sy(y),y2:this.sy(y),x1:0,x2:W,class:'gl'}); });
+  const ax=this.sx(0), ay=this.sy(0);
+  this.el('line',{x1:ax,x2:ax,y1:0,y2:H,class:'ga'});
+  this.el('line',{y1:ay,y2:ay,x1:0,x2:W,class:'ga'});
+  const xe=xLab||(xi.length>12?2:1), ye=yLab||(yi.length>12?2:1);
+  const ly=Math.min(Math.max(ay+16,14),H-4);
+  xi.forEach((x,j)=>{ const k=Math.round(x/xs); if(near(x,0)||k%xe!==0) return; const sx=this.sx(x); if(sx<10||sx>W-10) return; this.el('text',{x:sx,y:ly,'text-anchor':'middle'}).textContent=tick(x); });
+  const left=ax<44, lx=left?ax+6:ax-6;
+  yi.forEach(y=>{ const k=Math.round(y/ys); if(near(y,0)||k%ye!==0) return; const sy=this.sy(y); if(sy<8||sy>H-6) return; this.el('text',{x:lx,y:sy+4,'text-anchor':left?'start':'end'}).textContent=tick(y); });
+  this.el('text',{x:W-10,y:Math.max(ay-8,14),class:'lbl'}).textContent='x';
+  this.el('text',{x:Math.min(ax+8,W-14),y:16,class:'lbl'}).textContent='y';
+};
+Plot.prototype.attr=function(pts){ return pts.map(p=>this.sx(p[0]).toFixed(2)+','+this.sy(p[1]).toFixed(2)).join(' '); };
+Plot.prototype.polyline=function(pts,cls){ return this.el('polyline',{points:this.attr(pts),class:cls}); };
+Plot.prototype.dots=function(pts,cls,r){ pts.forEach(p=>this.el('circle',{cx:this.sx(p[0]),cy:this.sy(p[1]),r:r||4.5,class:cls})); };
+Plot.prototype.vline=function(x,cls){ return this.el('line',{x1:this.sx(x),x2:this.sx(x),y1:0,y2:this.H,class:cls}); };
+Plot.prototype.hline=function(y,cls){ return this.el('line',{y1:this.sy(y),y2:this.sy(y),x1:0,x2:this.W,class:cls}); };
+Plot.prototype.text=function(x,y,str,cls,anchor,dx,dy){ const t=this.el('text',{x:this.sx(x)+(dx||0),y:this.sy(y)+(dy||0),class:cls||'','text-anchor':anchor||'start'}); t.textContent=str; return t; };
+Plot.prototype.curve=function(fn,cls,breaks){
+  const w=this.w, N=1000, span=w.y1-w.y0, lim=3*span; breaks=breaks||[];
+  let d='', pen=false;
+  for(let i=0;i<=N;i++){
+    const x=w.x0+(w.x1-w.x0)*i/N;
+    if(i>0){ const xp=w.x0+(w.x1-w.x0)*(i-1)/N; if(breaks.some(b=>(b-xp)*(b-x)<=0)) pen=false; }
+    const y=fn(x), ok=isFinite(y)&&y>w.y0-lim&&y<w.y1+lim;
+    if(ok){ d+=(pen?'L':'M')+this.sx(x).toFixed(1)+' '+this.sy(y).toFixed(1); pen=true; } else pen=false;
+  }
+  return this.el('path',{d,class:cls});
+};
+function ptLabels(P,pts){ const seen=new Set(); pts.forEach(([x,y,pos])=>{ const key=x.toFixed(4)+','+y.toFixed(4); if(seen.has(key)) return; seen.add(key); const sx=P.sx(x); const anchor=sx>P.W-90?'end':(sx<90?'start':'middle'); const dy=pos==='below'?22:-12; P.text(x,y,'('+fmt(x)+', '+fmt(y)+')','ptl',anchor,anchor==='start'?6:(anchor==='end'?-6:0),dy); }); }
+
+function genOps(){
+  const kinds=['T','V','H','RX','RY'];
+  const n=ri(2,4), pick=[];
+  if(Math.random()<0.9) pick.push('T');
+  while(pick.length<n){ const k=rnd(kinds); if(!pick.includes(k)) pick.push(k); }
+  shuffle(pick);
+  return pick.map(k=>{
+    if(k==='T'){ let dh=0,dk=0; while(dh===0&&dk===0){ dh=ri(-4,4); dk=ri(-5,5); } return {k,dh,dk,vec:Math.random()<0.4}; }
+    if(k==='V') return {k,p:rnd([2,3,0.5,4]),alt:Math.random()<0.5};
+    if(k==='H') return {k,q:rnd([2,0.5,3,0.25]),alt:Math.random()<0.5};
+    return {k,alt:Math.random()<0.5};
+  });
+}
+function compose(ops){
+  const P={a:1,b:1,h:0,k:0};
+  for(const o of ops){
+    if(o.k==='T'){ P.h+=o.dh; P.k+=o.dk; }
+    else if(o.k==='V'){ P.a*=o.p; P.k*=o.p; }
+    else if(o.k==='RX'){ P.a*=-1; P.k*=-1; }
+    else if(o.k==='H'){ P.b/=o.q; P.h*=o.q; }
+    else if(o.k==='RY'){ P.b*=-1; P.h*=-1; }
+  }
+  return P;
+}
+function opText(o){
+  if(o.k==='T'){
+    if(o.vec) return 'Translate by the vector '+vecHTML(o.dh,o.dk);
+    const parts=[];
+    if(o.dh) parts.push(Math.abs(o.dh)+' '+(o.dh>0?'right':'left'));
+    if(o.dk) parts.push(Math.abs(o.dk)+' '+(o.dk>0?'up':'down'));
+    return 'Translate '+parts.join(' and ');
+  }
+  if(o.k==='V') return o.alt?'Dilate vertically with scale factor '+fmt(o.p):'Stretch vertically by a factor of '+fmt(o.p);
+  if(o.k==='H') return o.alt?'Dilate horizontally with scale factor '+fmt(o.q):'Stretch horizontally by a factor of '+fmt(o.q);
+  if(o.k==='RX') return (o.alt?'Reflect across':'Reflect in')+' the <i>x</i>-axis';
+  return (o.alt?'Reflect across':'Reflect in')+' the <i>y</i>-axis';
+}
+function trapNote(o,prev,next){
+  if((o.k==='V'||o.k==='RX')&&!near(prev.k,0)) return 'This multiplies the whole equation, so the '+fmt(prev.k)+' already there becomes '+fmt(next.k)+'.';
+  if((o.k==='H'||o.k==='RY')&&!near(prev.h,0)) return 'This replaces every x, so the shift already inside changes too.';
+  return '';
+}
+
+let EO=null;
+const RULES=[
+ {g:'odd',e:'<i>f</i>(2'+X+')',a:'odd',w:'Let g(x) = f(2x). Then g(−x) = f(−2x) = −f(2x) = −g(x).'},
+ {g:'odd',e:'<i>f</i>('+X+'<sup>2</sup>)',a:'even',w:'g(−x) = f((−x)²) = f(x²) = g(x).'},
+ {g:'odd',e:'<i>f</i>('+X+') + 2',a:'neither',w:'g(−x) = f(−x) + 2 = −f(x) + 2. That is not f(x) + 2, and not −f(x) − 2.'},
+ {g:'odd',e:'[<i>f</i>('+X+')]<sup>2</sup>',a:'even',w:'g(−x) = [f(−x)]² = [−f(x)]² = [f(x)]² = g(x).'},
+ {g:'odd',e:'|<i>f</i>('+X+')|',a:'even',w:'g(−x) = |f(−x)| = |−f(x)| = |f(x)| = g(x).'},
+ {g:'odd',e:'1/<i>f</i>('+X+')',a:'odd',w:'g(−x) = 1/f(−x) = 1/(−f(x)) = −1/f(x) = −g(x).'},
+ {g:'odd',e:'(<i>f</i> ∘ <i>f</i>)('+X+')',a:'odd',w:'g(−x) = f(f(−x)) = f(−f(x)) = −f(f(x)) = −g(x). The inside f flips the sign, then the outside f flips it out again.'},
+ {g:'odd',e:'<i>f</i>(|'+X+'|)',a:'even',w:'g(−x) = f(|−x|) = f(|x|) = g(x). This works for any f at all.'},
+ {g:'odd',e:X+'·<i>f</i>('+X+')',a:'even',w:'g(−x) = (−x)·f(−x) = (−x)(−f(x)) = x·f(x) = g(x). Odd × odd = even.'},
+ {g:'odd',e:'<i>f</i>('+X+') + '+X,a:'odd',w:'g(−x) = f(−x) + (−x) = −f(x) − x = −(f(x) + x) = −g(x). Odd + odd = odd.'},
+ {g:'odd',e:X+'<sup>2</sup>·<i>f</i>('+X+')',a:'odd',w:'g(−x) = (−x)²·f(−x) = x²·(−f(x)) = −g(x). Even × odd = odd.'},
+ {g:'odd',e:'<i>f</i>('+X+' − 1)',a:'neither',w:'Translating right 1 moves the centre of symmetry to (1, 0), so in general g(−x) is not ±g(x).'},
+ {g:'odd',e:'−<i>f</i>(−'+X+')',a:'odd',w:'For odd f, −f(−x) = −(−f(x)) = f(x), which is odd.'},
+ {g:'even',e:'<i>f</i>(3'+X+')',a:'even',w:'g(−x) = f(−3x) = f(3x) = g(x).'},
+ {g:'even',e:'<i>f</i>('+X+') − 5',a:'even',w:'g(−x) = f(−x) − 5 = f(x) − 5 = g(x). Moving up or down keeps the y-axis symmetry.'},
+ {g:'even',e:X+'·<i>f</i>('+X+')',a:'odd',w:'g(−x) = (−x)·f(−x) = −x·f(x) = −g(x). Odd × even = odd.'},
+ {g:'even',e:'1/<i>f</i>('+X+')',a:'even',w:'g(−x) = 1/f(−x) = 1/f(x) = g(x).'},
+ {g:'even',e:'−<i>f</i>('+X+')',a:'even',w:'g(−x) = −f(−x) = −f(x) = g(x). Reflecting in the x-axis keeps the y-axis symmetry.'},
+ {g:'even',e:'<i>f</i>('+X+' + 2)',a:'neither',w:'Translating left 2 moves the line of symmetry to x = −2, so the graph is no longer symmetric about the y-axis.'},
+ {g:'even',e:X+'<sup>3</sup> + <i>f</i>('+X+')',a:'neither',w:'g(−x) = −x³ + f(x). That is neither g(x) nor −g(x). Odd + even = neither.'},
+ {g:'even',e:'|<i>f</i>('+X+')|',a:'even',w:'g(−x) = |f(−x)| = |f(x)| = g(x).'},
+];
+function termHTML(c,n,first,neg){
+  const a=Math.abs(c), xv=neg?'(−'+X+')':X;
+  let body;
+  if(n===0) body=String(a);
+  else if(n>0) body=(a===1?'':a)+xv+(n>1?'<sup>'+n+'</sup>':'');
+  else body=a+'/'+xv+(n<-1?'<sup>'+(-n)+'</sup>':'');
+  if(first) return (c<0?'−':'')+body;
+  return (c<0?' − ':' + ')+body;
+}
+const termsHTML=(T,neg)=>T.map((t,i)=>termHTML(t.c,t.n,i===0,neg)).join('');
+const rankN=n=>n>0?100+n:(n<0?50+n:0);
+function genTermsEO(){
+  const target=rnd(['even','odd','neither','neither']);
+  const EV=[0,2,4,-2], OD=[1,3,5,-1,-3];
+  let ns;
+  if(target==='even') ns=shuffle([...EV]).slice(0,ri(2,3));
+  else if(target==='odd') ns=shuffle([...OD]).slice(0,ri(2,3));
+  else { const k=ri(2,3); ns=[rnd(EV),rnd(OD)]; while(ns.length<k){ const c=rnd([...EV,...OD]); if(!ns.includes(c)) ns.push(c); } }
+  if(ns.every(n=>n===0)) ns.push(2);
+  const T=ns.map(n=>({n,c:rnd([1,2,3,4,5,7,-1,-2,-3,-4,-5,-6])})).sort((u,v)=>rankN(v.n)-rankN(u.n));
+  const fn=x=>T.reduce((s,t)=>s+t.c*Math.pow(x,t.n),0);
+  const odd=t=>Math.abs(t.n)%2===1;
+  const par=T.every(t=>!odd(t))?'even':(T.every(odd)?'odd':'neither');
+  const flipped=T.map(t=>({n:t.n,c:odd(t)?-t.c:t.c}));
+  return {html:termsHTML(T,false), fn, par, sub:termsHTML(T,true), simp:termsHTML(flipped,false), orig:termsHTML(T,false)};
+}
+const SPECIAL=[
+ ()=>{ const k=rnd([2,3,5,-4]), m=rnd([1,4,9]); const h=fmt(k)+'/('+X+'<sup>2</sup> − '+m+')'; return {html:h,fn:x=>k/(x*x-m),par:'even',sub:fmt(k)+'/((−'+X+')<sup>2</sup> − '+m+')',simp:h}; },
+ ()=>{ const k=rnd([1,2,3,-2]), m=rnd([1,2,4]); return {html:coef(k)+X+'/('+X+'<sup>2</sup> + '+m+')',fn:x=>k*x/(x*x+m),par:'odd',sub:coef(k)+'(−'+X+')/((−'+X+')<sup>2</sup> + '+m+')',simp:coef(-k)+X+'/('+X+'<sup>2</sup> + '+m+')'}; },
+ ()=>{ const m=rnd([5,4,9,2]), s=rnd([' − ',' + ']); const h='√('+X+'<sup>2</sup>'+s+m+')'; return {html:h,fn:x=>Math.sqrt(x*x+(s===' + '?m:-m)),par:'even',sub:'√((−'+X+')<sup>2</sup>'+s+m+')',simp:h}; },
+ ()=>{ const a=rnd([2,3]), b=rnd([-3,1,5,-1]), c=rnd([1,2,-2]); return {html:'('+lin(a,b)+')/('+lin(1,c)+')',fn:x=>(a*x+b)/(x+c),par:'neither',sub:'('+fmt(a)+'(−'+X+')'+plusStr(b)+')/(−'+X+plusStr(c)+')',simp:'('+lin(-a,b)+')/('+lin(-1,c)+')'}; },
+ ()=>{ const k=rnd([2,3,-1]); return {html:coef(k)+X+'<sup>2</sup> + |'+X+'|',fn:x=>k*x*x+Math.abs(x),par:'even',sub:coef(k)+'(−'+X+')<sup>2</sup> + |−'+X+'|',simp:coef(k)+X+'<sup>2</sup> + |'+X+'|'}; },
+ ()=>({html:X+'|'+X+'|',fn:x=>x*Math.abs(x),par:'odd',sub:'(−'+X+')|−'+X+'|',simp:'−'+X+'|'+X+'|'}),
+ ()=>({html:'√'+X,fn:x=>x<0?NaN:Math.sqrt(x),par:'neither',sub:'√(−'+X+')',simp:'√(−'+X+')',note:'f(x) only exists for x ≥ 0, and f(−x) only for x ≤ 0. The domain is not symmetric about 0, so f cannot be even or odd.'}),
+ ()=>{ const k=rnd([1,2,3]); return {html:'('+X+' − '+k+')<sup>2</sup>',fn:x=>(x-k)*(x-k),par:'neither',sub:'(−'+X+' − '+k+')<sup>2</sup>',simp:'('+X+' + '+k+')<sup>2</sup>'}; },
+ ()=>{ const k=rnd([2,3,-1]); return {html:X+'<sup>3</sup> '+(k<0?'+ ':'− ')+(Math.abs(k)===1?'':Math.abs(k))+'∛'+X,fn:x=>x*x*x-k*Math.cbrt(x),par:'odd',sub:'(−'+X+')<sup>3</sup> '+(k<0?'+ ':'− ')+(Math.abs(k)===1?'':Math.abs(k))+'∛(−'+X+')',simp:'−'+X+'<sup>3</sup> '+(k<0?'− ':'+ ')+(Math.abs(k)===1?'':Math.abs(k))+'∛'+X}; },
+ ()=>{ const k=rnd([1,2,3]); return {html:'|'+X+' − '+k+'|',fn:x=>Math.abs(x-k),par:'neither',sub:'|−'+X+' − '+k+'|',simp:'|'+X+' + '+k+'|'}; },
+ ()=>{ const k=rnd([1,3,5]); return {html:'('+X+'<sup>2</sup> + '+k+')/'+X+'<sup>3</sup>',fn:x=>(x*x+k)/(x*x*x),par:'odd',sub:'((−'+X+')<sup>2</sup> + '+k+')/(−'+X+')<sup>3</sup>',simp:'−('+X+'<sup>2</sup> + '+k+')/'+X+'<sup>3</sup>'}; },
+ ()=>{ const k=rnd([2,3,5]); return {html:X+'<sup>2</sup>('+X+'<sup>3</sup> − '+k+X+')',fn:x=>x*x*(x*x*x-k*x),par:'odd',sub:'(−'+X+')<sup>2</sup>((−'+X+')<sup>3</sup> − '+k+'(−'+X+'))',simp:X+'<sup>2</sup>(−'+X+'<sup>3</sup> + '+k+X+') = −'+X+'<sup>2</sup>('+X+'<sup>3</sup> − '+k+X+')'}; },
+];
+function genEO(){
+  const sel=$('eoKind').value, kind=sel==='mixed'?(Math.random()<0.72?'alg':'rule'):sel;
+  if(kind==='rule'){
+    const r=rnd(RULES);
+    EO={kind,r,choice:null,attempted:false,done:false};
+    $('eoPrompt').innerHTML='<span class="lead"><i>f</i> is an <b>'+r.g+'</b> function. Is this function even, odd, or neither?</span><i>g</i>('+X+') = '+r.e;
+    $('eoNegBox').hidden=true;
+  } else {
+    const F=Math.random()<0.5?genTermsEO():rnd(SPECIAL)();
+    EO={kind,F,choice:null,attempted:false,done:false};
+    $('eoPrompt').innerHTML='<i>f</i>('+X+') = '+F.html;
+    $('eoNegBox').hidden=false;
+  }
+  $('eoNeg').value=''; $('eoNeg').classList.remove('good','bad');
+  setChoice(null); clearFb('eoFb'); $('eoWork').innerHTML='';
+}
+function setChoice(v){ if(EO) EO.choice=v; document.querySelectorAll('#eoChoice .b').forEach(b=>{ b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false'); b.classList.remove('good','bad'); }); }
+document.querySelectorAll('#eoChoice .b').forEach(b=>b.onclick=()=>setChoice(b.dataset.v));
+function eoSolution(){
+  if(EO.kind==='rule'){ $('eoWork').innerHTML='<p><b>Answer: '+EO.r.a+'.</b></p><p>Call the new function g and test g(−x).</p><p class="math">'+EO.r.w+'</p>'; return; }
+  const F=EO.F; let h='<p class="math"><i>f</i>(−'+X+') = '+F.sub+'</p><p class="math">&emsp;&emsp;&ensp;= '+F.simp+'</p>';
+  if(F.par==='even') h+='<p>That is exactly <i>f</i>(<i>x</i>), so <b>f is even</b>.</p>';
+  else if(F.par==='odd') h+='<p>Every sign flipped: that is −('+F.html+') = −<i>f</i>(<i>x</i>), so <b>f is odd</b>.</p>';
+  else {
+    h+='<p>That is not <i>f</i>(<i>x</i>) and not −<i>f</i>(<i>x</i>), so <b>f is neither</b>.</p>';
+    if(F.note) h+='<p>'+F.note+'</p>';
+    else { for(const x0 of [1,2,3]){ const a=F.fn(x0), b=F.fn(-x0); if(isFinite(a)&&isFinite(b)&&!near(a,b)&&!near(a,-b)){ h+='<p>Counterexample: <i>f</i>('+x0+') = '+fmt(a)+' but <i>f</i>(−'+x0+') = '+fmt(b)+', which is neither '+fmt(a)+' nor '+fmt(-a)+'.</p>'; break; } } }
+  }
+  if(F.par!=='neither' && /x<sup>|\/<i>x/.test(F.html)) h+='<p class="hint">Shortcut: even powers (and constants) don’t change sign, odd powers do.</p>';
+  $('eoWork').innerHTML=h;
+}
+$('eoCheck').onclick=()=>{
+  if(!EO||EO.done) return;
+  const answer=EO.kind==='rule'?EO.r.a:EO.F.par;
+  if(!EO.choice){ fb('eoFb','bad','Pick even, odd, or neither first.'); return; }
+  let negOK=true, negMsg='';
+  if(EO.kind==='alg'){
+    const raw=$('eoNeg').value.trim();
+    if(!raw){ negOK=false; negMsg=' Fill in f(−x) too. That is the algebra that earns the marks.'; $('eoNeg').classList.add('bad'); }
+    else { try{ const u=compile(raw); negOK=sameFn(u,x=>EO.F.fn(-x)); }catch(e){ negOK=false; negMsg=' I couldn’t read your f(−x): '+e.message; } mark($('eoNeg'),negOK); if(!negOK&&!negMsg) negMsg=' Your f(−x) isn’t right. Put (−x) in for every x, then simplify the signs.'; }
+  }
+  const choiceOK=EO.choice===answer;
+  document.querySelectorAll('#eoChoice .b').forEach(b=>{ b.classList.remove('good','bad'); if(b.dataset.v===EO.choice) b.classList.add(choiceOK?'good':'bad'); });
+  const ok=choiceOK&&negOK;
+  if(!EO.attempted){ EO.attempted=true; record('eo',ok); }
+  if(ok){ EO.done=true; fb('eoFb','good','Correct.'); eoSolution(); }
+  else fb('eoFb','bad',(choiceOK?'The classification is right.':'The classification isn’t right.')+negMsg);
+};
+$('eoShow').onclick=()=>{ if(!EO) return; if(!EO.attempted){ EO.attempted=true; record('eo',false); } eoSolution(); };
+$('eoNext').onclick=genEO; $('eoKind').onchange=genEO;
+
+const GP=new Plot($('gSvg'));
+let GR=null;
+function interp(pts,x){
+  if(!pts.length||x<pts[0][0]-1e-9||x>pts[pts.length-1][0]+1e-9) return NaN;
+  for(let i=0;i<pts.length-1;i++){ const [x1,y1]=pts[i],[x2,y2]=pts[i+1]; if(x>=x1-1e-9&&x<=x2+1e-9){ if(near(x1,x2)) return y1; return y1+(y2-y1)*(x-x1)/(x2-x1); } }
+  return near(x,pts[0][0])?pts[0][1]:NaN;
+}
+function genShape(){
+  for(let t=0;t<800;t++){
+    const n=ri(4,5); let x=ri(-6,-2); const pts=[];
+    for(let i=0;i<n;i++){ pts.push([x,ri(-6,6)]); x+=ri(1,4); }
+    const last=pts[n-1][0]; if(last<2||last>8) continue;
+    let bad=false; for(let i=1;i<n-1;i++){ const a=pts[i-1],b=pts[i],c=pts[i+1]; if((b[1]-a[1])*(c[0]-b[0])===(c[1]-b[1])*(b[0]-a[0])) bad=true; }
+    if(bad) continue;
+    if(!pts.some(p=>p[1]<0)||!pts.some(p=>p[1]>0)) continue;
+    return pts;
+  }
+  return [[-3,-4],[-1,1],[4,5],[6,-5]];
+}
+function absPts(pts){ const out=[]; for(let i=0;i<pts.length;i++){ const [x,y]=pts[i]; out.push([x,Math.abs(y)]); if(i<pts.length-1){ const [x2,y2]=pts[i+1]; if(y*y2<0) out.push([x-y*(x2-x)/(y2-y),0]); } } return out; }
+function fabsPts(pts,f0){ const right=[[0,f0],...pts.filter(p=>p[0]>1e-9)]; const left=right.slice(1).map(([x,y])=>[-x,y]).reverse(); return [...left,...right]; }
+function genGraph(){
+  const sel=$('gKind').value;
+  for(let t=0;t<4000;t++){
+    const type=sel==='mixed'?rnd(['tr','tr','tr','absf','fabs','nfabs']):sel;
+    const shape=genShape(); let ans, P=null, eq;
+    if(type==='tr'){
+      P={a:rnd([1,1,-1,-1,2,-2,0.5]), b:rnd([1,1,-1,-1,2,0.5,-2]), h:ri(-5,5), k:ri(-4,4)};
+      if((P.a!==1)+(P.b!==1)+(P.h!==0)+(P.k!==0)<2) continue;
+      P.expanded=!near(P.b,1)&&!near(P.h,0)&&Math.random()<0.65;
+      P.inner=P.expanded?lin(P.b,-P.b*P.h):linFact(P.b,P.h);
+      eq=coef(P.a)+'<i>f</i>('+P.inner+')'+plusStr(P.k);
+      ans=shape.map(([x,y])=>[x/P.b+P.h,P.a*y+P.k]).sort((u,v)=>u[0]-v[0]);
+    } else if(type==='absf'){ ans=absPts(shape); eq='|<i>f</i>('+X+')|'; }
+    else { const f0=interp(shape,0); if(!onHalf(f0)) continue; ans=fabsPts(shape,f0); if(type==='nfabs') ans=ans.map(([x,y])=>[x,-y]); eq=(type==='nfabs'?'−':'')+'<i>f</i>(|'+X+'|)'; }
+    if(!ans.every(p=>onHalf(p[0])&&onHalf(p[1])&&Math.abs(p[0])<=10&&Math.abs(p[1])<=10)) continue;
+    GR={type,shape,ans,P,eq,snap:ans.every(p=>isInt(p[0])&&isInt(p[1]))?1:0.5,user:[],checked:false,revealed:false,done:false,attempted:false};
+    break;
+  }
+  $('gPrompt').innerHTML='<i>g</i>('+X+') = '+GR.eq;
+  clearFb('gFb'); $('gWork').innerHTML='';
+  renderGraph();
+}
+function renderGraph(){
+  const P=GP, s=GR; P.w={x0:-10,x1:10,y0:-10,y1:10}; P.clear(); P.grid(1,1,2,2);
+  P.polyline(s.shape,'base'); P.dots(s.shape,'bd',4.5);
+  P.text(s.shape[0][0],s.shape[0][1],'f','lbl','end',-8,-8);
+  if(s.revealed||s.done){ P.polyline(s.ans,'ans'); P.dots(s.ans,'ad',4.5); }
+  const us=[...s.user].sort((p,q)=>p[0]-q[0]);
+  if(us.length>1&&!s.done) P.polyline(us,'user');
+  s.user.forEach(p=>{ let c='ud'; if(s.checked) c+=near(interp(s.ans,p[0]),p[1],1e-6)?' good':' bad'; P.el('circle',{cx:P.sx(p[0]),cy:P.sy(p[1]),r:6,class:c}); });
+  $('gCount').textContent=s.user.length+' placed. Points snap to '+(s.snap===1?'whole numbers.':'half units.');
+}
+function polyEq(U,A){
+  if(U.length<2) return false;
+  const us=[...U].sort((p,q)=>p[0]-q[0]);
+  for(let i=1;i<us.length;i++) if(near(us[i][0],us[i-1][0])) return false;
+  if(!near(us[0][0],A[0][0])||!near(us[us.length-1][0],A[A.length-1][0])) return false;
+  const xs=[...us.map(p=>p[0]),...A.map(p=>p[0])];
+  return xs.every(x=>near(interp(us,x),interp(A,x),1e-6));
+}
+function graphWork(){
+  const s=GR; let h='';
+  const dec=v=>isInt(v)?fmt(v):(v<0?'−':'')+Math.abs(v).toFixed(1);
+  const pt=p=>'('+dec(p[0])+', '+dec(p[1])+')';
+  const row=(a,b,c,d)=>'<tr><td class="math">'+a+'</td><td class="math">'+b+'</td>'+(c!==undefined?'<td class="math">'+c+'</td>':'')+(d!==undefined?'<td class="math">'+d+'</td>':'')+'</tr>';
+  if(s.type==='tr'){
+    const P=s.P;
+    if(P.expanded) h+='<p>Factor the inside first: <span class="math"><i>g</i>('+X+') = '+coef(P.a)+'<i>f</i>('+linFact(P.b,P.h)+')'+plusStr(P.k)+'</span></p>';
+    h+='<p><b>Fast method for each point:</b> new x solves <span class="math">'+P.inner+' = (old x)</span>. '+((near(P.a,1)&&near(P.k,0))?'The y-values don’t change.':'New y is <span class="math">'+coef(P.a)+'(old y)'+plusStr(P.k)+'</span>.')+'</p>';
+    h+='<p><b>Same as the rule</b> <span class="math">('+X+', <i>y</i>) → ('+coef(1/P.b)+X+plusStr(P.h)+', '+coef(P.a)+'<i>y</i>'+plusStr(P.k)+')</span>.</p>';
+    h+='<div class="tw"><table><tr><th>Point on f</th><th>Solve for new x</th><th>New y</th><th>Point on g</th></tr>';
+    s.shape.forEach(([x,y])=>{ const nx=x/P.b+P.h, ny=P.a*y+P.k; h+=row(pt([x,y]),P.inner+' = '+fmt(x)+' → '+X+' = '+dec(nx),(near(P.a,1)&&near(P.k,0))?'stays '+dec(y):coef(P.a)+'('+fmt(y)+')'+plusStr(P.k)+' = '+dec(ny),'<b>'+pt([nx,ny])+'</b>'); });
+    h+='</table></div><p><b>In words:</b> '+cap(describe(P).join(', then '))+'.</p>';
+  } else if(s.type==='absf'){
+    h+='<p>|<i>f</i>(<i>x</i>)| keeps every part on or above the x-axis, and flips every part below the x-axis up (y → −y). Points where f crosses the x-axis stay put and become sharp corners.</p>';
+    h+='<div class="tw"><table><tr><th>Point on f</th><th>Point on |f|</th><th></th></tr>';
+    for(let i=0;i<s.shape.length;i++){ const [x,y]=s.shape[i]; h+=row(pt([x,y]),'<b>'+pt([x,Math.abs(y)])+'</b>',y<0?'flipped up':'unchanged'); if(i<s.shape.length-1){ const [x2,y2]=s.shape[i+1]; if(y*y2<0){ const xc=x-y*(x2-x)/(y2-y); h+=row('crosses at '+pt([xc,0]),'<b>'+pt([xc,0])+'</b>','new corner'); } } }
+    h+='</table></div>';
+  } else {
+    const f0=interp(s.shape,0), neg=s.type==='nfabs';
+    h+='<p><i>f</i>(|<i>x</i>|) uses only the part of f with x ≥ 0. Erase everything left of the y-axis, keep the right side, then copy it onto the left side as a mirror image. The result is even.</p>';
+    h+='<p>On the y-axis: f(0) = '+fmt(f0)+', so the graph passes through (0, '+fmt(f0)+').</p>';
+    if(neg) h+='<p>For −<i>f</i>(|<i>x</i>|), build f(|x|) first, then reflect it in the x-axis (every y changes sign).</p>';
+    h+='<div class="tw"><table><tr><th>Right side of f</th>'+(neg?'<th>f(|x|)</th><th>−f(|x|), both sides</th>':'<th>f(|x|), both sides</th>')+'</tr>';
+    const right=[[0,f0],...s.shape.filter(p=>p[0]>1e-9)];
+    right.forEach(([x,y])=>{ const pair=x===0?pt([0,y]):pt([-x,y])+' and '+pt([x,y]); if(neg){ const pn=x===0?pt([0,-y]):pt([-x,-y])+' and '+pt([x,-y]); h+=row(pt([x,y]),pair,'<b>'+pn+'</b>'); } else h+=row(pt([x,y]),'<b>'+pair+'</b>'); });
+    h+='</table></div>';
+  }
+  $('gWork').innerHTML=h;
+}
+GP.svg.addEventListener('pointerdown',e=>{
+  if(!GR||GR.revealed||GR.done) return;
+  const [dx,dy]=GP.toData(e), sn=GR.snap;
+  let x=Math.round(dx/sn)*sn, y=Math.round(dy/sn)*sn;
+  x=Math.max(-10,Math.min(10,+x.toFixed(3))); y=Math.max(-10,Math.min(10,+y.toFixed(3)));
+  const i=GR.user.findIndex(p=>near(p[0],x)&&near(p[1],y));
+  if(i>=0) GR.user.splice(i,1); else GR.user.push([x,y]);
+  GR.checked=false; renderGraph();
+});
+$('gCheck').onclick=()=>{
+  const s=GR; if(s.done||s.revealed) return;
+  if(s.user.length<2){ fb('gFb','bad','Place the corner points of g first.'); return; }
+  s.checked=true;
+  const ok=polyEq(s.user,s.ans);
+  if(!s.attempted){ s.attempted=true; record('graph',ok); }
+  if(ok){ s.done=true; fb('gFb','good','Correct. Your graph matches g.'); graphWork(); }
+  else {
+    const us=[...s.user].sort((p,q)=>p[0]-q[0]);
+    const hits=s.ans.filter(a=>near(interp(us,a[0]),a[1],1e-6)).length;
+    let m=hits+' of '+s.ans.length+' corner points of g are on your graph. Red points are off the correct graph.';
+    if(!near(us[0][0],s.ans[0][0])||!near(us[us.length-1][0],s.ans[s.ans.length-1][0])) m+=' Also check where your graph starts and ends.';
+    fb('gFb','bad',m);
+  }
+  renderGraph();
+};
+$('gClear').onclick=()=>{ if(GR.revealed||GR.done) return; GR.user=[]; GR.checked=false; clearFb('gFb'); renderGraph(); };
+$('gShow').onclick=()=>{ const s=GR; if(s.done) return; s.revealed=true; s.checked=s.user.length>0; if(!s.attempted){ s.attempted=true; record('graph',false); } fb('gFb','info','The answer is in green. Your points stay on the grid so you can compare.'); graphWork(); renderGraph(); };
+$('gNext').onclick=genGraph; $('gKind').onchange=genGraph;
+
+const XPL=new Plot($('xSvg'));
+let XE=null;
+const baseHTML=B=>near(B,Math.E)?'<i>e</i>':(near(B,0.5)?'(½)':fmt(B));
+function expEq(B,P){
+  const ex=lin(P.b,-P.b*P.h);
+  let lead; if(near(P.a,1)) lead=''; else if(near(P.a,-1)) lead='−'; else lead=fmt(P.a)+(near(B,Math.E)?'':'·');
+  return lead+baseHTML(B)+'<sup>'+ex+'</sup>'+plusStr(P.k);
+}
+function hasTrap(ops){ let v=false,h=false; for(const o of ops){ if(o.k==='T'){ if(o.dk) v=true; if(o.dh) h=true; } else if((o.k==='V'||o.k==='RX')&&v) return true; else if((o.k==='H'||o.k==='RY')&&h) return true; } return false; }
+function genExp(){
+  for(let t=0;t<3000;t++){
+    const B=rnd([2,2,3,3,Math.E,0.5]);
+    const ops=genOps();
+    if(Math.random()<0.7&&!hasTrap(ops)) continue;
+    const P=compose(ops);
+    if(Math.abs(P.k)>9||Math.abs(P.h)>9) continue;
+    const yint=P.a*Math.pow(B,-P.b*P.h)+P.k;
+    if(!isFinite(yint)||Math.abs(yint)>600) continue;
+    XE={B,ops,P,yint,attempted:false,done:false,revealed:false};
+    break;
+  }
+  $('xPrompt').innerHTML='<span class="lead">Start with</span><i>f</i>('+X+') = '+baseHTML(XE.B)+'<sup>'+X+'</sup><span class="lead2">Apply these in order to get <i>g</i>(<i>x</i>):</span><ol>'+XE.ops.map(o=>'<li>'+opText(o)+'</li>').join('')+'</ol>';
+  ['xEq','xHA','xYI'].forEach(id=>{ $(id).value=''; $(id).classList.remove('good','bad'); });
+  $('xErr').hidden=true; clearFb('xFb'); $('xWork').innerHTML='';
+  renderExp();
+}
+function expTarget(){ const {B,P}=XE; return x=>P.a*Math.pow(B,P.b*(x-P.h))+P.k; }
+function renderExp(){
+  const P=XPL; P.w={x0:-10,x1:10,y0:-10,y1:10}; P.clear(); P.grid(1,1,2,2);
+  P.curve(x=>Math.pow(XE.B,x),'base');
+  const fx=Math.log(8)/Math.log(XE.B); if(isFinite(fx)&&Math.abs(fx)<9.5) P.text(fx,8,'f','lbl','start',8,4);
+  const raw=$('xEq').value.trim();
+  if(raw&&!XE.done){ try{ const u=compile(raw); u(1); P.curve(u,'prev'); }catch(e){} }
+  if(XE.done||XE.revealed){ P.hline(XE.P.k,'as'); P.curve(expTarget(),'ans'); P.dots([[0,XE.yint]].filter(p=>Math.abs(p[1])<10),'ad',5); P.text(9.8,XE.P.k,'y = '+fmt(XE.P.k),'ptl','end',0,XE.P.k>8?16:-8); }
+}
+function expWork(){
+  const {B,ops,P}=XE; let h='<p>Apply each step to the equation you have so far.</p><div class="tw"><table><tr><th>Step</th><th>Equation so far</th></tr><tr><td>Start</td><td class="math"><i>y</i> = '+baseHTML(B)+'<sup>'+X+'</sup></td></tr>';
+  let prev={a:1,b:1,h:0,k:0};
+  ops.forEach((o,i)=>{ const cur=compose(ops.slice(0,i+1)); const note=trapNote(o,prev,cur); h+='<tr><td class="wrap">'+opText(o)+(note?'<br><span class="note">'+note+'</span>':'')+'</td><td class="math"><i>y</i> = '+expEq(B,cur)+'</td></tr>'; prev=cur; });
+  h+='</table></div>';
+  h+='<p><b>Answer:</b> <span class="math"><i>g</i>('+X+') = '+expEq(B,P)+'</span></p>';
+  h+='<p><b>Horizontal asymptote:</b> '+baseHTML(B)+'<sup>'+X+'</sup> has asymptote y = 0. Only the outside steps move it, exactly the way they move k, so it ends at <b>y = '+fmt(P.k)+'</b>.</p>';
+  const e0=-P.b*P.h;
+  h+='<p><b>y-intercept:</b> put x = 0: <span class="math">'+(near(P.a,1)?'':(near(P.a,-1)?'−':fmt(P.a)+'·'))+baseHTML(B)+'<sup>'+fmt(e0)+'</sup>'+plusStr(P.k)+' = '+fmt(XE.yint)+'</span>, so (0, '+fmt(XE.yint)+').</p>';
+  $('xWork').innerHTML=h;
+}
+$('xEq').addEventListener('input',()=>{ $('xEq').classList.remove('good','bad'); $('xErr').hidden=true; renderExp(); });
+['xHA','xYI'].forEach(id=>$(id).addEventListener('input',()=>$(id).classList.remove('good','bad')));
+$('xCheck').onclick=()=>{
+  if(XE.done) return;
+  let eqOK=false; $('xErr').hidden=true;
+  const raw=$('xEq').value.trim();
+  if(!raw){ $('xErr').textContent='Type your equation for g(x).'; $('xErr').hidden=false; }
+  else { try{ eqOK=sameFn(compile(raw),expTarget()); }catch(e){ $('xErr').textContent='I couldn’t read that: '+e.message; $('xErr').hidden=false; } }
+  mark($('xEq'),eqOK);
+  const haOK=mark($('xHA'),numEq($('xHA').value,XE.P.k));
+  const v=parseNum($('xYI').value); const yiOK=mark($('xYI'),isFinite(v)&&Math.abs(v-XE.yint)<=1e-3*Math.max(1,Math.abs(XE.yint)));
+  const ok=eqOK&&haOK&&yiOK;
+  if(!XE.attempted){ XE.attempted=true; record('exp',ok); }
+  if(ok){ XE.done=true; fb('xFb','good','Correct. All three match.'); expWork(); }
+  else { let m=[eqOK,haOK,yiOK].filter(Boolean).length+' of 3 right.'; if(!eqOK&&raw) m+=' Build the equation one step at a time, and remember a stretch or reflection that comes after a translation changes that translation.'; fb('xFb','bad',m); }
+  renderExp();
+};
+$('xShow').onclick=()=>{ if(!XE.attempted){ XE.attempted=true; record('exp',false); } XE.revealed=true; expWork(); renderExp(); };
+$('xNext').onclick=genExp;
+
+const QPL=new Plot($('qSvg'));
+const QP=[
+ {id:'vertex',tab:'vertex form',name:'<i>f</i>('+X+')',ask:'Write f in vertex form by completing the square.'},
+ {id:'recip',tab:'1/f(x)',name:'1/<i>f</i>('+X+')',ask:'Find the asymptotes, the turning point and the y-intercept of y = 1/f(x). Sketch it on the grid.'},
+ {id:'sq',tab:'[f(x)]²',name:'[<i>f</i>('+X+')]<sup>2</sup>',ask:'Find every local max and min and the y-intercept of y = [f(x)]². Sketch it on the grid.'},
+ {id:'absf',tab:'|f(x)|',name:'|<i>f</i>('+X+')|',ask:'Find every local max and min and the y-intercept of y = |f(x)|. Sketch it on the grid.'},
+ {id:'fabs',tab:'f(|x|)',name:'<i>f</i>(|'+X+'|)',ask:'Find every local max and min and the y-intercept of y = f(|x|). Sketch it on the grid.'},
+ {id:'nfabs',tab:'−f(|x|)',name:'−<i>f</i>(|'+X+'|)',ask:'Find every local max and min and the y-intercept of y = −f(|x|). Sketch it on the grid.'},
+];
+let Q=null, drawing=null, drawEl=null;
+function polyHTML(a,B,C){ let s=(a<0?'−':'')+X+'<sup>2</sup>'; if(!near(B,0)) s+=(B>0?' + ':' − ')+(Math.abs(B)===1?'':fmt(Math.abs(B)))+X; return s+plusStr(C); }
+function genQuad(){
+  for(let t=0;t<2000;t++){
+    const a=Math.random()<0.75?1:-1; let p,m,roots;
+    if(Math.random()<0.72){ const r1=ri(-7,5), d=2*ri(1,5), r2=r1+d; if(r1===0||r2===0||r1+r2===0) continue; roots=[r1,r2]; p=(r1+r2)/2; m=a*(p-r1)*(p-r2); }
+    else { p=ri(-4,4); if(p===0) continue; m=a*ri(1,6); roots=[]; }
+    const B=-2*a*p, C=a*p*p+m;
+    if(C===0||Math.abs(C)>40) continue;
+    Q={a,p,m,roots,B,C,panel:'vertex',strokes:{},showF:true,showAns:{},attempted:{},done:{}};
+    QP.forEach(o=>Q.strokes[o.id]=[]);
+    break;
+  }
+  $('qPrompt').innerHTML='<i>f</i>('+X+') = '+polyHTML(Q.a,Q.B,Q.C);
+  buildQuadFields(); setQPanel('vertex');
+}
+function qFn(id){ const f=x=>Q.a*(x-Q.p)*(x-Q.p)+Q.m; if(id==='recip') return x=>1/f(x); if(id==='sq') return x=>f(x)*f(x); if(id==='absf') return x=>Math.abs(f(x)); if(id==='fabs') return x=>f(Math.abs(x)); if(id==='nfabs') return x=>-f(Math.abs(x)); return f; }
+function qFeats(id){
+  const {a,p,m,roots,C}=Q, two=roots.length===2;
+  if(id==='vertex') return {max:a<0?[[p,m]]:[],min:a>0?[[p,m]]:[],yint:C};
+  if(id==='recip') return {va:roots.slice(),ha:0,max:a>0?[[p,1/m]]:[],min:a<0?[[p,1/m]]:[],yint:1/C};
+  if(id==='sq') return two?{max:[[p,m*m]],min:roots.map(r=>[r,0]),yint:C*C}:{max:[],min:[[p,m*m]],yint:C*C};
+  if(id==='absf') return two?{max:[[p,Math.abs(m)]],min:roots.map(r=>[r,0]),yint:Math.abs(C)}:{max:[],min:[[p,Math.abs(m)]],yint:Math.abs(C)};
+  let T,O;
+  if(p>0){ T=[[-p,m],[p,m]]; O=[[0,C]]; } else { T=[[0,C]]; O=[]; }
+  let mx=a>0?O:T, mn=a>0?T:O;
+  if(id==='fabs') return {max:mx,min:mn,yint:C};
+  return {max:mn.map(([x,y])=>[x,-y]),min:mx.map(([x,y])=>[x,-y]),yint:-C};
+}
+function buildQuadFields(){
+  $('qTabs').innerHTML=QP.map(o=>'<button role="tab" data-p="'+o.id+'" aria-selected="false">'+o.tab+'</button>').join('');
+  $('qTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>setQPanel(b.dataset.p));
+  const inp=(id,k,cls,ph,lab)=>'<input class="n '+(cls||'')+'" id="q-'+id+'-'+k+'" autocomplete="off" spellcheck="false"'+(ph?' placeholder="'+ph+'"':'')+(lab?' aria-label="'+lab+'"':'')+'>';
+  let h='';
+  QP.forEach(o=>{
+    h+='<div data-panel="'+o.id+'" hidden style="display:flex;flex-direction:column;gap:10px">';
+    if(o.id==='vertex'){ h+='<div class="eqline"><i>f</i>(<i>x</i>) = '+inp(o.id,'a','','','a')+'(<i>x</i> − '+inp(o.id,'h','','','h')+')<sup>2</sup> + '+inp(o.id,'k','','','k')+'</div><p class="hint" style="margin:0">If there is no number in front, a = 1. If it opens down, a = −1.</p>'; }
+    else {
+      if(o.id==='recip'){ h+='<div class="field"><span class="l">Vertical asymptotes</span><i>x</i> = '+inp(o.id,'va','w','e.g. 2, 8')+'</div>'; h+='<div class="field"><span class="l">Horizontal asymptote</span><i>y</i> = '+inp(o.id,'ha')+'</div>'; }
+      h+='<div class="field"><span class="l">Local max</span>'+inp(o.id,'max','ww','(x, y) or none')+'</div>';
+      h+='<div class="field"><span class="l">Local min</span>'+inp(o.id,'min','ww','(x, y), (x, y) or none')+'</div>';
+      h+='<div class="field"><span class="l">y-intercept</span>(0, '+inp(o.id,'yi','w')+')</div>';
+    }
+    h+='</div>';
+  });
+  $('qFields').innerHTML=h;
+  $('qFields').querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>i.classList.remove('good','bad')));
+}
+function setQPanel(id){
+  Q.panel=id;
+  $('qTabs').querySelectorAll('button').forEach(b=>{ b.setAttribute('aria-selected',b.dataset.p===id?'true':'false'); b.classList.toggle('ok',!!Q.done[b.dataset.p]); });
+  $('qFields').querySelectorAll('[data-panel]').forEach(d=>d.hidden=d.dataset.panel!==id);
+  const o=QP.find(o=>o.id===id); $('qAsk').innerHTML=o.ask;
+  clearFb('qFb'); $('qWork').innerHTML='';
+  if(Q.done[id]){ fb('qFb','good','You already got this one. Try the next graph.'); qWork(); }
+  $('qShowG').setAttribute('aria-pressed',Q.showAns[id]?'true':'false');
+  $('qShowF').hidden=id==='vertex';
+  renderQuad();
+}
+function qWin(id){
+  const F=qFeats(id); const xs=[0,Q.p,...Q.roots]; if(id==='fabs'||id==='nfabs'){ xs.push(-Q.p,...Q.roots.map(r=>-r)); }
+  let x0=Math.min(...xs)-3, x1=Math.max(...xs)+3; if(x1-x0<12){ const c=(x0+x1)/2; x0=c-6; x1=c+6; }
+  let y0,y1;
+  if(id==='recip'){ const R=2.6*Math.max(Math.abs(1/Q.m),Math.abs(1/Q.C)); y0=-R; y1=R; }
+  else { const ys=[0,...F.max.map(p=>p[1]),...F.min.map(p=>p[1]),F.yint]; const lo=Math.min(...ys), hi=Math.max(...ys); const pad=Math.max(1,(hi-lo)*0.35); y0=lo-pad; y1=hi+pad; }
+  return {x0,x1,y0,y1};
+}
+function renderQuad(){
+  const id=Q.panel, P=QPL; P.w=qWin(id); P.clear();
+  P.grid(niceStep(P.w.x1-P.w.x0,12),niceStep(P.w.y1-P.w.y0,9));
+  if(Q.showF&&id!=='vertex') P.curve(qFn('vertex'),'fref');
+  const F=qFeats(id);
+  if(Q.showAns[id]){
+    (F.va||[]).forEach(v=>P.vline(v,'as'));
+    P.curve(qFn(id),'ans',F.va||[]);
+    const pts=[...F.max.map(p=>[p[0],p[1],'above']),...F.min.map(p=>[p[0],p[1],'below']),[0,F.yint,F.yint>=0?'above':'below']];
+    P.dots(pts,'ad',5); ptLabels(P,pts);
+  }
+  drawEl=null;
+  Q.strokes[id].forEach((s,i)=>{ const e=P.el('path',{d:strokeD(s),class:'stroke'}); if(drawing&&i===Q.strokes[id].length-1) drawEl=e; });
+}
+function strokeD(s){ return s.map((p,i)=>(i?'L':'M')+QPL.sx(p[0]).toFixed(1)+' '+QPL.sy(p[1]).toFixed(1)).join(''); }
+QPL.svg.addEventListener('pointerdown',e=>{ if(e.button>0) return; e.preventDefault(); try{ QPL.svg.setPointerCapture(e.pointerId); }catch(_){} drawing=[QPL.toData(e)]; Q.strokes[Q.panel].push(drawing); renderQuad(); });
+QPL.svg.addEventListener('pointermove',e=>{ if(!drawing) return; drawing.push(QPL.toData(e)); if(drawEl) drawEl.setAttribute('d',strokeD(drawing)); });
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>QPL.svg.addEventListener(t,()=>{ drawing=null; }));
+$('qShowF').onclick=()=>{ Q.showF=!Q.showF; $('qShowF').setAttribute('aria-pressed',Q.showF?'true':'false'); renderQuad(); };
+$('qClearSk').onclick=()=>{ Q.strokes[Q.panel]=[]; renderQuad(); };
+$('qShowG').onclick=()=>{ const id=Q.panel; Q.showAns[id]=!Q.showAns[id]; $('qShowG').setAttribute('aria-pressed',Q.showAns[id]?'true':'false'); renderQuad(); };
+function qWork(){
+  const id=Q.panel, {a,p,m,roots,C}=Q, F=qFeats(id); let h='';
+  const fv='<i>f</i>('+X+') = '+(a<0?'−':'')+'('+X+plusStr(-p)+')<sup>2</sup>'+plusStr(m);
+  if(id==='vertex'){
+    if(a>0) h+='<p>Half of the x-coefficient is '+fmt(Q.B/2)+', so the square is ('+X+plusStr(-p)+')<sup>2</sup>. Then fix the constant:</p><p class="math">'+polyHTML(a,Q.B,C)+' = ('+X+plusStr(-p)+')<sup>2</sup> − '+fmt(p*p)+plusStr(C)+'</p>';
+    else h+='<p>Take out the −1 first, then complete the square inside:</p><p class="math">'+polyHTML(a,Q.B,C)+' = −('+X+'<sup>2</sup>'+(Q.B===0?'':(-Q.B>0?' + ':' − ')+fmt(Math.abs(Q.B))+X)+')'+plusStr(C)+' = −[('+X+plusStr(-p)+')<sup>2</sup> − '+fmt(p*p)+']'+plusStr(C)+'</p>';
+    h+='<p><b>Answer:</b> <span class="math">'+fv+'</span>, so a = '+fmt(a)+', h = '+fmt(p)+', k = '+fmt(m)+'. Vertex ('+fmt(p)+', '+fmt(m)+').</p>';
+    if(roots.length) h+='<p>Zeros: ('+X+' − '+fmt(roots[0])+')('+X+' − '+fmt(roots[1])+') form gives x = '+fmt(roots[0])+' and x = '+fmt(roots[1])+'. You will need these for 1/f and [f]².</p>'.replace(/− −/g,'+ ');
+    else h+='<p>The vertex is '+(m>0?'above':'below')+' the x-axis and the parabola opens '+(a>0?'up':'down')+', so f has no zeros.</p>';
+  } else {
+    h+='<p>Start from the vertex form <span class="math">'+fv+'</span>: vertex ('+fmt(p)+', '+fmt(m)+')'+(roots.length?', zeros at x = '+fmt(roots[0])+' and x = '+fmt(roots[1]):', no zeros')+', y-intercept (0, '+fmt(C)+').</p>';
+    if(id==='recip'){
+      h+='<ul style="margin:0;padding-left:1.2em;display:grid;gap:4px">';
+      h+=roots.length?'<li>Zeros of f become <b>vertical asymptotes</b> x = '+fmt(roots[0])+' and x = '+fmt(roots[1])+'.</li>':'<li>f has no zeros, so 1/f has <b>no vertical asymptotes</b>.</li>';
+      h+='<li>f gets huge at both ends, so 1/f → 0: <b>horizontal asymptote y = 0</b>.</li>';
+      h+='<li>The vertex is a '+(a>0?'min':'max')+' of f. Big ↔ small swap, so 1/f has a <b>local '+(a>0?'max':'min')+' at ('+fmt(p)+', 1/'+(m<0?'('+fmt(m)+')':fmt(m))+') = ('+fmt(p)+', '+fmt(1/m)+')</b>.</li>';
+      h+='<li><b>y-intercept:</b> 1/'+(C<0?'('+fmt(C)+')':fmt(C))+' = '+fmt(1/C)+', so (0, '+fmt(1/C)+').</li>';
+      h+='<li>The sign never changes. Where f is negative, 1/f is below the axis. Points where f = ±1 stay put.</li>';
+      if(roots.length) h+='<li><b>Shape:</b> between the asymptotes f is '+(a>0?'negative':'positive')+', so 1/f is an '+(a>0?'upside-down arch below':'arch above')+' the x-axis with its top at the turning point, heading to '+(a>0?'−∞':'+∞')+' at each asymptote. Outside, 1/f is '+(a>0?'above':'below')+' the axis and flattens toward 0.</li>';
+      else h+='<li><b>Shape:</b> a single smooth hump '+(a>0?'above':'below')+' the x-axis, highest '+(a>0?'':'(most negative) ')+'at the turning point, flattening toward y = 0 on both sides.</li>';
+      h+='</ul>';
+    } else if(id==='sq'){
+      h+='<ul style="margin:0;padding-left:1.2em;display:grid;gap:4px"><li>Square every y-value. Every y becomes ≥ 0, so the whole graph sits on or above the x-axis.</li>';
+      if(roots.length){ h+='<li>Zeros stay zeros and the graph just touches there: <b>local mins '+ptList(F.min)+'</b>.</li><li>The vertex ('+fmt(p)+', '+fmt(m)+') squares to <b>('+fmt(p)+', '+fmt(m*m)+')</b>. The graph rises from 0 to this point and falls back to 0, so it is a <b>local max</b>.</li>'; }
+      else h+='<li>f never reaches 0. The vertex ('+fmt(p)+', '+fmt(m)+') squares to <b>('+fmt(p)+', '+fmt(m*m)+')</b>, the lowest point: a <b>local min</b>. No local max.</li>';
+      h+='<li><b>y-intercept:</b> '+(C<0?'('+fmt(C)+')':fmt(C))+'<sup>2</sup> = '+fmt(C*C)+', so (0, '+fmt(C*C)+').</li><li>Points with y = 0 or y = 1 are invariant. Values between −1 and 1 shrink, everything else grows.</li></ul>';
+    } else if(id==='absf'){
+      h+='<ul style="margin:0;padding-left:1.2em;display:grid;gap:4px"><li>Keep every part above the x-axis. Flip every part below it up.</li>';
+      if(roots.length) h+='<li>The zeros become sharp corners: <b>local mins '+ptList(F.min)+'</b>.</li><li>The vertex flips to <b>('+fmt(p)+', '+fmt(Math.abs(m))+')</b>, a <b>local max</b>.</li>';
+      else h+='<li>f is entirely '+(a>0?'above':'below')+' the axis, so |f| '+(a>0?'is the same as f':'is just −f')+'. Its vertex <b>('+fmt(p)+', '+fmt(Math.abs(m))+') is a local min</b>. No local max.</li>';
+      h+='<li><b>y-intercept:</b> |'+fmt(C)+'| = '+fmt(Math.abs(C))+'.</li></ul>';
+    } else {
+      const neg=id==='nfabs';
+      h+='<ul style="margin:0;padding-left:1.2em;display:grid;gap:4px"><li>f(|x|): erase the left half of f (x &lt; 0), keep the right half, and mirror it across the y-axis.</li>';
+      if(p>0) h+='<li>The vertex ('+fmt(p)+', '+fmt(m)+') is on the right, so it appears twice: ('+fmt(-p)+', '+fmt(m)+') and ('+fmt(p)+', '+fmt(m)+'), both local '+(a>0?'mins':'maxes')+' of f(|x|).</li><li>The two halves meet at (0, '+fmt(C)+') in a corner, which is a local '+(a>0?'max':'min')+'.</li>';
+      else h+='<li>The vertex is at x = '+fmt(p)+', on the erased left side. On x ≥ 0, f only '+(a>0?'rises':'falls')+', so the mirrored graph has a single corner at (0, '+fmt(C)+'), a local '+(a>0?'min':'max')+'.</li>';
+      if(neg) h+='<li>For −f(|x|), reflect all of that in the x-axis: every y changes sign and every max becomes a min.</li>';
+      h+='<li><b>Local max:</b> '+ptList(F.max)+'. <b>Local min:</b> '+ptList(F.min)+'. <b>y-intercept:</b> (0, '+fmt(F.yint)+').</li></ul>';
+    }
+    h+='<div class="tw"><table><tr><th>Feature</th><th>Answer</th></tr>'+(F.va?'<tr><td>Vertical asymptotes</td><td class="math">'+(F.va.length?F.va.map(v=>X+' = '+fmt(v)).join(', '):'none')+'</td></tr><tr><td>Horizontal asymptote</td><td class="math"><i>y</i> = 0</td></tr>':'')+'<tr><td>Local max</td><td class="math">'+ptList(F.max)+'</td></tr><tr><td>Local min</td><td class="math">'+ptList(F.min)+'</td></tr><tr><td>y-intercept</td><td class="math">(0, '+fmt(F.yint)+')</td></tr></table></div>';
+  }
+  $('qWork').innerHTML=h;
+}
+$('qCheck').onclick=()=>{
+  const id=Q.panel, F=qFeats(id), el=k=>$('q-'+id+'-'+k); const res=[];
+  let empty=false;
+  const chk=(k,ok)=>{ const e=el(k); if(!e.value.trim()){ empty=true; mark(e,false); res.push(false); return; } res.push(mark(e,ok)); };
+  if(id==='vertex'){ chk('a',numEq(el('a').value,Q.a)); chk('h',numEq(el('h').value,Q.p)); chk('k',numEq(el('k').value,Q.m)); }
+  else {
+    if(id==='recip'){ chk('va',sameList(parseList(el('va').value),F.va)); chk('ha',numEq(el('ha').value,0)); }
+    chk('max',samePts(parsePts(el('max').value),F.max));
+    chk('min',samePts(parsePts(el('min').value),F.min));
+    chk('yi',numEq(el('yi').value,F.yint));
+  }
+  const ok=res.every(Boolean);
+  if(!Q.attempted[id]){ Q.attempted[id]=true; record('quad',ok); }
+  if(ok){ Q.done[id]=true; Q.showAns[id]=true; $('qShowG').setAttribute('aria-pressed','true'); fb('qFb','good','Correct. The answer graph is now on the grid so you can compare it with your sketch.'); qWork(); $('qTabs').querySelector('[data-p="'+id+'"]').classList.add('ok'); renderQuad(); }
+  else { let m=res.filter(Boolean).length+' of '+res.length+' right. Red boxes need another look.'; if(empty) m+=' Type none for a feature that doesn’t exist.'; fb('qFb','bad',m); }
+};
+$('qShow').onclick=()=>{ const id=Q.panel; if(!Q.attempted[id]){ Q.attempted[id]=true; record('quad',false); } Q.showAns[id]=true; $('qShowG').setAttribute('aria-pressed','true'); qWork(); renderQuad(); };
+$('qNext').onclick=genQuad;
+
+const DPL=new Plot($('dSvg'));
+let DS=null;
+function genDesc(){
+  const sel=$('dKind').value;
+  for(let t=0;t<3000;t++){
+    const fam=sel==='mixed'?rnd(['rad','rad','rad','quad','exp']):sel;
+    const a=rnd([1,-1,2,-2,3,-3,0.5,-0.5]);
+    const b=fam==='quad'?rnd([1,2,3,5,0.5]):rnd([1,-1,-1,2,3,-2,0.5]);
+    const h=ri(-4,4), k=ri(-6,6);
+    if((a!==1)+(b!==1)+(h!==0)+(k!==0)<3) continue;
+    let p=0,q=0,B=2,fHTML,gHTML,ffn;
+    if(fam==='rad'){
+      p=rnd([0,0,1,-1,2,-2,3]); q=rnd([0,0,1,-1,2,-3]);
+      ffn=x=>{ const u=x+p; return u<0?NaN:Math.sqrt(u)+q; };
+      fHTML='√'+(p===0?X:'('+lin(1,p)+')')+plusStr(q);
+      gHTML=coef(a)+'√('+lin(b,-b*h+p)+')'+plusStr(a*q+k);
+    } else if(fam==='quad'){
+      q=rnd([4,-1,2,3,-5,1,0]);
+      ffn=x=>x*x+q;
+      fHTML=X+'<sup>2</sup>'+plusStr(q);
+      const ins=lin(b,-b*h);
+      gHTML=coef(a)+(near(b,1)&&near(h,0)?X+'<sup>2</sup>':'('+ins+')<sup>2</sup>')+plusStr(a*q+k);
+    } else {
+      B=rnd([2,3]); q=rnd([0,0,1,-2,3]);
+      ffn=x=>Math.pow(B,x)+q;
+      fHTML=B+'<sup>'+X+'</sup>'+plusStr(q);
+      gHTML=(near(a,1)?'':(near(a,-1)?'−':fmt(a)+'·'))+B+'<sup>'+lin(b,-b*h)+'</sup>'+plusStr(a*q+k);
+    }
+    const gfn=x=>a*ffn(b*(x-h))+k;
+    const D=a*q+k;
+    DS={fam,a,b,h,k,p,q,B,D,fHTML,gHTML,ffn,gfn,attempted:false,done:false,revealed:false};
+    break;
+  }
+  $('dPrompt').innerHTML='<span class="lead">Original</span><i>f</i>('+X+') = '+DS.fHTML+'<span class="lead2">New</span><i>g</i>('+X+') = '+DS.gHTML;
+  ['dA','dB','dH','dK','dHS','dVS','dTX','dTY'].forEach(id=>{ $(id).value=''; $(id).classList.remove('good','bad'); });
+  ['dRY','dRX'].forEach(id=>{ $(id).value=''; $(id).classList.remove('good','bad'); });
+  clearFb('dFb'); $('dWork').innerHTML='';
+  renderDesc();
+}
+function renderDesc(){
+  const P=DPL; P.w={x0:-10,x1:10,y0:-10,y1:10}; P.clear(); P.grid(1,1,2,2);
+  P.curve(DS.ffn,'base');
+  if(DS.done||DS.revealed) P.curve(DS.gfn,'ans');
+}
+function descWork(){
+  const {fam,a,b,h,k,p,q,B,D}=DS; const u=lin(b,-b*h); let s='';
+  const fName=fam==='rad'?'√(input'+(p?plusStr(p):'')+')'+plusStr(q):(fam==='quad'?'(input)<sup>2</sup>'+plusStr(q):B+'<sup>input</sup>'+plusStr(q));
+  s+='<p><b>1. Match the inside.</b> f works like <span class="math"><i>f</i>(input) = '+fName+'</span>.</p>';
+  if(fam==='rad'&&p!==0) s+='<p>g’s radical holds <span class="math">'+lin(b,-b*h+p)+'</span>. f already adds '+fmt(p)+' inside, so take that out first: <span class="math">'+lin(b,-b*h+p)+' = ('+u+')'+plusStr(p)+'</span>. The input is <span class="math">'+u+'</span>.</p>';
+  else s+='<p>The input to f in g is <span class="math">'+u+'</span>.</p>';
+  if(!near(b,1)&&!near(h,0)) s+='<p>Factor it: <span class="math">'+u+' = '+linFact(b,h)+'</span>, so b = '+fmt(b)+' and h = '+fmt(h)+'.</p>';
+  else s+='<p>So b = '+fmt(b)+' and h = '+fmt(h)+'.</p>';
+  s+='<p><b>2. Match the outside.</b> The number in front is a = '+fmt(a)+'.';
+  if(q!==0) s+=' But f has its own '+plusStr(q).trim()+', and multiplying f by '+fmt(a)+' turns that into '+fmt(a*q)+'. g ends in '+(D===0?'nothing':plusStr(D).trim())+', so <span class="math">k = '+fmt(D)+' − ('+fmt(a*q)+') = '+fmt(k)+'</span>.</p><p class="note">Trap: reading k = '+fmt(D)+' straight off g. That only works when f has no shift of its own.</p>';
+  else s+=' f has no shift of its own, so k = '+fmt(k)+'.</p>';
+  s+='<p><b>Result:</b> <span class="math"><i>g</i>('+X+') = '+coef(a)+'<i>f</i>('+linFact(b,h)+')'+plusStr(k)+'</span></p>';
+  s+='<p><b>3. Describe:</b> '+cap(describe({a,b,h,k}).join(', then '))+'.</p>';
+  if(fam==='quad'||(fam==='rad'&&(b===4))) s+='<p class="hint">Other answers can be equivalent. For example a horizontal stretch of x² by factor 1/'+'b is the same graph as a vertical stretch by b². The checker accepts any rewrite that gives the same g.</p>';
+  $('dWork').innerHTML=s;
+}
+$('dCheck').onclick=()=>{
+  if(DS.done) return;
+  const ua=parseNum($('dA').value), ub=parseNum($('dB').value), uh=parseNum($('dH').value), uk=parseNum($('dK').value);
+  let eqOK=false;
+  if([ua,ub,uh,uk].every(isFinite)&&!near(ub,0)) eqOK=sameFn(x=>ua*DS.ffn(ub*(x-uh))+uk,DS.gfn);
+  const P=eqOK?{a:ua,b:ub,h:uh,k:uk}:{a:DS.a,b:DS.b,h:DS.h,k:DS.k};
+  if(eqOK) ['dA','dB','dH','dK'].forEach(id=>mark($(id),true));
+  else { mark($('dA'),numEq($('dA').value,DS.a)); mark($('dB'),numEq($('dB').value,DS.b)); mark($('dH'),numEq($('dH').value,DS.h)); mark($('dK'),numEq($('dK').value,DS.k)); }
+  const r=[eqOK];
+  r.push(mark($('dHS'),numEq($('dHS').value,1/Math.abs(P.b))));
+  r.push(mark($('dRY'),$('dRY').value===(P.b<0?'yes':'no')));
+  r.push(mark($('dVS'),numEq($('dVS').value,Math.abs(P.a))));
+  r.push(mark($('dRX'),$('dRX').value===(P.a<0?'yes':'no')));
+  r.push(mark($('dTX'),numEq($('dTX').value,P.h)));
+  r.push(mark($('dTY'),numEq($('dTY').value,P.k)));
+  const ok=r.every(Boolean);
+  if(!DS.attempted){ DS.attempted=true; record('desc',ok); }
+  if(ok){ DS.done=true; fb('dFb','good','Correct. The green graph is g.'); descWork(); }
+  else { let m=r.filter(Boolean).length+' of '+r.length+' parts right.'; if(!eqOK) m+=' Your rewrite in step 1 doesn’t give g yet. Check whether f has its own shift that you need to take out first.'; fb('dFb','bad',m); }
+  renderDesc();
+};
+$('dShow').onclick=()=>{ if(!DS.attempted){ DS.attempted=true; record('desc',false); } DS.revealed=true; descWork(); renderDesc(); };
+$('dNext').onclick=genDesc; $('dKind').onchange=genDesc;
+['dA','dB','dH','dK','dHS','dVS','dTX','dTY','dRY','dRX'].forEach(id=>$(id).addEventListener('input',()=>$(id).classList.remove('good','bad')));
+
+const HASH={eo:'even-odd',graph:'graph-it',exp:'exponential',quad:'reciprocal',desc:'describe'};
+function setMod(m,push){
+  if(!HASH[m]) m='eo';
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mod===m?'true':'false'));
+  document.querySelectorAll('.mod').forEach(s=>s.hidden=s.id!=='m-'+m);
+  if(push){ try{ history.replaceState(null,'','#'+HASH[m]); }catch(e){ location.hash=HASH[m]; } }
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setMod(b.dataset.mod,true));
+function fromHash(){ const h=location.hash.replace('#',''); const m=Object.keys(HASH).find(k=>HASH[k]===h); setMod(m||'eo',false); }
+window.addEventListener('hashchange',fromHash);
+
+genEO(); genGraph(); genExp(); genQuad(); genDesc(); paintStats(); fromHash();
+})();
+</script>
+</body>
+</html>
